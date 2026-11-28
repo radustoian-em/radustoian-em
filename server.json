@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.radustoian/mcp",
+  "title": "Radu Stoian MCP",
+  "description": "MCP server for Radu Stoian (Enhance Media): AI-powered Q&A, profile sections & verified links.",
+  "version": "2.4.1",
+  "websiteUrl": "https://radustoian.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://radustoian.com/mcp"
+    }
+  ]
+}
