@@ -110,6 +110,7 @@
 
     .main-stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 28px;
     }
 
@@ -322,7 +323,9 @@
     /* Section Headings */
     .section-block {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      min-width: 0;
     }
     .section-header {
       display: flex;
@@ -1116,7 +1119,9 @@
     .ask-data-card {
       padding: 20px;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
+      min-width: 0;
     }
     .ask-data-starters {
       display: flex;
@@ -1185,11 +1190,15 @@
     }
     .ask-data-thread {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
+      min-width: 0;
     }
     .ask-turn {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
+      min-width: 0;
       padding-top: 16px;
       border-top: 1px solid var(--glass-border);
     }
@@ -1212,6 +1221,10 @@
       font-weight: 600;
       font-size: 0.94rem;
       color: var(--ink);
+    }
+    .ask-turn-body {
+      min-width: 0;
+      max-width: 100%;
     }
     .ask-error-row {
       margin-top: 0;
@@ -1238,12 +1251,17 @@
     /* A2UI Native Component Catalog Styles */
     .a2ui-col {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      min-width: 0;
     }
     .a2ui-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
+    }
+    .a2ui-row > * {
+      min-width: 0;
     }
     .a2ui-summary {
       padding: 14px 16px;
@@ -1393,9 +1411,19 @@
       border-color: var(--p-300);
     }
     details.a2ui-sql {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
       border-radius: var(--radius-md);
       border: 1px solid var(--glass-border);
       background: rgba(10, 4, 18, 0.72);
+      transition: border-color 140ms ease;
+    }
+    details.a2ui-sql:hover {
+      border-color: var(--glass-border-hi);
+    }
+    details.a2ui-sql[open] {
+      border-color: rgba(192, 132, 252, 0.42);
     }
     summary.a2ui-sql-summary {
       list-style: none;
@@ -1427,26 +1455,62 @@
       align-items: center;
       gap: 8px;
     }
-    .a2ui-sql-pre {
-      margin: 0;
-      padding: 12px 14px;
+    .a2ui-sql-steps {
+      min-width: 0;
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       border-top: 1px solid var(--glass-border);
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.5;
-      color: var(--p-100);
     }
     .a2ui-sql-step-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 8px 12px;
+      min-width: 0;
       padding: 8px 14px;
       border-top: 1px solid var(--glass-border);
       background: rgba(255, 255, 255, 0.025);
       font-size: 0.78rem;
       color: var(--ink-soft);
+    }
+    .a2ui-sql-steps > .a2ui-sql-step-head:first-child {
+      border-top: 0;
+    }
+    .a2ui-sql-step-head > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .a2ui-sql-step-head .meta-chip {
+      flex-shrink: 0;
+    }
+    .a2ui-sql-pre {
+      margin: 0;
+      padding: 12px 14px;
+      min-width: 0;
+      max-width: 100%;
+      border-top: 1px solid var(--glass-border);
+      background: rgba(5, 1, 10, 0.55);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--p-100);
+    }
+    .a2ui-sql-steps > .a2ui-sql-pre:first-child {
+      border-top: 0;
+    }
+    .a2ui-sql-pre code {
+      display: block;
+      max-width: 100%;
+      white-space: inherit;
+      overflow-wrap: inherit;
+      word-break: inherit;
+      font-family: inherit;
     }
     .a2ui-qfeed {
       display: grid;
