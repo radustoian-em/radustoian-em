@@ -211,14 +211,14 @@ The site is built to bridge conventional search engine visibility with modern LL
 3. **[`index.md.txt`](file:///home/radu/antigravity/radu/index.md.txt)**:
    - Complete Markdown representation of the homepage for AI agents.
    - Follows Cloudflare's *Markdown for Agents* standard with YAML frontmatter metadata and concluding JSON-LD structured data block.
-   - Consumes ~4,773 estimated tokens compared to ~10,588 tokens for the raw HTML (a 55%+ token reduction).
+   - Consumes ~7,389 estimated tokens compared to ~25,044 tokens for the raw HTML (a 70%+ token reduction).
 
 > [!NOTE]
 > **Page Copy & AI Synchronization Invariant:** Whenever the homepage copy in `index.html` is updated, the `.md.txt` file (`index.md.txt` / `.md.txt`) and the contents of `llms-full.txt` must always be updated in parallel to maintain parity across AI ingestion layers.
 
 ### Markdown Content Negotiation (`Accept: text/markdown`)
 The site supports HTTP content negotiation for autonomous agents via a dedicated Cloudflare Worker (`markdown-for-agents`), version-controlled in Git and automatically deployed on push to `main` via Cloudflare Workers Builds, bound to `radustoian.com/*`:
-- **Agents:** When a request includes the `Accept: text/markdown` header, the Cloudflare Worker intercepts the request and returns `index.md.txt` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: private, no-cache, no-store, must-revalidate` (preventing edge cache collisions between HTML and Markdown representations), and token estimation headers (`x-markdown-tokens: 4774`, `x-original-tokens: 10588`).
+- **Agents:** When a request includes the `Accept: text/markdown` header, the Cloudflare Worker intercepts the request and returns `index.md.txt` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: private, no-cache, no-store, must-revalidate` (preventing edge cache collisions between HTML and Markdown representations), and token estimation headers (`x-markdown-tokens: 7389`, `x-original-tokens: 25044`).
 - **Browsers:** Standard browser requests pass through to Cloudflare Pages static origin to receive semantic HTML with `Vary: Accept` and discovery Link header (`Link: </index.md.txt>; rel="alternate"; type="text/markdown"`).
 - **Direct Route:** Accessible directly via `/index.md.txt` or `/.md.txt`.
 
