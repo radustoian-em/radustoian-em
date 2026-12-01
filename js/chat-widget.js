@@ -17,6 +17,7 @@
   function updateAskBarPlaceholder() {
     const askInput = document.getElementById('askTextInput');
     if (!askInput) return;
+    if (document.documentElement.lang && document.documentElement.lang !== 'en') return;
     const isMobile = askMobileQuery ? askMobileQuery.matches : window.innerWidth <= 640;
     const targetPlaceholder = isMobile ? ASK_PLACEHOLDER_MOBILE : ASK_PLACEHOLDER_DESKTOP;
     if (askInput.placeholder !== targetPlaceholder) {
@@ -39,10 +40,12 @@ function initChatEngine() {
     return cachedApi;
   }
 
-  const isProduction =
+  const isSameOriginAsk =
     window.location.hostname === 'radustoian.com' ||
-    window.location.hostname === 'www.radustoian.com';
-  const NLWEB_BASE_URL = isProduction ? '' : 'https://radustoian.com';
+    window.location.hostname === 'www.radustoian.com' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+  const NLWEB_BASE_URL = isSameOriginAsk ? '' : 'https://radustoian.com';
   const ASK_ENDPOINT = `${NLWEB_BASE_URL}/ask`;
   const STORAGE_KEY = 'nlweb_chat_history_v2';
 

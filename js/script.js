@@ -795,5 +795,285 @@
       revealEmailBtn.addEventListener('keydown', handleEmailEscape);
       emailRevealPanel.addEventListener('keydown', handleEmailEscape);
     }
+
+    // 7. Discrete Footer On-Demand Translator Bootstrap (Visible on all browsers; Translator API on Chrome desktop)
+    const translateControl = document.getElementById('translateControl');
+    const translateTrigger = document.getElementById('translateTrigger');
+    const translateTriggerLabel = document.getElementById('translateTriggerLabel');
+    const translatePopover = document.getElementById('translatePopover');
+    const translateControls = document.getElementById('translateControls');
+    const translateUnsupported = document.getElementById('translateUnsupported');
+    const translateLangSelect = document.getElementById('translateLangSelect');
+    const translateNote = document.getElementById('translateNote');
+    const translateConsentWrap = document.getElementById('translateConsentWrap');
+    const translateConsent = document.getElementById('translateConsent');
+    const translateApplyBtn = document.getElementById('translateApplyBtn');
+    const translateStatus = document.getElementById('translateStatus');
+    const translateAutoToast = document.getElementById('translateAutoToast');
+
+    if (
+      translateControl &&
+      translateTrigger &&
+      translateTriggerLabel &&
+      translatePopover &&
+      translateControls &&
+      translateUnsupported &&
+      translateLangSelect &&
+      translateNote &&
+      translateConsentWrap &&
+      translateConsent &&
+      translateApplyBtn &&
+      translateStatus
+    ) {
+      translateControl.hidden = false;
+
+      const setBootstrapStatus = (msg) => {
+        translateStatus.textContent = msg;
+        translateStatus.hidden = !msg;
+      };
+
+      const showUnsupportedMessage = () => {
+        translateControls.hidden = true;
+        translateUnsupported.hidden = false;
+        setBootstrapStatus('');
+      };
+
+      const hasTranslatorApi =
+        'Translator' in self && typeof self.Translator?.availability === 'function';
+
+      if (!hasTranslatorApi) {
+        showUnsupportedMessage();
+        return;
+      }
+
+      const STORAGE_KEY = 'siteTranslateLang';
+      let availabilityChecked = false;
+      let translatorModulePromise = null;
+
+      const getSavedLang = () => {
+        try {
+          return sessionStorage.getItem(STORAGE_KEY);
+        } catch {
+          return null;
+        }
+      };
+
+      const clearSavedLang = () => {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // Ignore storage errors
+        }
+      };
+
+      const hasPageCache = (lang) => {
+        try {
+          return Boolean(sessionStorage.getItem(`siteTranslateCache:${lang}:${location.pathname}`));
+        } catch {
+          return false;
+        }
+      };
+
+      const getSelectedOption = () =>
+        translateLangSelect.options[translateLangSelect.selectedIndex] || null;
+
+      const syncConsentAndApply = () => {
+        const selectedOpt = getSelectedOption();
+        const isAvailable = selectedOpt?.dataset.availability === 'available';
+
+        translateNote.hidden = isAvailable;
+        translateConsentWrap.hidden = isAvailable;
+
+        if (!selectedOpt || translateLangSelect.disabled) {
+          translateApplyBtn.disabled = true;
+          return;
+        }
+
+        translateApplyBtn.disabled = isAvailable ? false : !translateConsent.checked;
+      };
+
+      const getContext = () => ({
+        trigger: translateTrigger,
+        triggerLabel: translateTriggerLabel,
+        popover: translatePopover,
+        select: translateLangSelect,
+        note: translateNote,
+        consentWrap: translateConsentWrap,
+        consent: translateConsent,
+        applyBtn: translateApplyBtn,
+        statusEl: translateStatus,
+        autoToast: translateAutoToast,
+        syncConsentAndApply,
+      });
+
+      translateConsent.addEventListener('change', syncConsentAndApply);
+      translateLangSelect.addEventListener('change', async () => {
+        const selectedOpt = getSelectedOption();
+        if (selectedOpt && !selectedOpt.dataset.availability) {
+          try {
+            const state = await Translator.availability({
+              sourceLanguage: 'en',
+              targetLanguage: selectedOpt.value,
+            });
+            if (state === 'unavailable') {
+              selectedOpt.remove();
+            } else {
+              selectedOpt.dataset.availability = state;
+            }
+          } catch {
+            // Keep existing state if check throws
+          }
+        }
+        syncConsentAndApply();
+      });
+
+      translatePopover.addEventListener('beforetoggle', async (event) => {
+        if (event.newState !== 'open') return;
+
+        if (!availabilityChecked) {
+          availabilityChecked = true;
+
+          for (const opt of Array.from(translateLangSelect.options)) {
+            try {
+              const state = await Translator.availability({
+                sourceLanguage: 'en',
+                targetLanguage: opt.value,
+              });
+              if (state === 'unavailable') {
+                opt.remove();
+              } else {
+                opt.dataset.availability = state;
+              }
+            } catch {
+              opt.remove();
+            }
+          }
+
+          if (translateLangSelect.options.length === 0) {
+            showUnsupportedMessage();
+            return;
+          }
+        } else {
+          const selectedOpt = getSelectedOption();
+          if (selectedOpt) {
+            try {
+              const state = await Translator.availability({
+                sourceLanguage: 'en',
+                targetLanguage: selectedOpt.value,
+              });
+              if (state !== 'unavailable') {
+                selectedOpt.dataset.availability = state;
+              }
+            } catch {
+              // Ignore transient check errors
+            }
+          }
+        }
+
+        syncConsentAndApply();
+      });
+
+      translateApplyBtn.addEventListener('click', async () => {
+        const selectedOpt = getSelectedOption();
+        if (!selectedOpt) return;
+        const isAvailable = selectedOpt.dataset.availability === 'available';
+        if (!isAvailable && !translateConsent.checked) return;
+
+        translateApplyBtn.disabled = true;
+        const isCached = hasPageCache(selectedOpt.value);
+
+        if (translatePopover.matches(':popover-open') && typeof translatePopover.hidePopover === 'function') {
+          translatePopover.hidePopover();
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        if (!isCached && translateAutoToast) {
+          translateAutoToast.textContent = 'Loading translator…';
+          translateAutoToast.hidden = false;
+        } else {
+          setBootstrapStatus('Loading translator…');
+        }
+
+        try {
+          translatorModulePromise ||= import('/js/translator.js?v=1.7');
+          const mod = await translatorModulePromise;
+          await mod.translatePage({
+            ...getContext(),
+            targetLanguage: selectedOpt.value,
+            isAutoResume: false,
+          });
+        } catch (err) {
+          console.error('Failed to load translator module:', err);
+          translatorModulePromise = null;
+          if (translateAutoToast) {
+            translateAutoToast.textContent = '';
+            translateAutoToast.hidden = true;
+          }
+          syncConsentAndApply();
+          setBootstrapStatus('Could not load the translator script. Please try again.');
+          if (!translatePopover.matches(':popover-open') && typeof translatePopover.showPopover === 'function') {
+            translatePopover.showPopover();
+          }
+        }
+      });
+
+      translateTrigger.addEventListener('click', async (event) => {
+        if (translateTrigger.dataset.translated !== 'true') return;
+        event.preventDefault();
+        if (!translatorModulePromise) return;
+        try {
+          const mod = await translatorModulePromise;
+          mod.revertToEnglish(getContext());
+        } catch (err) {
+          console.error('Failed to revert translation:', err);
+        }
+      });
+
+      // Cookie-free cross-page persistence via sessionStorage (only loads translator.js if user previously translated)
+      const savedLang = getSavedLang();
+      if (savedLang && savedLang !== 'en') {
+        (async () => {
+          try {
+            const state = await Translator.availability({
+              sourceLanguage: 'en',
+              targetLanguage: savedLang,
+            });
+            if (state !== 'available') {
+              clearSavedLang();
+              return;
+            }
+
+            if (!hasPageCache(savedLang) && translateAutoToast) {
+              translateAutoToast.textContent = 'Translating page…';
+              translateAutoToast.hidden = false;
+            }
+
+            const matchingOpt = Array.from(translateLangSelect.options).find(
+              (o) => o.value === savedLang
+            );
+            if (matchingOpt) {
+              translateLangSelect.value = savedLang;
+              matchingOpt.dataset.availability = 'available';
+              syncConsentAndApply();
+            }
+
+            translatorModulePromise ||= import('/js/translator.js?v=1.7');
+            const mod = await translatorModulePromise;
+            await mod.translatePage({
+              ...getContext(),
+              targetLanguage: savedLang,
+              isAutoResume: true,
+            });
+          } catch (err) {
+            console.error('Auto-resume translation failed:', err);
+            if (translateAutoToast) {
+              translateAutoToast.textContent = '';
+              translateAutoToast.hidden = true;
+            }
+            clearSavedLang();
+          }
+        })();
+      }
+    }
   });
 })();
