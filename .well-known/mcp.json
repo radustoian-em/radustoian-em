@@ -133,7 +133,7 @@
     {
       "name": "ask",
       "title": "Ask Radu Stoian",
-      "description": "Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, AI recruitment & talent acquisition strategies, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack and LinkedIn articles.",
+      "description": "Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack articles and LinkedIn posts—as well as broader strategic and practical questions about recruitment marketing, talent acquisition strategies, employer branding, careers sites, job boards, SEO/GEO, and AI in hiring.",
       "readOnly": true,
       "icons": [
         {
@@ -155,7 +155,7 @@
         "properties": {
           "query": {
             "type": "string",
-            "description": "The user's natural language question or topic to look up about Radu Stoian or his Substack and LinkedIn articles (e.g. 'What did Radu achieve for his clients?', 'What is the Glass Box approach to AI optimisation?', 'What certifications does he hold?')."
+            "description": "The user's natural language question or topic to look up—either about Radu Stoian, his published Substack articles and LinkedIn posts, or broader recruitment marketing and talent acquisition strategies (e.g. 'How can I reduce my reliance on Indeed?', 'What did Radu achieve for his clients?', 'What is the Glass Box approach to AI optimisation?')."
           }
         },
         "required": [

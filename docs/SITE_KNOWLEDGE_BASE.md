@@ -302,7 +302,7 @@ The site features a native conversational AI chat widget powered directly by the
 
 | Tool Name | Parameters | Description |
 | :--- | :--- | :--- |
-| `ask` | `query` (string, required) | Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, AI recruitment & talent acquisition strategies, client case study metrics, technical architecture, speaking engagements, or verified credentials. |
+| `ask` | `query` (string, required) | Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack articles and LinkedIn posts—as well as broader strategic and practical questions about recruitment marketing, talent acquisition strategies, employer branding, careers sites, job boards, SEO/GEO, and AI in hiring. |
 | `get-section` | `section` (enum string, required) | Use this tool when the user wants an in-depth, complete breakdown of a specific profile domain (`about`, `case-studies`, `expertise`, `testimonials`, `colleague-testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture`). |
 | `get-investigation-links` | None (`{}`) | Use this tool when the user wants verified external citations, official profile URLs, or primary source links for Radu Stoian across LinkedIn, GitHub, Substack, SpeakerDeck, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph. |
 

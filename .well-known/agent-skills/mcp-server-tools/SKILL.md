@@ -34,7 +34,7 @@ Do NOT use this skill when:
 ## Tool Inventory
 
 ### 1. `ask`
-- **Description:** Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, AI recruitment & talent acquisition strategies, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, or verified credentials.
+- **Description:** Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack articles and LinkedIn posts—as well as broader strategic and practical questions about recruitment marketing, talent acquisition strategies, employer branding, careers sites, job boards, SEO/GEO, and AI in hiring.
 - **Input Parameters:**
   ```json
   {
