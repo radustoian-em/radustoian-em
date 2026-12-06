@@ -219,7 +219,7 @@ The site is built to bridge conventional search engine visibility with modern LL
 
 ### Markdown Content Negotiation (`Accept: text/markdown`)
 The site supports HTTP content negotiation for autonomous agents via a dedicated Cloudflare Worker (`markdown-for-agents`), version-controlled in Git and automatically deployed on push to `main` via Cloudflare Workers Builds, bound to `radustoian.com/*`:
-- **Agents:** When a request includes the `Accept: text/markdown` header, the Cloudflare Worker intercepts the request and returns `index.md.txt` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: private, no-cache, no-store, must-revalidate` (preventing edge cache collisions between HTML and Markdown representations), and token estimation headers (`x-markdown-tokens: 7657`, `x-original-tokens: 26347`).
+- **Agents:** When a request includes the `Accept: text/markdown` header, the Cloudflare Worker intercepts the request and returns `index.md.txt` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: private, no-cache, no-store, must-revalidate` (preventing edge cache collisions between HTML and Markdown representations), and token estimation headers (`x-markdown-tokens: 7667`, `x-original-tokens: 26344`).
 - **Browsers:** Standard browser requests pass through to Cloudflare Pages static origin to receive semantic HTML with `Vary: Accept` and discovery Link header (`Link: </index.md.txt>; rel="alternate"; type="text/markdown"`).
 - **Direct Route:** Accessible directly via `/index.md.txt` or `/.md.txt`.
 
