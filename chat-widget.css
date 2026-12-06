@@ -1214,3 +1214,40 @@ body.ask-overlay-open .nlweb-launcher {
 .local-ai-progress[hidden] {
   display: none;
 }
+
+.nlweb-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin: 4px 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c4b5fd;
+  font-variant-numeric: tabular-nums;
+}
+
+.nlweb-live-status[hidden] {
+  display: none;
+}
+
+.nlweb-live-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.75);
+  flex-shrink: 0;
+  animation: nlweb-status-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes nlweb-status-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nlweb-live-status-dot {
+    animation: none;
+  }
+}

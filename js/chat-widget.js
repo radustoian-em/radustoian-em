@@ -9,8 +9,8 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
   const ASK_PLACEHOLDER_DESKTOP = 'Ask about my experience, articles, skills or case studies...';
   const ASK_PLACEHOLDER_MOBILE = 'Ask about my experience ...';
-  const CHAT_CSS_HREF = '/chat-widget.css?v=5.1';
-  const LOCAL_RAG_MODULE_URL = '/js/local-rag.js?v=1.5';
+  const CHAT_CSS_HREF = '/chat-widget.css?v=5.2';
+  const LOCAL_RAG_MODULE_URL = '/js/local-rag.js?v=1.6';
 
   const askMobileQuery =
     typeof window.matchMedia === 'function' ? window.matchMedia('(max-width: 640px)') : null;
@@ -94,6 +94,7 @@ function initChatEngine() {
   let lastSubmitTime = 0;
   let localRagModulePromise = null;
   let localRagApi = null;
+  let localAiPreparedLang = '';
   let pendingQuestionAfterEnable = '';
   let isPreparingLocalAi = false;
 
@@ -1264,6 +1265,15 @@ function initChatEngine() {
     }
     bubble.appendChild(fanoutSlot);
 
+    const liveStatusEl = document.createElement('div');
+    liveStatusEl.className = 'nlweb-live-status';
+    liveStatusEl.setAttribute('role', 'status');
+    liveStatusEl.setAttribute('aria-live', 'polite');
+    liveStatusEl.hidden = true;
+    liveStatusEl.innerHTML =
+      '<span class="nlweb-live-status-dot" aria-hidden="true"></span><span class="nlweb-live-status-text"></span>';
+    bubble.appendChild(liveStatusEl);
+
     const leadContent = document.createElement('div');
     leadContent.className = 'nlweb-lead-content';
     leadContent.innerHTML = '<span class="nlweb-typing-cursor" aria-hidden="true"></span>';
@@ -1281,7 +1291,7 @@ function initChatEngine() {
     }
     container.scrollTop = Math.max(0, targetTop);
 
-    return { container, row, bubble, fanoutSlot, leadContent, prevScrollBehavior };
+    return { container, row, bubble, fanoutSlot, liveStatusEl, leadContent, prevScrollBehavior };
   }
 
   function createLiveAgentBubble(fanOutQueries = [], language = 'en') {
@@ -1308,6 +1318,18 @@ function initChatEngine() {
       setLeadHtml(html) {
         targets.forEach((t) => {
           t.leadContent.innerHTML = html;
+        });
+      },
+      setStatus(msg) {
+        targets.forEach((t) => {
+          if (!t.liveStatusEl) return;
+          const textEl = t.liveStatusEl.querySelector('.nlweb-live-status-text');
+          if (msg) {
+            if (textEl) textEl.textContent = msg;
+            t.liveStatusEl.hidden = false;
+          } else {
+            t.liveStatusEl.hidden = true;
+          }
         });
       },
       clearFanout() {
@@ -1356,8 +1378,9 @@ function initChatEngine() {
     const finalHtml = renderMarkdown(targetText);
 
     liveBubble.targets.forEach((target) => {
-      const { container, row, bubble, fanoutSlot, leadContent, prevScrollBehavior } = target;
+      const { container, row, bubble, fanoutSlot, liveStatusEl, leadContent, prevScrollBehavior } = target;
       container.style.scrollBehavior = prevScrollBehavior || '';
+      if (liveStatusEl) liveStatusEl.remove();
 
       if (fanoutSlot) {
         if (cleanFanOut.length === 0) {
@@ -1959,6 +1982,7 @@ function initChatEngine() {
 
   function disableLocalAi() {
     setLocalAiEnabledStorage(false);
+    localAiPreparedLang = '';
     pendingQuestionAfterEnable = '';
     syncLocalAiUi(false);
     try {
@@ -1967,8 +1991,9 @@ function initChatEngine() {
     renderMessages(true);
   }
 
-  async function finalizeEnableLocalAi(mod) {
+  async function finalizeEnableLocalAi(mod, preparedLang = '') {
     setLocalAiEnabledStorage(true);
+    if (preparedLang) localAiPreparedLang = preparedLang;
     syncLocalAiUi(true);
     hideLocalAiPopover();
 
@@ -2010,7 +2035,7 @@ function initChatEngine() {
       if (!avail.needsDownload) {
         isPreparingLocalAi = false;
         await mod.prepareLocalAi({ targetLang });
-        await finalizeEnableLocalAi(mod);
+        await finalizeEnableLocalAi(mod, targetLang);
         return;
       }
 
@@ -2058,7 +2083,7 @@ function initChatEngine() {
         }
       });
       isPreparingLocalAi = false;
-      await finalizeEnableLocalAi(mod);
+      await finalizeEnableLocalAi(mod, targetLang);
     } catch (err) {
       isPreparingLocalAi = false;
       syncLocalAiUi(false);
@@ -2124,44 +2149,54 @@ function initChatEngine() {
 
     let liveBubble = null;
     let streamedSuccessfully = false;
+    let currentStatusMsg = '';
     const gatheredFanOut = [];
     let fanOutLang = 'en';
 
     const updateTypingStatus = (statusMsg) => {
+      currentStatusMsg = statusMsg || '';
+      if (liveBubble) {
+        liveBubble.setStatus(currentStatusMsg);
+      }
       document.querySelectorAll('#nlwebTypingIndicator .nlweb-typing-label, #askTypingIndicator .nlweb-typing-label').forEach((el) => {
-        el.textContent = statusMsg;
+        el.textContent = currentStatusMsg;
       });
     };
 
     try {
       const mod = await loadLocalRagModule();
       const targetLang = (document.documentElement.lang || 'en').trim().toLowerCase() || 'en';
-      const avail = await mod.checkLocalAiAvailability(targetLang);
 
-      if (!avail.supported) {
-        disableLocalAi();
-        isGenerating = false;
-        isStreaming = false;
-        showLocalAiPopover(avail.reason === 'model_unavailable' ? 'model_unavailable' : 'unsupported');
-        messages.push({
-          role: 'agent',
-          content: 'On-Device AI is unavailable in this browser. Switched back to standard Cloud mode — please resend or continue below.',
-          sources: []
-        });
-        messagesVersion++;
-        return;
+      // Fast-path: skip repeated availability & prepare IPC checks when already confirmed in this tab
+      if (localAiPreparedLang !== targetLang) {
+        const avail = await mod.checkLocalAiAvailability(targetLang);
+
+        if (!avail.supported) {
+          disableLocalAi();
+          isGenerating = false;
+          isStreaming = false;
+          showLocalAiPopover(avail.reason === 'model_unavailable' ? 'model_unavailable' : 'unsupported');
+          messages.push({
+            role: 'agent',
+            content: 'On-Device AI is unavailable in this browser. Switched back to standard Cloud mode — please resend or continue below.',
+            sources: []
+          });
+          messagesVersion++;
+          return;
+        }
+
+        if (avail.needsDownload) {
+          pendingQuestionAfterEnable = userQuestion;
+          isGenerating = false;
+          isStreaming = false;
+          syncLocalAiUi(false);
+          showLocalAiPopover('consent');
+          return;
+        }
+
+        await mod.prepareLocalAi({ targetLang, signal: abortController.signal });
+        localAiPreparedLang = targetLang;
       }
-
-      if (avail.needsDownload) {
-        pendingQuestionAfterEnable = userQuestion;
-        isGenerating = false;
-        isStreaming = false;
-        syncLocalAiUi(false);
-        showLocalAiPopover('consent');
-        return;
-      }
-
-      await mod.prepareLocalAi({ targetLang, signal: abortController.signal });
 
       const result = await mod.runLocalRagTurn({
         question: userQuestion,
@@ -2180,12 +2215,16 @@ function initChatEngine() {
           } else {
             liveBubble.setFanout(gatheredFanOut, fanOutLang);
           }
+          if (liveBubble && currentStatusMsg) {
+            liveBubble.setStatus(currentStatusMsg);
+          }
         },
         onChunk: (accumulatedText) => {
           if (!liveBubble) {
             liveBubble = createLiveAgentBubble(gatheredFanOut, fanOutLang);
           }
           if (liveBubble) {
+            if (currentStatusMsg) liveBubble.setStatus(currentStatusMsg);
             liveBubble.setLeadHtml(renderMarkdownWithCursor(accumulatedText));
           }
         }
