@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/styles.css?v=5.9">
 <script src="/js/script.js?v=5.10" defer></script>
-<script src="/js/chat-widget.js?v=5.2" defer fetchpriority="low"></script>
+<script src="/js/chat-widget.js?v=5.8" defer fetchpriority="low"></script>
 </head>
 <body id="top">
 
@@ -143,13 +143,14 @@
       </div>
     </section>
 
-    <!-- SECTION 5: THIRD-PARTY AI PROCESSING -->
+    <!-- SECTION 5: THIRD-PARTY AND ON-DEVICE AI PROCESSING -->
     <section id="ai-processing" class="terms-section">
       <div class="panel card-3d terms-panel">
-        <h2 class="section-title">5. Third-Party AI Processing</h2>
+        <h2 class="section-title">5. Third-Party and Optional On-Device AI Processing</h2>
         <p>To answer questions, the Radu Stoian Profile services &mdash; including the MCP service, the conversational Ask endpoint, the website Chatbot widget, and the API &mdash; may use the Google Gemini API to classify query intent, apply safety checks, detect language, generate between one and three search queries for internal knowledge-base retrieval, and refine or synthesise a natural-language answer when that feature is enabled.</p>
         <p>When Gemini processing is unavailable because the API key is not configured, quota is exhausted, or a request fails or times out, the service falls back to internal search and retrieval within the Cloudflare Worker.</p>
-        <p>When Gemini is used, relevant query content is sent to Google for processing. Google's handling of that content is governed by the applicable Gemini API terms and privacy commitments. Users should not submit sensitive or confidential information.</p>
+        <p>When Cloud Gemini is used, relevant query content is sent to Google for processing. Google's handling of that content is governed by the applicable Gemini API terms and privacy commitments. Users should not submit sensitive or confidential information.</p>
+        <p><strong>Optional On-Device AI Mode:</strong> On supported desktop versions of Google Chrome, visitors may optionally toggle <em>On-Device AI</em> on at any time or choose to continue locally after reaching the 10-question Cloud Gemini limit. In this mode, language detection, query and response translation (via Chrome's Language Detector and Translator APIs), search query planning, and answer synthesis (via Chrome's Prompt API / Gemini Nano) run locally on your device rather than calling the Google Gemini API. Knowledge-base and Cloudflare AI Search retrieval still sends your search query to the Cloudflare Worker endpoint and remains subject to server-side safety guardrails and Section 4 observability logging. Enabling On-Device AI may prompt Chrome to download local AI (~1&ndash;2 GB) or language-pack (~30 MB) models directly from Google after your explicit confirmation; toggle state and conversation history are kept only in tab-scoped <code>sessionStorage</code> with zero cookies.</p>
         <p>The service also records the original query text, requesting agent type, and request city and country as Cloudflare Worker observability metrics. The default retention period for the relevant observability dataset is seven days; legacy Log Explorer datasets may have 30-day retention, depending on configuration.</p>
       </div>
     </section>
@@ -162,7 +163,7 @@
         <ul>
           <li><strong>No Confidential or Sensitive Data:</strong> Do not submit passwords, API keys, private credentials, or sensitive personal data in any queries.</li>
           <li><strong>No Abusive or Malicious Requests:</strong> Do not transmit prompt injections, automated denial-of-service floods, or illegal materials.</li>
-          <li><strong>Rate Limits:</strong> Respect operational limits. The on-site chatbot maintains a 10-question limit per 24-hour session window to manage API costs in this testing environment. Programmatic requests should handle HTTP 429 rate limits gracefully.</li>
+          <li><strong>Rate Limits:</strong> Respect operational limits. The on-site chatbot maintains a 10-question limit per 24-hour session window for Cloud Gemini answers to manage API costs in this testing environment. Visitors on supported Chrome desktop browsers may switch to optional On-Device AI (including to continue after reaching the Cloud limit), which remains subject to a separate fair-use retrieval rate limit on the Cloudflare Worker. Programmatic requests should handle HTTP 429 rate limits gracefully.</li>
           <li><strong>Accurate Agent Attribution:</strong> Third-party plugins and AI assistants should provide an informative User-Agent or client header and accurately present answers as retrieved from Radu Stoian's personal site.</li>
         </ul>
       </div>

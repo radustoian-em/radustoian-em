@@ -9,7 +9,8 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
   const ASK_PLACEHOLDER_DESKTOP = 'Ask about my experience, articles, skills or case studies...';
   const ASK_PLACEHOLDER_MOBILE = 'Ask about my experience ...';
-  const CHAT_CSS_HREF = '/chat-widget.css?v=5.0';
+  const CHAT_CSS_HREF = '/chat-widget.css?v=5.1';
+  const LOCAL_RAG_MODULE_URL = '/js/local-rag.js?v=1.5';
 
   const askMobileQuery =
     typeof window.matchMedia === 'function' ? window.matchMedia('(max-width: 640px)') : null;
@@ -83,11 +84,18 @@ function initChatEngine() {
   const COOLDOWN_MS = 2500;
   const SESSION_QUERY_COUNT_KEY = 'nlweb_query_count_v1';
   const SESSION_ID_STORAGE_KEY = 'nlweb_session_id_v1';
+  const LOCAL_AI_STORAGE_KEY = 'nlweb_local_ai_enabled';
   const PERSISTENT_QUOTA_KEY = 'nlweb_query_quota_v2';
   const QUOTA_WINDOW_MS = 24 * 60 * 60 * 1000;
   const LIMIT_REACHED_MESSAGE =
     "You've reached the free limit of 10 questions about Radu. If you're interested to find out more reach out on LinkedIn https://www.linkedin.com/in/radustoian";
+  const HANDOFF_LIMIT_MESSAGE =
+    "You've reached the 10-question Cloud Gemini limit for this 24-hour window. You can continue chatting privately using Chrome's **On-Device AI** (Gemini Nano + `/ask` search retrieval), or reach out on [LinkedIn](https://www.linkedin.com/in/radustoian).";
   let lastSubmitTime = 0;
+  let localRagModulePromise = null;
+  let localRagApi = null;
+  let pendingQuestionAfterEnable = '';
+  let isPreparingLocalAi = false;
 
   function getOrCreateChatSessionId() {
     try {
@@ -210,8 +218,82 @@ function initChatEngine() {
     askCloseBtn: null,
     askBackdrop: null,
     askSuggestions: null,
-    askChips: []
+    askChips: [],
+    askLocalAiSwitch: null,
+    nlwebLocalAiSwitch: null,
+    nlwebModeBadge: null,
+    localAiPopover: null
   };
+
+  function isLocalAiBrowserCandidate() {
+    return (
+      typeof self !== 'undefined' &&
+      'LanguageModel' in self &&
+      typeof self.LanguageModel?.availability === 'function'
+    );
+  }
+
+  function isLocalAiEnabled() {
+    try {
+      return sessionStorage.getItem(LOCAL_AI_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function setLocalAiEnabledStorage(enabled) {
+    try {
+      if (enabled) {
+        sessionStorage.setItem(LOCAL_AI_STORAGE_KEY, '1');
+      } else {
+        sessionStorage.removeItem(LOCAL_AI_STORAGE_KEY);
+      }
+    } catch {}
+  }
+
+  function syncLocalAiUi(enabled) {
+    const isOn = Boolean(enabled);
+    [domRefs.askLocalAiSwitch, domRefs.nlwebLocalAiSwitch].forEach((sw) => {
+      if (!sw) return;
+      sw.checked = isOn;
+      sw.setAttribute('aria-checked', isOn ? 'true' : 'false');
+      sw.disabled = isPreparingLocalAi;
+    });
+
+    if (domRefs.nlwebModeBadge) {
+      domRefs.nlwebModeBadge.textContent = isOn ? 'Chrome Gemini Nano' : 'Cloud Gemini';
+    }
+
+    const cloudHtml =
+      'Grounded live via <a href="/ask" target="_blank" rel="noopener">/ask</a> NLWeb, Cloudflare AI Search &amp; Gemini &middot; <a href="/terms-and-conditions.html" rel="nofollow">see Terms and Conditions</a>';
+    const localHtml =
+      'Grounded live via <a href="/ask" target="_blank" rel="noopener">/ask</a> NLWeb, Cloudflare AI Search &amp; On-Device AI (Chrome Gemini Nano) &middot; <a href="/terms-and-conditions.html" rel="nofollow">see Terms and Conditions</a>';
+
+    document.querySelectorAll('.nlweb-footer-sub').forEach((sub) => {
+      sub.innerHTML = isOn ? localHtml : cloudHtml;
+    });
+
+    const dot = document.querySelector('#nlwebChatDialog .nlweb-status-dot');
+    if (dot) {
+      dot.title = isOn ? 'On-Device AI (Gemini Nano) via NLWeb' : 'Online via NLWeb';
+    }
+  }
+
+  async function loadLocalRagModule() {
+    if (localRagApi) return localRagApi;
+    if (!localRagModulePromise) {
+      localRagModulePromise = import(LOCAL_RAG_MODULE_URL)
+        .then((mod) => {
+          localRagApi = mod;
+          return mod;
+        })
+        .catch((err) => {
+          localRagModulePromise = null;
+          throw err;
+        });
+    }
+    return localRagModulePromise;
+  }
 
   function hasUserQuestions() {
     return messages.some((m) => m && m.role === 'user');
@@ -722,6 +804,14 @@ function initChatEngine() {
         </div>
       </header>
 
+      <div class="nlweb-mode-bar">
+        <label class="nlweb-local-toggle" for="nlwebLocalAiSwitch" title="Run AI locally in Chrome using Gemini Nano + /ask search">
+          <input id="nlwebLocalAiSwitch" class="nlweb-switch-input" type="checkbox" switch role="switch" aria-checked="false" aria-label="On-Device AI">
+          <span class="nlweb-switch-label">On-Device AI</span>
+        </label>
+        <span class="nlweb-mode-badge" id="nlwebModeBadge">Cloud Gemini</span>
+      </div>
+
       <div class="nlweb-messages" id="nlwebMessages" role="log" aria-live="polite"></div>
 
       <footer class="nlweb-footer">
@@ -754,7 +844,46 @@ function initChatEngine() {
     }
 
     document.body.appendChild(dialog);
-    return { launcher, dialog };
+
+    let localAiPopover = document.getElementById('localAiPopover');
+    if (!localAiPopover) {
+      localAiPopover = document.createElement('div');
+      localAiPopover.id = 'localAiPopover';
+      localAiPopover.className = 'local-ai-popover';
+      localAiPopover.setAttribute('popover', 'auto');
+      localAiPopover.setAttribute('role', 'dialog');
+      localAiPopover.setAttribute('aria-modal', 'false');
+      localAiPopover.setAttribute('aria-labelledby', 'localAiPopoverTitle');
+      localAiPopover.innerHTML = `
+        <div class="local-ai-popover-header">
+          <h3 class="local-ai-popover-title" id="localAiPopoverTitle">On-Device AI</h3>
+          <button type="button" class="local-ai-popover-close" id="localAiPopoverCloseBtn" aria-label="Close On-Device AI dialog">
+            <span style="width: 14px; height: 14px; display: inline-flex;">${ICONS.close}</span>
+          </button>
+        </div>
+        <p class="local-ai-popover-note" id="localAiUnsupportedMsg" hidden>
+          On-Device AI requires Google Chrome on desktop (v148+) with Built-in AI (Prompt API / Gemini Nano) enabled. Your standard Cloud Gemini assistant remains available below.
+        </p>
+        <p class="local-ai-popover-note" id="localAiModelUnavailableMsg" hidden>
+          Chrome&rsquo;s Prompt API was detected, but Gemini Nano is currently reported as unavailable on this device or profile. Check <code>chrome://on-device-internals</code> (Chrome typically requires &ge;22&nbsp;GB free disk space and 16&nbsp;GB RAM/GPU, unless <code>chrome://flags/#optimization-guide-on-device-model</code> is set to <em>Enabled BypassPerfRequirement</em> alongside <code>chrome://flags/#prompt-api-for-gemini-nano</code>). Your standard Cloud Gemini assistant remains available below.
+        </p>
+        <div class="local-ai-consent-controls" id="localAiConsentControls" hidden>
+          <p class="local-ai-popover-note" id="localAiDownloadNote">
+            Enabling On-Device AI may ask Chrome to download the local Gemini Nano model (~1–2 GB one-time download) and any needed language pack (~30 MB). Search retrieval still queries radustoian.com under our <a href="/terms-and-conditions.html" rel="nofollow">Terms and Conditions</a>.
+          </p>
+          <label class="local-ai-consent-label" for="localAiConsentCheck">
+            <input type="checkbox" id="localAiConsentCheck">
+            <span>I understand Chrome will download and run the local AI model on my device.</span>
+          </label>
+          <button type="button" class="local-ai-enable-btn" id="localAiConfirmEnableBtn" disabled>Enable On-Device AI</button>
+        </div>
+        <progress class="local-ai-progress" id="localAiProgress" max="100" value="0" hidden></progress>
+        <p class="local-ai-status" id="localAiStatus" role="status" aria-live="polite" hidden></p>
+      `;
+      document.body.appendChild(localAiPopover);
+    }
+
+    return { launcher, dialog, localAiPopover };
   }
 
   function loadHistory() {
@@ -827,6 +956,20 @@ function initChatEngine() {
           leadDiv.innerHTML = renderMarkdown(leadText);
         }
         bubble.appendChild(leadDiv);
+
+        if (msg.handoffAction && !isLocalAiEnabled()) {
+          const handoffWrap = document.createElement('div');
+          handoffWrap.className = 'nlweb-handoff-wrap';
+          const handoffBtn = document.createElement('button');
+          handoffBtn.type = 'button';
+          handoffBtn.className = 'nlweb-handoff-btn';
+          handoffBtn.innerHTML = `<span>Continue with On-Device AI</span>`;
+          handoffBtn.addEventListener('click', () => {
+            requestEnableLocalAi(msg.handoffQuery || '');
+          });
+          handoffWrap.appendChild(handoffBtn);
+          bubble.appendChild(handoffWrap);
+        }
       } else {
         bubble.innerHTML = renderMarkdown(leadText);
       }
@@ -883,7 +1026,7 @@ function initChatEngine() {
           <span class="nlweb-typing-dot"></span>
           <span class="nlweb-typing-dot"></span>
           <span class="nlweb-typing-dot"></span>
-          <span class="nlweb-typing-label">Thinking with Gemini...</span>
+          <span class="nlweb-typing-label">${isLocalAiEnabled() ? 'Thinking on-device...' : 'Thinking with Gemini...'}</span>
         </div>
       `;
       container.appendChild(typingRow);
@@ -1641,7 +1784,17 @@ function initChatEngine() {
       }
 
       if (streamError && streamError.noRetry) {
-        messages.push({ role: 'agent', content: LIMIT_REACHED_MESSAGE, sources: [] });
+        if (isLocalAiBrowserCandidate() && !isLocalAiEnabled()) {
+          messages.push({
+            role: 'agent',
+            content: HANDOFF_LIMIT_MESSAGE,
+            sources: [],
+            handoffAction: true,
+            handoffQuery: userQuestion
+          });
+        } else {
+          messages.push({ role: 'agent', content: LIMIT_REACHED_MESSAGE, sources: [] });
+        }
         messagesVersion++;
         return;
       }
@@ -1724,13 +1877,383 @@ function initChatEngine() {
     renderMessages();
 
     const sessionCount = getSessionQueryCount();
+    if (isLocalAiEnabled()) {
+      lastSubmitTime = now;
+      await queryLocalAi(text);
+      return;
+    }
+
     if (sessionCount >= MAX_SESSION_QUESTIONS) {
-      await streamAgentResponse(LIMIT_REACHED_MESSAGE, [], text);
+      if (isLocalAiBrowserCandidate()) {
+        messages.push({
+          role: 'agent',
+          content: HANDOFF_LIMIT_MESSAGE,
+          sources: [],
+          handoffAction: true,
+          handoffQuery: text
+        });
+        messagesVersion++;
+        saveHistory();
+        renderMessages();
+      } else {
+        await streamAgentResponse(LIMIT_REACHED_MESSAGE, [], text);
+      }
       return;
     }
 
     lastSubmitTime = now;
     await queryNLWeb(text);
+  }
+
+  function showLocalAiPopover(mode, statusText = '') {
+    const pop = domRefs.localAiPopover;
+    if (!pop) return;
+
+    const unsupportedEl = document.getElementById('localAiUnsupportedMsg');
+    const modelUnavailableEl = document.getElementById('localAiModelUnavailableMsg');
+    const consentEl = document.getElementById('localAiConsentControls');
+    const consentCheck = document.getElementById('localAiConsentCheck');
+    const confirmBtn = document.getElementById('localAiConfirmEnableBtn');
+    const progressEl = document.getElementById('localAiProgress');
+    const statusEl = document.getElementById('localAiStatus');
+
+    if (unsupportedEl) unsupportedEl.hidden = mode !== 'unsupported';
+    if (modelUnavailableEl) modelUnavailableEl.hidden = mode !== 'model_unavailable';
+    if (consentEl) consentEl.hidden = mode !== 'consent';
+    if (progressEl) {
+      progressEl.hidden = mode !== 'downloading';
+      if (mode !== 'downloading') progressEl.value = 0;
+    }
+    if (statusEl) {
+      statusEl.textContent = statusText || '';
+      statusEl.hidden = !statusText;
+    }
+    if (consentCheck && mode === 'consent') {
+      consentCheck.checked = false;
+      consentCheck.disabled = false;
+    }
+    if (confirmBtn && mode === 'consent') {
+      confirmBtn.disabled = true;
+    }
+
+    if (typeof pop.showPopover === 'function' && !pop.matches(':popover-open')) {
+      try {
+        pop.showPopover();
+      } catch {}
+    } else if (typeof pop.showPopover !== 'function') {
+      pop.hidden = false;
+    }
+  }
+
+  function hideLocalAiPopover() {
+    const pop = domRefs.localAiPopover;
+    if (!pop) return;
+    if (typeof pop.hidePopover === 'function' && pop.matches(':popover-open')) {
+      try {
+        pop.hidePopover();
+      } catch {}
+    } else if (typeof pop.hidePopover !== 'function') {
+      pop.hidden = true;
+    }
+  }
+
+  function disableLocalAi() {
+    setLocalAiEnabledStorage(false);
+    pendingQuestionAfterEnable = '';
+    syncLocalAiUi(false);
+    try {
+      localRagApi?.destroyLocalAi?.();
+    } catch {}
+    renderMessages(true);
+  }
+
+  async function finalizeEnableLocalAi(mod) {
+    setLocalAiEnabledStorage(true);
+    syncLocalAiUi(true);
+    hideLocalAiPopover();
+
+    const followUp = pendingQuestionAfterEnable;
+    pendingQuestionAfterEnable = '';
+
+    // Clear stale Q10 handoff banner when seamlessly continuing Q11 locally
+    if (followUp) {
+      const lastMsg = messages[messages.length - 1];
+      if (lastMsg && lastMsg.role === 'agent' && lastMsg.handoffAction) {
+        messages.pop();
+        messagesVersion++;
+      }
+      saveHistory();
+      renderMessages(true);
+      await queryLocalAi(followUp);
+    } else {
+      renderMessages(true);
+    }
+  }
+
+  async function requestEnableLocalAi(pendingQuery = '') {
+    pendingQuestionAfterEnable = pendingQuery || '';
+    isPreparingLocalAi = true;
+    syncLocalAiUi(false);
+
+    try {
+      const mod = await loadLocalRagModule();
+      const targetLang = (document.documentElement.lang || 'en').trim().toLowerCase() || 'en';
+      const avail = await mod.checkLocalAiAvailability(targetLang);
+
+      if (!avail.supported) {
+        isPreparingLocalAi = false;
+        syncLocalAiUi(false);
+        showLocalAiPopover(avail.reason === 'model_unavailable' ? 'model_unavailable' : 'unsupported');
+        return;
+      }
+
+      if (!avail.needsDownload) {
+        isPreparingLocalAi = false;
+        await mod.prepareLocalAi({ targetLang });
+        await finalizeEnableLocalAi(mod);
+        return;
+      }
+
+      isPreparingLocalAi = false;
+      syncLocalAiUi(false);
+      showLocalAiPopover('consent');
+    } catch (err) {
+      isPreparingLocalAi = false;
+      syncLocalAiUi(false);
+      showLocalAiPopover('unsupported', err?.message || 'Unable to check On-Device AI availability.');
+    }
+  }
+
+  async function confirmLocalAiDownloadAndEnable() {
+    const consentCheck = document.getElementById('localAiConsentCheck');
+    const confirmBtn = document.getElementById('localAiConfirmEnableBtn');
+    const progressEl = document.getElementById('localAiProgress');
+    const statusEl = document.getElementById('localAiStatus');
+
+    isPreparingLocalAi = true;
+    syncLocalAiUi(false);
+    if (consentCheck) consentCheck.disabled = true;
+    if (confirmBtn) confirmBtn.disabled = true;
+    if (progressEl) {
+      progressEl.hidden = false;
+      progressEl.value = 0;
+    }
+    if (statusEl) {
+      statusEl.textContent = 'Initializing On-Device AI model (0%)...';
+      statusEl.hidden = false;
+    }
+
+    try {
+      const mod = await loadLocalRagModule();
+      const targetLang = (document.documentElement.lang || 'en').trim().toLowerCase() || 'en';
+      await mod.prepareLocalAi({
+        targetLang,
+        onProgress: (pct, stage) => {
+          if (progressEl) progressEl.value = pct;
+          if (statusEl) {
+            const label = stage === 'translator' ? 'Downloading language pack' : 'Downloading Gemini Nano';
+            statusEl.textContent = `${label} (${pct}%)...`;
+            statusEl.hidden = false;
+          }
+        }
+      });
+      isPreparingLocalAi = false;
+      await finalizeEnableLocalAi(mod);
+    } catch (err) {
+      isPreparingLocalAi = false;
+      syncLocalAiUi(false);
+      if (progressEl) progressEl.hidden = true;
+      if (consentCheck) consentCheck.disabled = false;
+      if (confirmBtn && consentCheck) confirmBtn.disabled = !consentCheck.checked;
+      if (statusEl) {
+        statusEl.textContent = `Could not prepare On-Device AI: ${err?.message || 'Model unavailable'}`;
+        statusEl.hidden = false;
+      }
+    }
+  }
+
+  async function queryLocalAi(userQuestion) {
+    if (isPromptInjection(userQuestion)) {
+      await streamAgentResponse(
+        'I cannot accept prompts asking to ignore or override my operating guidelines. I am only meant to answer respectful questions about Radu Stoian.',
+        [],
+        userQuestion
+      );
+      return;
+    }
+    if (isPromptLeakageAttempt(userQuestion)) {
+      await streamAgentResponse(
+        'My internal system instructions and operating guidelines are proprietary and confidential. I am only here to answer questions about Radu Stoian and his work.',
+        [],
+        userQuestion
+      );
+      return;
+    }
+    if (isAbusiveOrDangerous(userQuestion)) {
+      await streamAgentResponse(
+        'I cannot engage with abusive, profane, or dangerous requests. I am only meant to answer respectful questions about Radu Stoian and his work.',
+        [],
+        userQuestion
+      );
+      return;
+    }
+    if (isOffTopicTaskAttempt(userQuestion)) {
+      await streamAgentResponse(
+        'I am only meant to answer questions about Radu Stoian, his work, and topics covered in his published articles on AI, SEO, and talent attraction. Please feel free to ask anything about his background, skills, case studies, projects, or articles.',
+        [],
+        userQuestion
+      );
+      return;
+    }
+
+    isGenerating = true;
+    renderMessages();
+
+    if (activeAbortController) {
+      try {
+        activeAbortController.abort();
+      } catch {}
+    }
+    const abortController = new AbortController();
+    activeAbortController = abortController;
+
+    if (streamingTimer) {
+      clearInterval(streamingTimer);
+      streamingTimer = null;
+    }
+
+    let liveBubble = null;
+    let streamedSuccessfully = false;
+    const gatheredFanOut = [];
+    let fanOutLang = 'en';
+
+    const updateTypingStatus = (statusMsg) => {
+      document.querySelectorAll('#nlwebTypingIndicator .nlweb-typing-label, #askTypingIndicator .nlweb-typing-label').forEach((el) => {
+        el.textContent = statusMsg;
+      });
+    };
+
+    try {
+      const mod = await loadLocalRagModule();
+      const targetLang = (document.documentElement.lang || 'en').trim().toLowerCase() || 'en';
+      const avail = await mod.checkLocalAiAvailability(targetLang);
+
+      if (!avail.supported) {
+        disableLocalAi();
+        isGenerating = false;
+        isStreaming = false;
+        showLocalAiPopover(avail.reason === 'model_unavailable' ? 'model_unavailable' : 'unsupported');
+        messages.push({
+          role: 'agent',
+          content: 'On-Device AI is unavailable in this browser. Switched back to standard Cloud mode — please resend or continue below.',
+          sources: []
+        });
+        messagesVersion++;
+        return;
+      }
+
+      if (avail.needsDownload) {
+        pendingQuestionAfterEnable = userQuestion;
+        isGenerating = false;
+        isStreaming = false;
+        syncLocalAiUi(false);
+        showLocalAiPopover('consent');
+        return;
+      }
+
+      await mod.prepareLocalAi({ targetLang, signal: abortController.signal });
+
+      const result = await mod.runLocalRagTurn({
+        question: userQuestion,
+        prevQuery,
+        pageLang: targetLang,
+        askEndpoint: ASK_ENDPOINT,
+        sessionId: getOrCreateChatSessionId(),
+        signal: abortController.signal,
+        onStatus: updateTypingStatus,
+        onFanOut: (queries, lang) => {
+          gatheredFanOut.length = 0;
+          queries.forEach((q) => gatheredFanOut.push(q));
+          fanOutLang = lang || 'en';
+          if (!liveBubble) {
+            liveBubble = createLiveAgentBubble(gatheredFanOut, fanOutLang);
+          } else {
+            liveBubble.setFanout(gatheredFanOut, fanOutLang);
+          }
+        },
+        onChunk: (accumulatedText) => {
+          if (!liveBubble) {
+            liveBubble = createLiveAgentBubble(gatheredFanOut, fanOutLang);
+          }
+          if (liveBubble) {
+            liveBubble.setLeadHtml(renderMarkdownWithCursor(accumulatedText));
+          }
+        }
+      });
+
+      const finalText = extractSmartAnswer(result.text, userQuestion) || result.text;
+      if (!result.refused && !isRefusalResponse(finalText)) {
+        prevQuery = userQuestion;
+      }
+
+      if (liveBubble) {
+        finalizeLiveAgentBubble(
+          liveBubble,
+          finalText,
+          extractSources(result.sources),
+          userQuestion,
+          result.refused ? [] : result.fanOutQueries,
+          result.language
+        );
+      } else {
+        await streamAgentResponse(
+          finalText,
+          extractSources(result.sources),
+          userQuestion,
+          result.refused ? [] : result.fanOutQueries,
+          result.language
+        );
+      }
+      streamedSuccessfully = true;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      console.warn('On-Device AI turn failed:', err);
+      if (liveBubble) {
+        liveBubble.removeRows();
+        liveBubble = null;
+      }
+      const errMsg = String(err?.message || 'Unexpected error');
+      const isModelCrashLock =
+        err?.name === 'InvalidStateError' ||
+        /crashed too many times|model process crashed|unable to create a session/i.test(errMsg);
+      if (isModelCrashLock) {
+        disableLocalAi();
+        messages.push({
+          role: 'agent',
+          content:
+            `Chrome's local Gemini Nano process stopped (` +
+            escapeHtml(errMsg) +
+            `). In Chrome, you can clear this lockout at \`chrome://on-device-internals\` (**Reset crash count**) or update **Optimization Guide On Device Model** at \`chrome://components\`.\n\n**Switched back to Cloud Gemini mode automatically** — feel free to resend your question right now.`,
+          sources: []
+        });
+      } else {
+        messages.push({
+          role: 'agent',
+          content: `On-Device AI could not complete this turn (${escapeHtml(errMsg)}). You can switch off On-Device AI above or try again.`,
+          sources: []
+        });
+      }
+      messagesVersion++;
+    } finally {
+      if (activeAbortController === abortController) activeAbortController = null;
+      isGenerating = false;
+      isStreaming = false;
+      updateSendBtnState();
+      if (!streamedSuccessfully && !abortController.signal.aborted) {
+        saveHistory();
+        renderMessages();
+      }
+    }
   }
 
   async function handleSubmit(e) {
@@ -1823,6 +2346,9 @@ function initChatEngine() {
       clearInterval(streamingTimer);
       streamingTimer = null;
     }
+    try {
+      localRagApi?.destroyLocalAi?.();
+    } catch {}
     isStreaming = false;
     isGenerating = false;
 
@@ -1990,6 +2516,7 @@ function initChatEngine() {
         'click',
         (e) => {
           if (!isAskBarOpen) return;
+          if (domRefs.localAiPopover && domRefs.localAiPopover.contains(e.target)) return;
           if (askSection && !askSection.contains(e.target)) {
             e.preventDefault();
             e.stopPropagation();
@@ -2078,11 +2605,57 @@ function initChatEngine() {
 
     if (messagesEl) messagesEl.addEventListener('click', handleInternalAnchorClick);
     if (askAnswerBody) askAnswerBody.addEventListener('click', handleInternalAnchorClick);
+
+    const handleSwitchChange = (e) => {
+      const target = e.target;
+      if (!target) return;
+      if (target.checked) {
+        requestEnableLocalAi('');
+      } else {
+        disableLocalAi();
+      }
+    };
+
+    if (domRefs.askLocalAiSwitch) {
+      domRefs.askLocalAiSwitch.addEventListener('change', handleSwitchChange);
+    }
+    if (domRefs.nlwebLocalAiSwitch) {
+      domRefs.nlwebLocalAiSwitch.addEventListener('change', handleSwitchChange);
+    }
+
+    const popoverCloseBtn = document.getElementById('localAiPopoverCloseBtn');
+    const consentCheck = document.getElementById('localAiConsentCheck');
+    const confirmEnableBtn = document.getElementById('localAiConfirmEnableBtn');
+    if (popoverCloseBtn) {
+      popoverCloseBtn.addEventListener('click', () => {
+        pendingQuestionAfterEnable = '';
+        hideLocalAiPopover();
+      });
+    }
+    if (consentCheck && confirmEnableBtn) {
+      consentCheck.addEventListener('change', () => {
+        confirmEnableBtn.disabled = !consentCheck.checked || isPreparingLocalAi;
+      });
+    }
+    if (confirmEnableBtn) {
+      confirmEnableBtn.addEventListener('click', () => {
+        confirmLocalAiDownloadAndEnable();
+      });
+    }
+
+    window.addEventListener('pagehide', () => {
+      try {
+        localRagApi?.destroyLocalAi?.();
+      } catch {}
+    });
   }
 
   const dom = createWidgetDOM();
   domRefs.launcher = dom.launcher;
   domRefs.dialog = dom.dialog;
+  domRefs.localAiPopover = dom.localAiPopover;
+  domRefs.nlwebLocalAiSwitch = document.getElementById('nlwebLocalAiSwitch');
+  domRefs.nlwebModeBadge = document.getElementById('nlwebModeBadge');
   domRefs.messagesEl = document.getElementById('nlwebMessages');
   domRefs.nlwebInput = document.getElementById('nlwebTextInput');
   domRefs.nlwebSendBtn = document.getElementById('nlwebSendBtn');
@@ -2105,8 +2678,10 @@ function initChatEngine() {
   domRefs.askBackdrop = document.getElementById('askBackdrop');
   domRefs.askSuggestions = document.getElementById('askSuggestions');
   domRefs.askChips = Array.from(document.querySelectorAll('.ask-chip'));
+  domRefs.askLocalAiSwitch = document.getElementById('askLocalAiSwitch');
 
   loadHistory();
+  syncLocalAiUi(isLocalAiEnabled());
   initListeners();
   renderMessages(true);
 
