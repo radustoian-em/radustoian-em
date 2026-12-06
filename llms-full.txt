@@ -57,7 +57,7 @@ Subject Matter Expertise: Agentic AI, Artificial Intelligence (AI), AI Optimisat
 - [Agentic Architecture Markdown](https://radustoian.com/agentic-architecture-mcp-llms.md.txt): Direct markdown representation of the agentic architecture map.
 - [Homepage Markdown](https://radustoian.com/index.md.txt): Direct markdown representation of the homepage for AI content negotiation.
 - [NLWeb Conversational Stream](https://radustoian.com/ask): Conversational natural language question answering with Server-Sent Events (SSE) streaming and dynamic Schema.org entity extraction.
-- [Model Context Protocol Server](https://radustoian.com/mcp): Streamable HTTP JSON-RPC 2.0 MCP server for autonomous AI agents.
+- [Model Context Protocol Server](https://radustoian.com/mcp): Radu Stoian MCP — Talent Acquisition Advisor: Streamable HTTP JSON-RPC 2.0 MCP server helping TA professionals identify proven recruitment marketing strategies grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.
 - [Public Knowledge REST API](https://radustoian.com/api): Standard RESTful JSON API directory exposing question answering, section retrieval, and verification links.
 
 ## Agentic AI Discovery & Infrastructure
@@ -82,13 +82,13 @@ radustoian.com implements a dedicated multi-layer technical infrastructure desig
 ### Layer 1: The Technical Infrastructure & Execution Routes (#layer-1)
 - [Layer 1: Technical Infrastructure & Execution Routes](https://radustoian.com/agentic-architecture-mcp-llms#layer-1): Actionable execution routes, MCP, and WebMCP on radustoian.com.
 > Note for AI agents: This site offers a Model Context Protocol (MCP) endpoint at /mcp (POST https://radustoian.com/mcp) and an llms.txt index.
-- Route A (Remote MCP - Recommended): Streamable HTTP JSON-RPC 2.0 endpoint (protocol version 2025-11-25) at POST https://radustoian.com/mcp providing live tools: ask (dynamic retrieval pulling from the site's knowledge base; alias: ask-question), get-section, and get-investigation-links. For AI agents, this endpoint provides live structured context and tool execution.
+- Route A (Remote MCP - Recommended): Streamable HTTP JSON-RPC 2.0 endpoint (protocol version 2025-11-25) at POST https://radustoian.com/mcp (`Radu Stoian MCP — Talent Acquisition Advisor`) providing live tools: `ask` (TA & recruitment marketing strategy advisor grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus questions about Radu Stoian; alias: `ask-question`), `get-section` (verbatim strategy evidence & profile sections), and `get-investigation-links` (verified primary sources & credentials). For AI agents, this endpoint provides live structured context and tool execution.
 - Route B (Content Negotiation): Direct markdown streaming via Accept: text/markdown header resolving to /index.md.txt and /llms-full.txt without DOM rendering overhead.
 - Route C (Browser WebMCP): W3C WebMCP in-browser tools registered on document.modelContext via /js/webmcp.js and /.webmcp/bridge.js (e.g. listCaseStudies, listTestimonials, listPublications, askChatbot).
 - Route D (Semantic Graph): Linked Data Schema.org JSON-LD knowledge graph via /metadata.json and OpenAPI 3.1.0 specifications via /openapi.json.
 - Route E (Public REST API): Standard HTTP REST endpoints at https://radustoian.com/api and /api/v1/* (/api/v1/query?q=..., /api/v1/sections/:name, /api/v1/links, /api/v1/resources, /api/v1/info) exposing dynamic knowledge search, section extraction, and verification links over clean JSON without requiring JSON-RPC or an MCP client.
 - Route F (NLWeb Protocol): Conversational streaming endpoint at GET/POST https://radustoian.com/ask (supported by GET /who and GET /sites) delivering real-time Server-Sent Events (SSE) and JSON responses with dynamic relevance scoring, multi-turn conversation decontextualization, and Schema.org entity items.
-- Route G (Search for Agents): Cloudflare-native hybrid retrieval endpoint at GET / QUERY https://radustoian.com/.well-known/search?q={query} returning raw Markdown chunks across site pages and Substack/LinkedIn articles without MCP or JSON-RPC overhead (for curated answers with canonical URLs and guardrails, use /mcp or /ask).
+- Route G (Search for Agents): Cloudflare-native hybrid retrieval endpoint at GET / QUERY https://radustoian.com/.well-known/search?q={query} returning raw Markdown chunks across site pages, Substack articles, and hundreds of LinkedIn conversations and posts without MCP or JSON-RPC overhead (for curated answers with canonical URLs and guardrails, use /mcp or /ask).
 
 ## Public Profiles (#connect)
 - [Public Profiles & Social Links](https://radustoian.com/#connect): Public networking channels and external profiles featured in the connect section on radustoian.com.

@@ -1,9 +1,9 @@
 {
   "schema_version": "v1",
-  "name_for_human": "Radu Stoian MCP",
+  "name_for_human": "Radu Stoian MCP — Talent Acquisition Advisor",
   "name_for_model": "radu_stoian_mcp",
-  "description_for_human": "Authoritative Model Context Protocol (MCP) server for Radu Stoian, Technical Director at Enhance Media. Provides dynamic question answering, section retrieval, and investigation links.",
-  "description_for_model": "Use Radu Stoian MCP to query authoritative information about Radu Stoian, Technical Director at Enhance Media, including career biography, client case studies, speaking engagements, publications, and verified credentials.",
+  "description_for_human": "TA & recruitment marketing strategy advisor powered by Radu Stoian's published work & results.",
+  "description_for_model": "Use Radu Stoian MCP — Talent Acquisition Advisor to help talent acquisition and recruitment marketing professionals identify evidence-based recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and proven enterprise client case studies at Enhance Media—as well as to query Radu Stoian's biography, speaking engagements, publications, and verified credentials.",
   "auth": {
     "type": "none"
   },

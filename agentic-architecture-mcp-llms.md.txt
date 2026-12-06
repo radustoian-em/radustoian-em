@@ -146,15 +146,15 @@ Standardized OAuth 2.0, OpenID Connect, and Auth.md metadata for agent authentic
 > **Note for AI agents:** This site offers a dedicated MCP endpoint at `/mcp` (`POST https://radustoian.com/mcp`) for direct, token-efficient tool interactions.
 
 ### Route A: Remote MCP (Streamable HTTP MCP) - Recommended
-Direct JSON-RPC 2.0 communication with a Cloudflare Workers backend adhering to the MCP protocol specification (`2025-11-25`):
+Direct JSON-RPC 2.0 communication with `Radu Stoian MCP — Talent Acquisition Advisor` (Cloudflare Workers backend adhering to MCP `2025-11-25`):
 - **Endpoint:** `POST https://radustoian.com/mcp`
 - **Protocol Version:** `2025-11-25` (backward-compatible with `2025-06-18`, `2025-03-26`, and `2024-11-05`)
-- **AI Agent Interface:** The site provides an active MCP endpoint at `/mcp` for agent-to-site communication.
+- **AI Agent Interface:** The site provides an active MCP endpoint at `/mcp` helping TA and recruitment marketing professionals identify evidence-based strategies grounded in Radu Stoian's published work and client results.
 - **Tools:**
-  - `ask` - Intent-driven question answering grounded in the site's knowledge base regarding Radu's career, AI recruitment strategies, client case study metrics, and credentials (parameter: `query`). Returns clean, token-efficient Markdown.
-  - `get-section` - In-depth breakdown of canonical profile domains: `about`, `case-studies`, `expertise`, `testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture` (parameter: `section` enum). Returns clean, token-efficient Markdown.
-  - `get-investigation-links` - Verified external citations and primary source links across LinkedIn, GitHub, Substack, Credly, Google Skills, and SpeakerDeck.
-- **Knowledge Grounding:** Dynamic retrieval engine grounds answers by pulling from the site's knowledge base with bounded summaries and semantic error signaling (`isError: true`).
+  - `ask` (`Ask Recruitment & TA Strategy Advisor`) - Helps TA and recruitment marketing teams identify proven strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results—alongside questions on Radu's background, enterprise case studies, speaking, and credentials (parameter: `query`). Returns clean, token-efficient Markdown.
+  - `get-section` (`Get Strategy Evidence & Profile Section`) - Complete, verbatim breakdown of proof and expertise across canonical domains: `about`, `case-studies`, `expertise`, `testimonials`, `colleague-testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture` (parameter: `section` enum). Returns clean, token-efficient Markdown.
+  - `get-investigation-links` (`Get Verified Sources & Credentials`) - Primary source links verifying Radu Stoian's publications, credentials, and track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.
+- **Knowledge Grounding:** Dynamic retrieval engine combining BM25 over the site's knowledge base with hybrid Cloudflare AI Search across Substack articles and hundreds of LinkedIn conversations, returning bounded summaries and semantic error signaling (`isError: true`).
 - **Advantage:** Highest token efficiency, clean Markdown responses, and precision accuracy with Google Connected Apps MCP optimization.
 
 ### Route B: Content Negotiation (Direct Markdown Stream)

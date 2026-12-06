@@ -1,12 +1,12 @@
 {
   "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
   "name": "Radu Stoian MCP",
-  "title": "Radu Stoian MCP",
-  "displayName": "Radu Stoian MCP",
+  "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+  "displayName": "Radu Stoian MCP — Talent Acquisition Advisor",
   "slug": "radustoian-mcp",
   "version": "2.5.0",
   "protocolVersion": "2025-11-25",
-  "description": "Authoritative Model Context Protocol (MCP) server for Radu Stoian, Technical Director at Enhance Media. Provides dynamic question answering grounded in the site's knowledge base plus Substack and LinkedIn articles via Cloudflare AI Search, section retrieval, and external investigation links, plus client-side WebMCP tools.",
+  "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies. Also exposes client-side WebMCP tools.",
   "websiteUrl": "https://radustoian.com",
   "endpoint": "https://radustoian.com/mcp",
   "icon": "https://radustoian.com/favicon-32x32.png",
@@ -52,11 +52,11 @@
   },
   "serverInfo": {
     "name": "Radu Stoian MCP",
-    "title": "Radu Stoian MCP",
-    "displayName": "Radu Stoian MCP",
+    "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+    "displayName": "Radu Stoian MCP — Talent Acquisition Advisor",
     "slug": "radustoian-mcp",
     "version": "2.5.0",
-    "description": "Authoritative Model Context Protocol (MCP) server for Radu Stoian, Technical Director at Enhance Media. Provides dynamic question answering grounded in the site's knowledge base plus Substack and LinkedIn articles via Cloudflare AI Search, profile section retrieval, and verified external investigation links.",
+    "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
     "websiteUrl": "https://radustoian.com",
     "icon": "https://radustoian.com/favicon-32x32.png",
     "iconUrl": "https://radustoian.com/favicon-32x32.png",
@@ -100,9 +100,9 @@
       "url": "https://radustoian.com"
     },
     "_meta": {
-      "name": "Radu Stoian MCP",
-      "title": "Radu Stoian MCP",
-      "description": "Authoritative Model Context Protocol (MCP) server for Radu Stoian, Technical Director at Enhance Media. Provides dynamic question answering grounded in the site's knowledge base plus Substack and LinkedIn articles via Cloudflare AI Search, profile section retrieval, and verified external investigation links.",
+      "name": "Radu Stoian MCP — Talent Acquisition Advisor",
+      "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+      "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
       "creator": "Radu Stoian",
       "author": {
         "name": "Radu Stoian",
@@ -132,8 +132,8 @@
   "tools": [
     {
       "name": "ask",
-      "title": "Ask Radu Stoian",
-      "description": "Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack articles and LinkedIn posts—as well as broader strategic and practical questions about recruitment marketing, talent acquisition strategies, employer branding, careers sites, job boards, SEO/GEO, and AI in hiring.",
+      "title": "Ask Recruitment & TA Strategy Advisor",
+      "description": "Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media. Ideal for questions on reducing job board and aggregator reliance (e.g. Indeed), organic-first talent attraction, turning careers sites into hiring engines, Google for Jobs, technical SEO, AI search and LLM visibility (GEO/AEO), employer branding, source-to-hire analytics, and agentic hiring—as well as specific questions about Radu Stoian's background, enterprise case studies (John Lewis Partnership, Virgin Atlantic, University of Surrey), speaking engagements, and credentials.",
       "readOnly": true,
       "icons": [
         {
@@ -143,7 +143,7 @@
         }
       ],
       "annotations": {
-        "title": "Ask Radu Stoian",
+        "title": "Ask Recruitment & TA Strategy Advisor",
         "readOnlyHint": true,
         "readOnly": true,
         "destructiveHint": false,
@@ -155,7 +155,7 @@
         "properties": {
           "query": {
             "type": "string",
-            "description": "The user's natural language question or topic to look up—either about Radu Stoian, his published Substack articles and LinkedIn posts, or broader recruitment marketing and talent acquisition strategies (e.g. 'How can I reduce my reliance on Indeed?', 'What did Radu achieve for his clients?', 'What is the Glass Box approach to AI optimisation?')."
+            "description": "A natural language question about recruitment marketing, talent acquisition strategy, or Radu Stoian's work—grounded in his hundreds of LinkedIn conversations, Substack articles, and client case studies (e.g. 'How can our TA team reduce reliance on Indeed?', 'What makes a careers site convert organic search traffic?', 'How do we audit and improve our employer brand in AI answer engines?', 'What proven results did Radu achieve for Virgin Atlantic or John Lewis Partnership?')."
           }
         },
         "required": [
@@ -165,8 +165,8 @@
     },
     {
       "name": "get-section",
-      "title": "Get Profile Section",
-      "description": "Use this tool when the user wants an in-depth, complete breakdown of a specific profile domain—such as full client case studies, comprehensive career history, areas of expertise, client testimonials, published articles, speaking engagements, certifications, or agentic AI architecture.",
+      "title": "Get Strategy Evidence & Profile Section",
+      "description": "Use this tool when the user wants a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations—including full enterprise client case studies with verified results, core TA and AI specialisms, published articles, client testimonials, colleague feedback, speaking engagements, certifications, biography, or agentic AI discovery architecture.",
       "readOnly": true,
       "icons": [
         {
@@ -176,7 +176,7 @@
         }
       ],
       "annotations": {
-        "title": "Get Profile Section",
+        "title": "Get Strategy Evidence & Profile Section",
         "readOnlyHint": true,
         "readOnly": true,
         "destructiveHint": false,
@@ -200,7 +200,7 @@
               "contact",
               "agentic-architecture"
             ],
-            "description": "The canonical profile section to retrieve: 'about' (career history & biography), 'case-studies' (client projects & verified conversion metrics), 'expertise' (core AI & recruitment specialisms), 'testimonials' (external client endorsements & reviews ONLY), 'colleague-testimonials' (internal colleague, peer, direct report & manager recommendations ONLY), 'publications' (Substack articles & insights), 'speaking' (conferences, BrightonSEO & OJCP talks), 'skills' (certifications, badges & education), 'contact' (public profiles & social links), or 'agentic-architecture' (multi-layer AI discovery infrastructure)."
+            "description": "The canonical knowledge-base section to retrieve: 'case-studies' (enterprise recruitment marketing projects & verified results), 'expertise' (core TA, SEO, and AI optimisation specialisms), 'publications' (featured Substack & LinkedIn strategy articles), 'testimonials' (external client endorsements & results ONLY), 'colleague-testimonials' (internal colleague, peer, direct report & manager recommendations ONLY), 'speaking' (conferences, BrightonSEO, podcasts & OJCP contributions), 'skills' (certifications, badges & education), 'about' (career history & strategic philosophy), 'contact' (public profiles & social links), or 'agentic-architecture' (multi-layer AI discovery infrastructure)."
           }
         },
         "required": [
@@ -210,8 +210,8 @@
     },
     {
       "name": "get-investigation-links",
-      "title": "Get Investigation Links",
-      "description": "Use this tool when the user wants verified external citations, official profile URLs, or primary source links for Radu Stoian across LinkedIn, GitHub, Substack, SpeakerDeck, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.",
+      "title": "Get Verified Sources & Credentials",
+      "description": "Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.",
       "readOnly": true,
       "icons": [
         {
@@ -221,7 +221,7 @@
         }
       ],
       "annotations": {
-        "title": "Get Investigation Links",
+        "title": "Get Verified Sources & Credentials",
         "readOnlyHint": true,
         "readOnly": true,
         "destructiveHint": false,
