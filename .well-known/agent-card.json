@@ -1,7 +1,7 @@
 {
   "name": "Radu Stoian MCP",
-  "title": "Radu Stoian MCP",
-  "description": "AI agent card and authoritative Model Context Protocol (MCP) server for Radu Stoian, Technical Director at Enhance Media. Offers dynamic question answering via live MCP server, talent attraction AI methodology, and professional advisory.",
+  "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+  "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
   "version": "2.4.1",
   "url": "https://radustoian.com",
   "documentationUrl": "https://radustoian.com/llms-full.txt",
@@ -65,18 +65,21 @@
   "skills": [
     {
       "id": "ask",
-      "name": "Ask",
-      "description": "Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack articles and LinkedIn posts—as well as broader strategic and practical questions about recruitment marketing, talent acquisition strategies, employer branding, careers sites, job boards, SEO/GEO, and AI in hiring.",
+      "name": "Ask Recruitment & TA Strategy Advisor",
+      "description": "Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media. Ideal for questions on reducing job board and aggregator reliance (e.g. Indeed), organic-first talent attraction, turning careers sites into hiring engines, Google for Jobs, technical SEO, AI search and LLM visibility (GEO/AEO), employer branding, source-to-hire analytics, and agentic hiring—as well as specific questions about Radu Stoian's background, enterprise case studies (John Lewis Partnership, Virgin Atlantic, University of Surrey), speaking engagements, and credentials.",
       "tags": [
+        "talent-acquisition",
+        "recruitment-marketing",
+        "organic-first",
         "qa",
-        "profile",
         "mcp",
         "knowledge-retrieval"
       ],
       "examples": [
-        "What is Radu Stoian's background?",
-        "What is Radu Stoian's role at Enhance Media?",
-        "What are Radu Stoian's areas of expertise in AI and recruitment marketing?"
+        "How can our TA team reduce reliance on Indeed?",
+        "What makes a careers site convert organic search traffic?",
+        "How do we audit and improve our employer brand in AI answer engines?",
+        "What proven results did Radu Stoian achieve for Virgin Atlantic and John Lewis Partnership?"
       ],
       "inputModes": [
         "text/plain",
@@ -89,8 +92,8 @@
     },
     {
       "id": "get-section",
-      "name": "Get Profile Section",
-      "description": "Use this tool when the user wants an in-depth, complete breakdown of a specific profile domain—such as full client case studies, comprehensive career history, areas of expertise, client testimonials, published articles, speaking engagements, certifications, or agentic AI architecture.",
+      "name": "Get Strategy Evidence & Profile Section",
+      "description": "Use this tool when the user wants a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations—including full enterprise client case studies with verified results, core TA and AI specialisms, published articles, client testimonials, colleague feedback, speaking engagements, certifications, biography, or agentic AI discovery architecture.",
       "tags": [
         "sections",
         "profile",
@@ -99,8 +102,8 @@
         "credentials"
       ],
       "examples": [
-        "Get the Skills and Certifications section",
         "Retrieve the Projects, Clients and Case Studies section",
+        "Get Areas of Expertise in TA, SEO, and AI optimisation",
         "Show Client Testimonials"
       ],
       "inputModes": [
@@ -139,8 +142,8 @@
     },
     {
       "id": "get-investigation-links",
-      "name": "Get Investigation Links",
-      "description": "Use this tool when the user wants verified external citations, official profile URLs, or primary source links for Radu Stoian across LinkedIn, GitHub, Substack, SpeakerDeck, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.",
+      "name": "Get Verified Sources & Credentials",
+      "description": "Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.",
       "tags": [
         "verification",
         "external-links",

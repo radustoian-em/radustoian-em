@@ -789,13 +789,15 @@
     title: 'Ask Chatbot',
     description:
       'Opens the conversational AI chatbot box on radustoian.com, making it visible and ready ' +
-      'for the user to type their question in the chat box about Radu Stoian.',
+      'for the user to ask recruitment marketing and talent acquisition strategy questions—grounded in ' +
+      'Radu Stoian\'s hundreds of LinkedIn conversations, Substack articles, and client case studies—or ' +
+      'questions about Radu Stoian.',
     inputSchema: {
       type: 'object',
       properties: {
         question: {
           type: 'string',
-          description: 'Optional question or prompt to pre-fill in the chat input box for the user.'
+          description: 'Optional recruitment marketing, talent acquisition strategy, or Radu Stoian question to pre-fill in the chat input box for the user.'
         }
       }
     },

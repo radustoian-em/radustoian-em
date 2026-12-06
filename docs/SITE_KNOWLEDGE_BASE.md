@@ -254,7 +254,7 @@ The site implements the emerging [WebMCP specification](https://webmachinelearni
 | `listPublications` | List publications & Substack articles | `platform` (optional enum: `all`, `substack`, `linkedin`) | Extracts main publications (titles, topics, summaries, URLs) and specifically identifies all direct links to Radu's articles on Substack. |
 | `listSpeakingEngagements` | List speaking & industry engagements | `format` (optional string filter) | Returns conference masterclasses (BrightonSEO), podcast appearances, expert panels, and open standards contributions (OJCP) with event links and media resources (YouTube, Speaker Deck, GitHub). |
 | `listCertificatesAndSkills` | List certificates, skills & profile links | None (`{}`) | Returns professional certificates (Deploy Multi-Agent Architectures, Google Cloud GenAI Leader, Intro to GenAI), skill tags, and verified external profile links to all skills and certifications on LinkedIn, Credly, and Google Skills. |
-| `askChatbot` | Ask Chatbot | `question` (optional string) | Opens the interactive AI chatbot box and focuses the chat input ready for the user to type their question about Radu Stoian. |
+| `askChatbot` | Ask Chatbot | `question` (optional string) | Opens the interactive AI chatbot box and focuses the chat input ready for the user to ask recruitment marketing & TA strategy questions (grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and client case studies) or questions about Radu Stoian. |
 
 > [!NOTE]
 > **CSS Styling & WebMCP Synchronization Invariant:** Following any CSS styling or layout modifications (e.g. changes to class names, DOM selectors, card structures, or carousel transition timings), verify whether the WebMCP tools in `js/webmcp.js` require corresponding updates. WebMCP tools rely directly on DOM element queries, class selectors (such as `.talk-item`, `.cert-item`, `.skill-tag`), and carousel transition events (`transitionend` on `#expTrack` and `#testTrack`).
@@ -264,7 +264,7 @@ The site implements the emerging [WebMCP specification](https://webmachinelearni
 > [!IMPORTANT]
 > **Note for AI agents:** This site offers a Model Context Protocol (MCP) server at `/mcp` (`POST https://radustoian.com/mcp`) and an `llms.txt` file for structured discovery.
 
-The site deploys a live multi-protocol server on Cloudflare Workers (`radustoian-mcp` / `mcp-server`), providing remote autonomous AI agents with structured JSON-RPC 2.0 access over Streamable HTTP (`POST https://radustoian.com/mcp`), conversational streaming access via the NLWeb Protocol (`GET/POST https://radustoian.com/ask`, `/who`, `/sites`), AND developers, frontend applications, and webhooks with a public REST API (`GET/POST https://radustoian.com/api` and `/api/v1/*`). All three interfaces share an in-memory dynamic retrieval engine that grounds answers by pulling from the site's knowledge base, source document caching, and dynamic Schema.org entity structuring.
+The site deploys a live multi-protocol server on Cloudflare Workers (`radustoian-mcp` / `mcp-server`, advertised as **Radu Stoian MCP — Talent Acquisition Advisor**), providing remote autonomous AI agents with structured JSON-RPC 2.0 access over Streamable HTTP (`POST https://radustoian.com/mcp`), conversational streaming access via the NLWeb Protocol (`GET/POST https://radustoian.com/ask`, `/who`, `/sites`), AND developers, frontend applications, and webhooks with a public REST API (`GET/POST https://radustoian.com/api` and `/api/v1/*`). All three interfaces share a dynamic retrieval engine combining BM25 over the site's knowledge base with hybrid Cloudflare AI Search across Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and enterprise case studies, alongside dynamic Schema.org entity structuring.
 
 #### CI/CD & Automated Edge Deployment (Cloudflare Workers Builds)
 Both edge workers are version-controlled in dedicated Git repositories and automatically built and deployed via Cloudflare Workers Builds:
@@ -277,7 +277,7 @@ Both edge workers are version-controlled in dedicated Git repositories and autom
   - **MCP:** Streamable HTTP (JSON responses, protocol version `2025-11-25`).
   - **NLWeb:** Server-Sent Events (SSE) streaming (`text/event-stream`) and standard JSON (`application/json`, protocol version `0.1`).
   - **REST:** Standard HTTP/1.1 & HTTP/2 JSON endpoints with CORS (`Access-Control-Allow-Origin: *`) and OpenAPI discovery headers.
-- **Knowledge Grounding:** The dynamic retrieval engine grounds its answers by pulling from the site's knowledge base.
+- **Knowledge Grounding:** The dynamic retrieval engine combines BM25 search over the site's knowledge base with hybrid Cloudflare AI Search across Substack articles and hundreds of LinkedIn conversations.
 - **Dynamic Schema.org Entity Extraction:** Translates retrieved blocks and profile metadata on the fly into rich Schema.org typed items (`Person`, `CreativeWork`, `Event`, `Article`, `EducationalOccupationalCredential`, `Review`, `Occupation`).
 
 #### Available NLWeb Protocol Endpoints (`/ask`, `/who`, `/sites`)
@@ -303,9 +303,9 @@ The site features a native conversational AI chat widget powered directly by the
 
 | Tool Name | Parameters | Description |
 | :--- | :--- | :--- |
-| `ask` | `query` (string, required) | Use this tool when the user wants to answer specific questions about Radu Stoian's professional background, executive leadership as Technical Director at Enhance Media, client case study metrics (e.g., John Lewis Partnership, Virgin Atlantic, University of Surrey), technical architecture, speaking engagements, verified credentials, or his published Substack articles and LinkedIn posts—as well as broader strategic and practical questions about recruitment marketing, talent acquisition strategies, employer branding, careers sites, job boards, SEO/GEO, and AI in hiring. |
-| `get-section` | `section` (enum string, required) | Use this tool when the user wants an in-depth, complete breakdown of a specific profile domain (`about`, `case-studies`, `expertise`, `testimonials`, `colleague-testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture`). |
-| `get-investigation-links` | None (`{}`) | Use this tool when the user wants verified external citations, official profile URLs, or primary source links for Radu Stoian across LinkedIn, GitHub, Substack, SpeakerDeck, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph. |
+| `ask` | `query` (string, required) | Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media—as well as specific questions about Radu Stoian's background, enterprise case studies, speaking engagements, and credentials. |
+| `get-section` | `section` (enum string, required) | Use this tool when the user wants a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations (`about`, `case-studies`, `expertise`, `testimonials`, `colleague-testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture`). |
+| `get-investigation-links` | None (`{}`) | Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph. |
 
 #### Available REST API Endpoints (`/api/*`)
 | Endpoint | Method | Parameters / Body | Description |
@@ -328,9 +328,9 @@ The site adheres to the [Agent Skills Discovery RFC v0.2.0](https://github.com/c
     {
       "name": "mcp-server-tools",
       "type": "skill-md",
-      "description": "When to use: Use this skill when querying the live JSON-RPC 2.0 Streamable HTTP MCP server at radustoian.com/mcp for dynamic question answering, knowledge base section retrieval, and external link investigation.",
+      "description": "When to use: Use this skill when querying Radu Stoian MCP — Talent Acquisition Advisor (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.",
       "url": "/.well-known/agent-skills/mcp-server-tools/SKILL.md",
-      "digest": "sha256:361864166a0e2a5292a601dabfd2c9401ff536f37a2ce5e093bfba9d62965821"
+      "digest": "sha256:f26f521d499331da4f67be472bacfada0351a840821c17971b6dc96a03a756a8"
     },
     {
       "name": "radu-stoian-profile",

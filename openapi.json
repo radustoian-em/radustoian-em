@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Radu Stoian MCP",
-    "description": "Authoritative Model Context Protocol (MCP) server, dynamic question answering (BM25 + Cloudflare AI Search over Substack & LinkedIn articles), and public agent endpoints for Radu Stoian, Technical Director at Enhance Media.",
+    "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+    "description": "Recruitment marketing and talent acquisition strategy advisor MCP server, dynamic question answering (BM25 + Cloudflare AI Search over hundreds of LinkedIn conversations, Substack articles, and case studies), and public agent endpoints for Radu Stoian, Technical Director at Enhance Media.",
     "version": "2.5.0",
     "contact": {
       "name": "Radu Stoian",
@@ -10,7 +10,7 @@
     },
     "x-logo": {
       "url": "https://radustoian.com/favicon-32x32.png",
-      "altText": "Radu Stoian MCP Favicon"
+      "altText": "Radu Stoian MCP — Talent Acquisition Advisor Favicon"
     },
     "x-creator": "Radu Stoian"
   },
@@ -142,7 +142,7 @@
     "/.well-known/search": {
       "get": {
         "summary": "Search for Agents (Cloudflare AI Search)",
-        "description": "Cloudflare Search for Agents hybrid retrieval endpoint. Accepts `q` query param (and also supports the HTTP `QUERY` method with a `text/plain` or `application/json` body) and returns raw `text/markdown` chunks with relevance scores across site content and Substack/LinkedIn articles. For curated answers with canonical LinkedIn/Substack URLs, use `/mcp` or `/ask`.",
+        "description": "Cloudflare Search for Agents hybrid retrieval endpoint. Accepts `q` query param (and also supports the HTTP `QUERY` method with a `text/plain` or `application/json` body) and returns raw `text/markdown` chunks with relevance scores across site content, Substack articles, and hundreds of LinkedIn conversations and posts. For curated answers with canonical LinkedIn/Substack URLs, use `/mcp` or `/ask`.",
         "operationId": "searchForAgents",
         "parameters": [
           {
@@ -171,8 +171,8 @@
     },
     "/mcp": {
       "post": {
-        "summary": "Model Context Protocol (MCP) Streamable HTTP Server",
-        "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for autonomous AI agents. Provides intent-driven agentic tools: ask, get-section, and get-investigation-links.",
+        "summary": "Radu Stoian MCP — Talent Acquisition Advisor (Streamable HTTP)",
+        "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for Radu Stoian MCP — Talent Acquisition Advisor. Helps TA and recruitment marketing teams identify proven strategies grounded in hundreds of LinkedIn conversations, Substack articles, and client case studies via tools: ask, get-section, and get-investigation-links.",
         "operationId": "callMcpServer",
         "requestBody": {
           "required": true,
@@ -327,14 +327,14 @@
     "/api/v1/query": {
       "get": {
         "summary": "Dynamic Question Answering (GET)",
-        "description": "Performs dynamic question answering grounded in the site's knowledge base",
+        "description": "Performs dynamic recruitment marketing, talent acquisition strategy, and profile Q&A grounded in Radu Stoian's knowledge base, Substack articles, and hundreds of LinkedIn conversations",
         "operationId": "queryKnowledgeGet",
         "parameters": [
           {
             "name": "q",
             "in": "query",
             "required": true,
-            "description": "Question to ask about Radu Stoian (e.g. 'What did Radu do for Virgin Atlantic?')",
+            "description": "Recruitment marketing, talent acquisition strategy, or Radu Stoian question to look up (e.g. 'How can our TA team reduce reliance on Indeed?' or 'What did Radu achieve for Virgin Atlantic?')",
             "schema": {
               "type": "string"
             }
@@ -358,7 +358,7 @@
       },
       "post": {
         "summary": "Dynamic Question Answering (POST)",
-        "description": "Performs dynamic question answering grounded in the site's knowledge base using a JSON request payload",
+        "description": "Performs dynamic recruitment marketing, talent acquisition strategy, and profile Q&A grounded in Radu Stoian's knowledge base, Substack articles, and hundreds of LinkedIn conversations using a JSON request payload",
         "operationId": "queryKnowledgePost",
         "requestBody": {
           "required": true,
@@ -370,7 +370,7 @@
                 "properties": {
                   "question": {
                     "type": "string",
-                    "description": "The question to ask about Radu Stoian"
+                    "description": "The recruitment marketing, talent acquisition strategy, or Radu Stoian question to ask"
                   }
                 }
               }
