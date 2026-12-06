@@ -61,7 +61,7 @@
 <noscript><link rel="stylesheet" href="/styles.css?v=5.9"></noscript>
 <script src="/js/script.js?v=5.10" defer></script>
 <script src="/js/webmcp.js?v=5.2" defer fetchpriority="low"></script>
-<script src="/js/chat-widget.js?v=5.2" defer fetchpriority="low"></script>
+<script src="/js/chat-widget.js?v=5.8" defer fetchpriority="low"></script>
 </head>
 <body id="top">
 
@@ -198,6 +198,10 @@
 
         <div class="ask-answer-panel" id="askAnswerPanel" role="region" aria-label="Conversation answer" aria-hidden="true">
           <header class="ask-answer-header">
+            <label class="nlweb-local-toggle" for="askLocalAiSwitch" title="Run AI locally in Chrome using Gemini Nano + /ask search">
+              <input id="askLocalAiSwitch" class="nlweb-switch-input" type="checkbox" switch role="switch" aria-checked="false" aria-label="On-Device AI">
+              <span class="nlweb-switch-label">On-Device AI</span>
+            </label>
             <div class="ask-answer-actions">
               <button type="button" class="nlweb-icon-btn" id="askResetBtn" title="Reset conversation" aria-label="Reset conversation">
                 <span style="width: 16px; height: 16px; display: inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></span>
