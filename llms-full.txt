@@ -105,6 +105,7 @@ radustoian.com implements a dedicated multi-layer technical infrastructure desig
 
 ## Publications and Insights (#insights)
 - [Publications & Insights](https://radustoian.com/#insights): Thought leadership articles on AI optimization, employer branding, and talent attraction on radustoian.com.
+- [Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition](https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/): Comprehensive guide to escaping aggregator dependency and transforming corporate careers sites into owned, dual-architecture, AI- and MCP-ready hiring engines with source-to-hire attribution.
 - [The Organic First Approach to Talent Attraction](https://radustoian.substack.com/p/the-organic-first-approach-to-talent): Insights on blending SEO, Google for Jobs, and AI visibility for recruitment.
 - [Optimising for AI Isn't About Abandoning SEO](https://www.linkedin.com/pulse/optimising-ai-isnt-abandoning-seo-its-upgrading-radu-stoian-fwhke/): An article on evolving existing SEO efforts for the Agentic AI era.
 - [AI is the new Gateway to your Employer Brand](https://www.linkedin.com/pulse/ai-new-gateway-your-employer-brand-radu-stoian-pms4e/): Examining how AI interactions form candidates' first impressions of employers.

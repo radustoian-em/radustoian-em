@@ -131,6 +131,15 @@
     "subjectOf": [
       {
         "@type": "CreativeWork",
+        "@id": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
+        "url": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
+        "name": "Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition",
+        "author": {
+          "@id": "https://radustoian.com/#person"
+        }
+      },
+      {
+        "@type": "CreativeWork",
         "@id": "https://www.linkedin.com/pulse/how-optimise-ais-chain-thought-radu-stoian-d873e/",
         "url": "https://www.linkedin.com/pulse/how-optimise-ais-chain-thought-radu-stoian-d873e/",
         "name": "How to optimise AI's chain of thought",
