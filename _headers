@@ -143,8 +143,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Signal: ai-train=yes, search=yes, ai-input=yes
   Link: <https://radustoian.com>; rel="canonical"
-  x-markdown-tokens: 7389
-  x-original-tokens: 25044
+  x-markdown-tokens: 7657
+  x-original-tokens: 26347
 
 /.md.txt
   Content-Type: text/markdown; charset=utf-8
@@ -152,8 +152,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Signal: ai-train=yes, search=yes, ai-input=yes
   Link: <https://radustoian.com>; rel="canonical"
-  x-markdown-tokens: 7389
-  x-original-tokens: 25044
+  x-markdown-tokens: 7657
+  x-original-tokens: 26347
 
 /agentic-architecture-mcp-llms.md.txt
   Content-Type: text/markdown; charset=utf-8

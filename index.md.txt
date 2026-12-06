@@ -67,6 +67,9 @@ Training and upskilling the next generation of digital leaders, and elevating in
 
 - [Publications & Insights](https://radustoian.com/#insights): Thought leadership articles on AI optimization, employer branding, and talent attraction on radustoian.com.
 
+- **[Stop Renting Your Talent Pipeline: Your Careers Site as a Hiring Engine](https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/)** (Careers Sites)  
+  Stop paying recurring aggregator fees for candidates you can attract directly. Turn your careers site into the owned source of truth for search engines and AI agents.
+
 - **[The Organic First Approach to Talent Attraction](https://radustoian.substack.com/p/the-organic-first-approach-to-talent)** (TA Strategy)  
   SEO, Google for Jobs, AI visibility, and organic social media lead the way, with paid marketing efficiently filling any remaining gaps in your strategy.
 
@@ -364,6 +367,15 @@ It acts as a central hub for Radu’s digital presence, supported by a [dedicate
           }
         ],
         "subjectOf": [
+          {
+            "@type": "CreativeWork",
+            "@id": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
+            "url": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
+            "name": "Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition",
+            "author": {
+              "@id": "https://radustoian.com/#person"
+            }
+          },
           {
             "@type": "CreativeWork",
             "@id": "https://www.linkedin.com/pulse/how-optimise-ais-chain-thought-radu-stoian-d873e/",

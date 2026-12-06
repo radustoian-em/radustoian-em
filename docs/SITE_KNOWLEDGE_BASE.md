@@ -126,6 +126,7 @@ radustoian-em/
     ├── android-chrome-192x192.png       # PWA standard icon
     ├── android-chrome-512x512.png       # PWA high-resolution icon
     ├── apple-touch-icon.png             # iOS home screen touch icon
+    ├── careers-site-hiring-engine.png   # Article thumbnail (Careers Sites)
     ├── enhance-media-small-logo.png     # Legacy PNG fallback for cached clients (scheduled removal Nov 2026)
     ├── enhance-media-small-logo.webp    # Enhance Media corporate mark (36x36, rendered 24x24)
     ├── favicon-16x16.png                # Browser tab favicon 16px
@@ -218,7 +219,7 @@ The site is built to bridge conventional search engine visibility with modern LL
 
 ### Markdown Content Negotiation (`Accept: text/markdown`)
 The site supports HTTP content negotiation for autonomous agents via a dedicated Cloudflare Worker (`markdown-for-agents`), version-controlled in Git and automatically deployed on push to `main` via Cloudflare Workers Builds, bound to `radustoian.com/*`:
-- **Agents:** When a request includes the `Accept: text/markdown` header, the Cloudflare Worker intercepts the request and returns `index.md.txt` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: private, no-cache, no-store, must-revalidate` (preventing edge cache collisions between HTML and Markdown representations), and token estimation headers (`x-markdown-tokens: 7389`, `x-original-tokens: 25044`).
+- **Agents:** When a request includes the `Accept: text/markdown` header, the Cloudflare Worker intercepts the request and returns `index.md.txt` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: private, no-cache, no-store, must-revalidate` (preventing edge cache collisions between HTML and Markdown representations), and token estimation headers (`x-markdown-tokens: 7657`, `x-original-tokens: 26347`).
 - **Browsers:** Standard browser requests pass through to Cloudflare Pages static origin to receive semantic HTML with `Vary: Accept` and discovery Link header (`Link: </index.md.txt>; rel="alternate"; type="text/markdown"`).
 - **Direct Route:** Accessible directly via `/index.md.txt` or `/.md.txt`.
 
@@ -427,12 +428,13 @@ To establish unambiguous Knowledge Graph entity reconciliation, the schema assig
 
 ### Publications, Masterclasses & Speaking Engagements
 The `subjectOf` array links directly to notable creative and educational contributions:
-1. *How to optimise AI's chain of thought* (LinkedIn article)
-2. *Organic first approach to talent attraction* (LinkedIn article)
-3. *Optimising AI is an upgrade to SEO* (LinkedIn article)
-4. *BrightonSEO Masterclass: Implementation of Schemas via GTM* (CreativeWork / SpeakerDeck)
-5. *Breaking News: Massive changes to Google job search results | ep.39* (PodcastEpisode / YouTube)
-6. *2026 HR Tech Predictions - AI, Programmatic, Job Boards* (PodcastEpisode / YouTube)
+1. *Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition* (LinkedIn article)
+2. *How to optimise AI's chain of thought* (LinkedIn article)
+3. *Organic first approach to talent attraction* (LinkedIn article)
+4. *Optimising AI is an upgrade to SEO* (LinkedIn article)
+5. *BrightonSEO Masterclass: Implementation of Schemas via GTM* (CreativeWork / SpeakerDeck)
+6. *Breaking News: Massive changes to Google job search results | ep.39* (PodcastEpisode / YouTube)
+7. *2026 HR Tech Predictions - AI, Programmatic, Job Boards* (PodcastEpisode / YouTube)
 
 ### `metadata.json` vs. Inlined JSON-LD Sync
 [`metadata.json`](file:///home/radu/antigravity/radu/metadata.json) mirrors the inlined `<script type="application/ld+json">` block in [`index.html`](file:///home/radu/antigravity/radu/index.html). Any update to biography, speaking links, or skills in one file must be mirrored in the other to ensure parity across DOM parsers and direct JSON fetchers.
@@ -776,6 +778,7 @@ Rather than embedding heavy inline SVG paths repeatedly in HTML, the application
 | `university-of-surrey-case-study.jpg` | JPEG | 400 x 240 | 29.1 KB | Project slide 2 (University of Surrey); `loading="lazy"`. |
 | `virgin-atlantic-case-study.jpg` | JPEG | 400 x 240 | 57.8 KB | Project slide 3 (Virgin Atlantic); `loading="lazy"`. |
 | `jlp-smart-job-search-case-study.webp`| WebP | 400 x 240 | 26.2 KB | Project slide 4 (JLP Smart Search); `loading="lazy"`. |
+| `careers-site-hiring-engine.png` | PNG | 138 x 79 | 7.3 KB | Article thumbnail (LinkedIn); `loading="lazy"`. |
 | `organic-first-approach.png` | PNG | 130 x 74 | 15.5 KB | Article thumbnail (Substack); `loading="lazy"`. |
 | `ai-optimisation.png` | PNG | 130 x 74 | 25.8 KB | Article thumbnail (LinkedIn); `loading="lazy"`. |
 | `ai-employer-brand.png` | PNG | 130 x 74 | 30.7 KB | Article thumbnail (LinkedIn); `loading="lazy"`. |
