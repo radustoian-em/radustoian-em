@@ -8,6 +8,8 @@
 - [Homepage Markdown](https://radustoian.com/index.md.txt): Direct markdown representation of the homepage for AI agents and content negotiation.
 - [Agentic Architecture](https://radustoian.com/agentic-architecture-mcp-llms): Interactive architecture map detailing the dedicated infrastructure for agentic AI discovery, WebMCP in-browser tools, and MCP servers.
 - [Agentic Architecture Markdown](https://radustoian.com/agentic-architecture-mcp-llms.md.txt): Direct markdown representation of the agentic architecture map for AI agents and content negotiation.
+- [MCP Connector Documentation](https://radustoian.com/docs/): Connection guide, tool reference, example prompts, discovery manifests, and support links for connecting AI agents, Claude Connectors, and ChatGPT to Radu Stoian MCP — Talent Acquisition Advisor.
+- [MCP Connector Documentation Markdown](https://radustoian.com/docs/index.md): Direct markdown representation of the MCP Connector documentation for AI agents.
 - [Terms and Conditions](https://radustoian.com/terms-and-conditions.html): Terms of Service, Privacy Policy, and Observability Policies covering MCP, Ask, Chatbot, and API endpoints.
 
 ## Core Documentation & Metadata
