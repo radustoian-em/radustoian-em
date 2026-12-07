@@ -30,6 +30,16 @@
           "href": "https://radustoian.com/.well-known/mcp.json",
           "type": "application/mcp-server-card+json"
         }
+      ],
+      "service-doc": [
+        {
+          "href": "https://radustoian.com/docs/",
+          "type": "text/html"
+        },
+        {
+          "href": "https://radustoian.com/docs/index.md",
+          "type": "text/markdown"
+        }
       ]
     },
     {

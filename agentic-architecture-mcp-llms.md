@@ -109,6 +109,8 @@ Standardized `/.well-known/` paths where agents reliably inspect manifests and c
 Curated digest plus 10-section exhaustive markdown file containing complete biography, verified case studies, and citations:
 - [`llms.txt`](https://radustoian.com/llms.txt) - Curated summary and quick index for LLM agents.
 - [`llms-full.txt`](https://radustoian.com/llms-full.txt) - Comprehensive profile context for deep ingestion.
+- [`/docs/`](https://radustoian.com/docs/) - Public MCP Connector Documentation for Claude Connectors, ChatGPT, and MCP clients.
+- [`/docs/index.md`](https://radustoian.com/docs/index.md) - Markdown version of the MCP Connector documentation for AI agents.
 
 > **Note on `llms.txt` scope:** `llms.txt` is meant to be similar to an XML sitemap, but for AI agents. It is strictly for HTML, Markdown, and documentation pages and intentionally excludes API endpoints and MCP endpoints.
 
@@ -148,6 +150,7 @@ Standardized OAuth 2.0, OpenID Connect, and Auth.md metadata for agent authentic
 ### Route A: Remote MCP (Streamable HTTP MCP) - Recommended
 Direct JSON-RPC 2.0 communication with `Radu Stoian MCP — Talent Acquisition Advisor` (Cloudflare Workers backend adhering to MCP `2025-11-25`):
 - **Endpoint:** `POST https://radustoian.com/mcp`
+- **Documentation:** [https://radustoian.com/docs/](https://radustoian.com/docs/) (Markdown: [https://radustoian.com/docs/index.md](https://radustoian.com/docs/index.md))
 - **Protocol Version:** `2025-11-25` (backward-compatible with `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **AI Agent Interface:** The site provides an active MCP endpoint at `/mcp` helping TA and recruitment marketing professionals identify evidence-based strategies grounded in Radu Stoian's published work and client results.
 - **Tools:**
@@ -210,7 +213,7 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 
 ---
 
-## Master Resource Directory (30 Accessible Endpoints) (#directory)
+## Master Resource Directory (32 Accessible Endpoints) (#directory)
 
 | # | Endpoint / Resource | Description |
 |---|---------------------|-------------|
@@ -244,6 +247,8 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 | 28 | [`/who`](https://radustoian.com/who) | NLWeb Publisher Identity (Schema.org JSON-LD) |
 | 29 | [`/sites`](https://radustoian.com/sites) | NLWeb Sites Registry |
 | 30 | [`/.well-known/search`](https://radustoian.com/.well-known/search?q=Radu+Stoian) | Cloudflare Search for Agents (Markdown hybrid retrieval) |
+| 31 | [`/docs/`](https://radustoian.com/docs/) | Public MCP Connector Documentation (Claude, ChatGPT & MCP clients) |
+| 32 | [`/docs/index.md`](https://radustoian.com/docs/index.md) | Markdown version of the MCP Connector documentation for AI agents |
 
 ---
 

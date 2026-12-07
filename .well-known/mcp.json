@@ -8,6 +8,7 @@
   "protocolVersion": "2025-11-25",
   "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies. Also exposes client-side WebMCP tools.",
   "websiteUrl": "https://radustoian.com",
+  "documentationUrl": "https://radustoian.com/docs/",
   "endpoint": "https://radustoian.com/mcp",
   "icon": "https://radustoian.com/favicon-32x32.png",
   "iconUrl": "https://radustoian.com/favicon-32x32.png",
