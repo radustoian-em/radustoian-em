@@ -125,9 +125,9 @@
     <section id="privacy" class="terms-section">
       <div class="panel card-3d terms-panel">
         <h2 class="section-title">3. Privacy and Data Handling</h2>
-        <p>When you use the Radu Stoian Profile services &mdash; including the Model Context Protocol (MCP) service, the NLWeb conversational Ask endpoint, the interactive website Chatbot widget, and the public REST API &mdash; the service records the text of your query as an observability metric for its Cloudflare Worker, along with the requesting agent type and the request&rsquo;s city and country.</p>
-        <p>The service does not intentionally collect other user-provided personal information through this observability metric across any of its endpoints. However, query text may itself contain personal information if you choose to include it, so please avoid submitting sensitive or confidential information.</p>
-        <p>The service is hosted on Cloudflare infrastructure. The handling, access, retention and deletion of observability data are subject to the applicable service configuration and provider terms.</p>
+        <p>When you use the Radu Stoian Profile services &mdash; including the Model Context Protocol (MCP) service, the NLWeb conversational Ask endpoint, the interactive website Chatbot widget, and the public REST API &mdash; the service records the text of your query as operational telemetry, along with the requesting agent type and the request&rsquo;s city and country.</p>
+        <p>The service does not intentionally collect other user-provided personal information through this operational telemetry across any of its endpoints. However, query text may itself contain personal information if you choose to include it, so please avoid submitting sensitive or confidential information.</p>
+        <p>The service is hosted on Cloudflare infrastructure and uses Cloudflare and Google Cloud analytics/logging services for operational telemetry. The handling, access, retention, and deletion of this data are subject to the applicable service configuration and provider terms.</p>
       </div>
     </section>
 
@@ -135,11 +135,10 @@
     <section id="observability" class="terms-section">
       <div class="panel card-3d terms-panel">
         <h2 class="section-title">4. Query Data and Observability</h2>
-        <p>When you use the Radu Stoian Profile services &mdash; including the MCP endpoint, the conversational Ask service, the website Chatbot widget, and the REST API &mdash; the service records the text of your query as an observability metric, together with the requesting agent type and the request&rsquo;s city and country.</p>
-        <p>This information is used to monitor and troubleshoot the service. Please do not include passwords, confidential information or sensitive personal information in your queries.</p>
-        <p><strong>Hosting and retention:</strong> The service uses Cloudflare Workers. Observability data is retained according to the applicable Cloudflare logging configuration: the default retention period is seven days, while datasets using the legacy Log Explorer system may be retained for 30 days.</p>
-        <p>The service does not intentionally collect other user-provided personal information through these observability metrics. Query text may nevertheless contain personal information if you choose to include it.</p>
-        <p>Cloudflare processes and stores observability data to provide its hosting and logging services. Any additional recipients or processing should be disclosed if applicable.</p>
+        <p>When you use the Radu Stoian Profile services &mdash; including the MCP endpoint, the conversational Ask service, the website Chatbot widget, and the REST API &mdash; the service records the text of your query as operational telemetry, together with the requesting agent type and the request&rsquo;s city and country.</p>
+        <p>This telemetry is used solely to monitor, troubleshoot, test, and evaluate retrieval and answer accuracy&mdash;ensuring the server provides relevant, grounded responses&mdash;and to protect against abuse. It is not used to build individual user profiles, sell data, or serve advertising. Please do not include passwords, confidential information, or sensitive personal information in your queries.</p>
+        <p><strong>Hosting, storage, and retention:</strong> The service runs on Cloudflare infrastructure and stores operational telemetry using Cloudflare and Google Cloud analytics/logging services. Standard Cloudflare Worker logs follow Cloudflare&rsquo;s default retention windows (7 to 30 days), while aggregated and operational telemetry used for ongoing testing and quality evaluation is retained only for as long as reasonably necessary to maintain and improve the service (and may be deleted upon request via the contact section below).</p>
+        <p>The service does not intentionally collect other user-provided personal information through this operational telemetry. Query text may nevertheless contain personal information if you choose to include it.</p>
       </div>
     </section>
 
@@ -151,7 +150,7 @@
         <p>When Gemini processing is unavailable because the API key is not configured, quota is exhausted, or a request fails or times out, the service falls back to internal search and retrieval within the Cloudflare Worker.</p>
         <p>When Cloud Gemini is used, relevant query content is sent to Google for processing. Google's handling of that content is governed by the applicable Gemini API terms and privacy commitments. Users should not submit sensitive or confidential information.</p>
         <p><strong>Optional On-Device AI Mode:</strong> On supported desktop versions of Google Chrome, visitors may optionally toggle <em>On-Device AI</em> on at any time or choose to continue locally after reaching the 10-question Cloud Gemini limit. In this mode, language detection, query and response translation (via Chrome's Language Detector and Translator APIs), search query planning, and answer synthesis (via Chrome's Prompt API / Gemini Nano) run locally on your device rather than calling the Google Gemini API. Knowledge-base and Cloudflare AI Search retrieval still sends your search query to the Cloudflare Worker endpoint and remains subject to server-side safety guardrails and Section 4 observability logging. Enabling On-Device AI may prompt Chrome to download local AI (~1&ndash;2 GB) or language-pack (~30 MB) models directly from Google after your explicit confirmation; toggle state and conversation history are kept only in tab-scoped <code>sessionStorage</code> with zero cookies.</p>
-        <p>The service also records the original query text, requesting agent type, and request city and country as Cloudflare Worker observability metrics. The default retention period for the relevant observability dataset is seven days; legacy Log Explorer datasets may have 30-day retention, depending on configuration.</p>
+        <p>The service also records the original query text, requesting agent type, and request city and country as operational telemetry via Cloudflare and Google Cloud analytics/logging services, subject to the purpose, storage, and retention terms in Section 4.</p>
       </div>
     </section>
 
