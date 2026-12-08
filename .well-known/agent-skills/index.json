@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "When to use: Use this skill when querying Radu Stoian MCP — Talent Acquisition Advisor (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.",
       "url": "/.well-known/agent-skills/mcp-server-tools/SKILL.md",
-      "digest": "sha256:f26f521d499331da4f67be472bacfada0351a840821c17971b6dc96a03a756a8"
+      "digest": "sha256:83ef8d3bc25238a5c4c4a0492acaab3bc7cea7879d5adb01604b5324c1634d50"
     },
     {
       "name": "radu-stoian-profile",

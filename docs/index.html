@@ -341,7 +341,7 @@
               </tr>
               <tr>
                 <td><strong>Safety Profile</strong></td>
-                <td>All 3 tools are read-only (<code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>idempotentHint: true</code>)</td>
+                <td>All 4 tools are read-only (<code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>idempotentHint: true</code>)</td>
               </tr>
               <tr>
                 <td><strong>Capabilities</strong></td>
@@ -366,7 +366,7 @@
             <p>1. Open <strong>Settings &rarr; Connectors</strong> in Claude and add a custom remote MCP connector.</p>
             <p>2. Enter the server URL: <code>https://radustoian.com/mcp</code>.</p>
             <p>3. Leave authentication unauthenticated (public server &mdash; no API key or test account needed).</p>
-            <p>4. Save and verify that <code>ask</code>, <code>get-section</code>, and <code>get-investigation-links</code> appear enabled.</p>
+            <p>4. Save and verify that <code>ask</code>, <code>get-section</code>, <code>get-investigation-links</code>, and <code>search-articles</code> appear enabled.</p>
           </article>
 
           <article class="terms-endpoint-card">
@@ -587,6 +587,53 @@ await client.close();</code></pre>
           <p><strong>When to use:</strong> Use this tool when the user wants primary source links to verify Radu Stoian&rsquo;s recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.</p>
           <p><strong>Input Parameters:</strong> None (<code>{}</code>).</p>
           <p><strong>Returns:</strong> Markdown list of verified external profile, publication, speaking, and credential URLs.</p>
+        </article>
+
+        <!-- Tool 4: search-articles -->
+        <article class="docs-tool-card" id="tool-search-articles">
+          <div class="docs-tool-header">
+            <h3>4. <code>search-articles</code> &mdash; Search LinkedIn &amp; Substack Articles and Posts</h3>
+            <div class="docs-badges">
+              <span class="docs-badge docs-badge-safe">readOnlyHint: true</span>
+              <span class="docs-badge">destructiveHint: false</span>
+              <span class="docs-badge">idempotentHint: true</span>
+              <span class="docs-badge">openWorldHint: false</span>
+            </div>
+          </div>
+          <p><strong>When to use:</strong> Search all of Radu Stoian&rsquo;s published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search. Passes through direct search results&mdash;each with a search result snippet and canonical link&mdash;without LLM synthesis.</p>
+          <div class="docs-table-wrap" tabindex="0" role="region" aria-label="search-articles parameters">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>query</code></td>
+                  <td><code>string</code></td>
+                  <td>Yes</td>
+                  <td>Search keywords or topic query across LinkedIn articles, Substack articles, and LinkedIn posts.</td>
+                </tr>
+                <tr>
+                  <td><code>platform</code></td>
+                  <td><code>string</code> (enum)</td>
+                  <td>No</td>
+                  <td>Optional filter: <code>all</code> (default), <code>linkedin</code>, <code>substack</code>, or <code>linkedin_post</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>limit</code></td>
+                  <td><code>integer</code></td>
+                  <td>No</td>
+                  <td>Maximum number of search results to return (<code>1</code>&ndash;<code>20</code>, default <code>10</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Returns:</strong> Numbered Cloudflare AI Search results with title, platform, optional publish date, score, snippet, and canonical link.</p>
         </article>
       </div>
     </section>
