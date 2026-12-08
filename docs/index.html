@@ -288,6 +288,9 @@
       <a href="#policy-support" class="highlight-tag card-3d">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-connect"></use></svg> 7. Policy, Privacy &amp; Support
       </a>
+      <a href="#versioning-deprecation" class="highlight-tag card-3d">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-skills"></use></svg> 8. REST Versioning &amp; Policies
+      </a>
     </div>
 
     <!-- SECTION 1: OVERVIEW -->
@@ -807,6 +810,152 @@ await client.close();</code></pre>
           </div>
         </div>
         <noscript><p class="connect-noscript">Enable JavaScript to reveal the email address, or connect via LinkedIn above.</p></noscript>
+      </div>
+    </section>
+
+    <!-- SECTION 8: REST API VERSIONING, DEPRECATION, RATE LIMITS & ERROR MODEL -->
+    <section id="versioning-deprecation" class="terms-section">
+      <div class="panel card-3d terms-panel">
+        <h2 class="section-title">8. REST API Versioning, Deprecation, Rate Limits &amp; Error Model</h2>
+        <p>The Public Knowledge REST API (<code>https://radustoian.com/api/v1/*</code>, described in <a href="/openapi.json"><code>/openapi.json</code></a>) follows explicit versioning, rate-limiting, idempotency, pagination, and typed error conventions for autonomous AI agents and automated integrations.</p>
+
+        <h3>Versioning &amp; Deprecation / Sunset Policy</h3>
+        <div class="docs-callout">
+          <p><strong>90-Day Minimum Sunset Notice:</strong> All active REST endpoints use URL path versioning under <code>/api/v1/*</code> (current semantic version <code>1.0.0</code>, returned in the <code>X-API-Version</code> header and <code>GET /api</code>). Breaking changes are introduced only under a new major path prefix (e.g. <code>/api/v2/*</code>). Any deprecated endpoint or legacy unversioned alias remains supported for a minimum of <strong>90 days</strong> after deprecation notice.</p>
+        </div>
+        <ul>
+          <li><strong>Legacy Unversioned Aliases:</strong> Unversioned paths (<code>/api/query</code>, <code>/api/sections/*</code>, <code>/api/links</code>, <code>/api/resources</code>, <code>/api/info</code>) emit <a href="https://www.rfc-editor.org/rfc/rfc8594" target="_blank" rel="noopener noreferrer">RFC 8594</a> headers <code>Deprecation: true</code>, <code>Sunset: Thu, 01 Apr 2027 00:00:00 GMT</code>, and <code>Link: &lt;...&gt;; rel="successor-version", &lt;https://radustoian.com/docs/#versioning-deprecation&gt;; rel="deprecation"</code>.</li>
+          <li><strong>Active Versioned Endpoints:</strong> Requests to <code>/api</code> and <code>/api/v1/*</code> do not carry deprecation or sunset headers.</li>
+        </ul>
+
+        <h3 id="rate-limits">Rate Limits &amp; Retry Headers</h3>
+        <p>Public <code>/api/*</code> endpoints enforce a rolling fair-use quota of <strong>60 requests per 60 seconds per client IP</strong> and emit standard IETF rate-limit headers on every response:</p>
+        <div class="docs-table-wrap" tabindex="0" role="region" aria-label="REST Rate Limit Headers">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Header</th>
+                <th scope="col">Example</th>
+                <th scope="col">Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>RateLimit-Limit</code> / <code>X-RateLimit-Limit</code></td>
+                <td><code>60</code></td>
+                <td>Maximum requests allowed in the current 60-second window.</td>
+              </tr>
+              <tr>
+                <td><code>RateLimit-Remaining</code> / <code>X-RateLimit-Remaining</code></td>
+                <td><code>59</code></td>
+                <td>Requests remaining before <code>HTTP 429</code> throttling applies.</td>
+              </tr>
+              <tr>
+                <td><code>RateLimit-Reset</code> / <code>X-RateLimit-Reset</code></td>
+                <td><code>60</code> / epoch</td>
+                <td>Seconds until window reset (<code>RateLimit-Reset</code>) and Unix epoch seconds (<code>X-RateLimit-Reset</code>).</td>
+              </tr>
+              <tr>
+                <td><code>RateLimit-Policy</code></td>
+                <td><code>60;w=60</code></td>
+                <td>Structured quota and window duration in seconds.</td>
+              </tr>
+              <tr>
+                <td><code>Retry-After</code></td>
+                <td><code>45</code></td>
+                <td>Emitted on <code>HTTP 429</code> responses indicating seconds to wait before retrying.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="idempotency">Idempotency-Key Support</h3>
+        <p><code>POST /api/v1/query</code> supports an optional <code>Idempotency-Key</code> request header (1&ndash;255 printable ASCII characters) for safe agent retries within a 5-minute window:</p>
+        <ul>
+          <li>First request echoes <code>Idempotency-Key</code> and caches the response keyed by method, path, key, and SHA-256 request body hash.</li>
+          <li>Exact retry with the same key and body returns the cached response immediately with <code>Idempotent-Replayed: true</code> without re-executing retrieval or LLM fan-out.</li>
+          <li>Reusing an active key with a different JSON payload returns <code>HTTP 422 Unprocessable Entity</code> (<code>code: "IDEMPOTENCY_KEY_CONFLICT"</code>).</li>
+        </ul>
+
+        <h3 id="pagination">Pagination Pattern</h3>
+        <p>Collection endpoints (<code>GET /api/v1/links</code> and <code>GET /api/v1/resources</code>) support optional <code>limit</code> (<code>1</code>&ndash;<code>100</code>, default <code>100</code>), opaque <code>cursor</code>, and <code>offset</code> query parameters. Responses include a <code>pagination</code> object (<code>limit</code>, <code>offset</code>, <code>total</code>, <code>hasMore</code>, <code>nextCursor</code>) and emit <code>Link: &lt;...&gt;; rel="next"</code> when additional pages exist.</p>
+
+        <h3 id="error-codes">Typed Error Model (RFC 9457)</h3>
+        <p>All REST <code>4xx</code> and <code>5xx</code> errors return <code>Content-Type: application/problem+json; charset=utf-8</code> with <code>type</code>, <code>title</code>, <code>status</code>, machine-readable <code>code</code>, <code>detail</code>, <code>instance</code>, and <code>retryable</code> (plus backwards-compatible <code>error</code> and <code>message</code> strings).</p>
+        <div class="docs-table-wrap" tabindex="0" role="region" aria-label="REST Error Codes">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">HTTP Status</th>
+                <th scope="col">Retryable</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>MISSING_PARAMETER</code></td>
+                <td><code>400</code></td>
+                <td><code>false</code></td>
+                <td>Required query or path parameter is missing or empty.</td>
+              </tr>
+              <tr>
+                <td><code>INVALID_JSON</code></td>
+                <td><code>400</code></td>
+                <td><code>false</code></td>
+                <td>Request body is not valid JSON.</td>
+              </tr>
+              <tr>
+                <td><code>INVALID_PAGINATION_PARAM</code></td>
+                <td><code>400</code></td>
+                <td><code>false</code></td>
+                <td><code>limit</code>, <code>cursor</code>, or <code>offset</code> failed validation.</td>
+              </tr>
+              <tr>
+                <td><code>INVALID_IDEMPOTENCY_KEY</code></td>
+                <td><code>400</code></td>
+                <td><code>false</code></td>
+                <td><code>Idempotency-Key</code> is empty, too long, or contains non-ASCII/whitespace characters.</td>
+              </tr>
+              <tr>
+                <td><code>SECTION_NOT_FOUND</code></td>
+                <td><code>404</code></td>
+                <td><code>false</code></td>
+                <td>Requested knowledge section does not exist (includes <code>availableSections</code>).</td>
+              </tr>
+              <tr>
+                <td><code>ENDPOINT_NOT_FOUND</code></td>
+                <td><code>404</code></td>
+                <td><code>false</code></td>
+                <td>Unknown <code>/api/*</code> route.</td>
+              </tr>
+              <tr>
+                <td><code>METHOD_NOT_ALLOWED</code></td>
+                <td><code>405</code></td>
+                <td><code>false</code></td>
+                <td>HTTP method is not supported on the target endpoint (check <code>Allow</code> header).</td>
+              </tr>
+              <tr>
+                <td><code>IDEMPOTENCY_KEY_CONFLICT</code></td>
+                <td><code>422</code></td>
+                <td><code>false</code></td>
+                <td><code>Idempotency-Key</code> was reused with a different request payload.</td>
+              </tr>
+              <tr>
+                <td><code>RATE_LIMIT_EXCEEDED</code></td>
+                <td><code>429</code></td>
+                <td><code>true</code></td>
+                <td>Per-IP quota exceeded; retry after <code>Retry-After</code> seconds.</td>
+              </tr>
+              <tr>
+                <td><code>INTERNAL_ERROR</code></td>
+                <td><code>500</code></td>
+                <td><code>true</code></td>
+                <td>Unexpected server error; safe to retry with backoff.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 

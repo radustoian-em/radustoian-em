@@ -223,3 +223,30 @@ For clients that require OAuth 2.0 or OpenID Connect discovery metadata, standar
 - **Terms of Service & Privacy Policy:** [`https://radustoian.com/terms-and-conditions.html`](https://radustoian.com/terms-and-conditions.html) and [`https://radustoian.com/terms-and-conditions.html#privacy`](https://radustoian.com/terms-and-conditions.html#privacy)
 - **Authentication Reference:** [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md)
 - **Support & Contact:** Reach Radu Stoian via [LinkedIn](https://www.linkedin.com/in/radustoian/), [GitHub](https://github.com/radustoian-em), or use the **Email me** button on [`https://radustoian.com/docs/#policy-support`](https://radustoian.com/docs/#policy-support).
+
+---
+
+## 8. REST API Versioning, Deprecation, Rate Limits & Error Model
+
+The Public Knowledge REST API (`https://radustoian.com/api/v1/*`, OpenAPI spec at [`https://radustoian.com/openapi.json`](https://radustoian.com/openapi.json)) provides explicit versioning, rate-limiting, idempotency, pagination, and typed error conventions for autonomous AI agents:
+
+### Versioning & Deprecation / Sunset Policy
+- **URL Path Versioning:** Active REST endpoints are versioned under `/api/v1/*` (current semantic version `1.0.0`, returned in `X-API-Version` and `GET /api`).
+- **90-Day Minimum Sunset Notice:** Deprecated endpoints and legacy unversioned aliases remain supported for at least **90 days** after deprecation notice.
+- **Legacy Aliases (`/api/query`, `/api/sections/*`, `/api/links`, `/api/resources`, `/api/info`):** Emit RFC 8594 headers `Deprecation: true`, `Sunset: Thu, 01 Apr 2027 00:00:00 GMT`, and `Link: <...>; rel="successor-version", <https://radustoian.com/docs/#versioning-deprecation>; rel="deprecation"`. Active `/api` and `/api/v1/*` endpoints do not carry deprecation headers.
+
+### Rate Limits & Retry Headers
+- **Quota:** `60` requests per `60` seconds per client IP on `/api/*`.
+- **Headers:** Every response emits `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy: 60;w=60`, and `X-RateLimit-*`. Exceeded requests return `HTTP 429` with `Retry-After`.
+
+### Idempotency-Key Support
+- `POST /api/v1/query` accepts an optional `Idempotency-Key` header (1–255 printable ASCII characters) cached for 5 minutes.
+- Identical retries return the cached response with `Idempotent-Replayed: true`; reusing a key with a different payload returns `HTTP 422` (`IDEMPOTENCY_KEY_CONFLICT`).
+
+### Pagination Pattern
+- `GET /api/v1/links` and `GET /api/v1/resources` accept `limit` (`1`–`100`, default `100`), opaque `cursor`, and `offset`.
+- Responses include `pagination` (`limit`, `offset`, `total`, `hasMore`, `nextCursor`) and `Link: <...>; rel="next"` when `hasMore` is `true`.
+
+### Typed Error Model (RFC 9457)
+- All REST `4xx`/`5xx` responses return `Content-Type: application/problem+json; charset=utf-8` with `type`, `title`, `status`, `code`, `detail`, `instance`, `retryable`, plus legacy `error` and `message` fields.
+- Defined `code` values: `MISSING_PARAMETER` (`400`), `INVALID_JSON` (`400`), `INVALID_PAGINATION_PARAM` (`400`), `INVALID_IDEMPOTENCY_KEY` (`400`), `SECTION_NOT_FOUND` (`404`), `ENDPOINT_NOT_FOUND` (`404`), `METHOD_NOT_ALLOWED` (`405`), `IDEMPOTENCY_KEY_CONFLICT` (`422`), `RATE_LIMIT_EXCEEDED` (`429`, retryable), and `INTERNAL_ERROR` (`500`, retryable).

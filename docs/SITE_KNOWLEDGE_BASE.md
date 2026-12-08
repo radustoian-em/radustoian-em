@@ -276,7 +276,7 @@ Both edge workers are version-controlled in dedicated Git repositories and autom
 - **Transports:**
   - **MCP:** Streamable HTTP (JSON responses, protocol version `2025-11-25`).
   - **NLWeb:** Server-Sent Events (SSE) streaming (`text/event-stream`) and standard JSON (`application/json`, protocol version `0.55`), emitting NLWeb v0.55 `_meta` envelopes (`start`, `result`, `complete`, and `error` SSE events plus `_meta.response_type` and `_meta.version` on JSON responses).
-  - **REST:** Standard HTTP/1.1 & HTTP/2 JSON endpoints with CORS (`Access-Control-Allow-Origin: *`) and OpenAPI discovery headers.
+  - **REST:** Standard HTTP/1.1 & HTTP/2 JSON endpoints (`/api/v1/*`, `1.0.0`) with CORS (`Access-Control-Allow-Origin: *`), OpenAPI discovery headers, IETF `RateLimit-*` / `Retry-After` headers (60 req/min/IP), optional `Idempotency-Key` deduplication on `POST /api/v1/query`, cursor/limit pagination on collection endpoints, RFC 9457 `application/problem+json` typed errors, and RFC 8594 `Deprecation`/`Sunset` headers on legacy unversioned aliases (documented in [`docs/index.html#versioning-deprecation`](file:///home/radu/antigravity/radu/docs/index.html#L816)).
 - **Knowledge Grounding:** The dynamic retrieval engine combines BM25 search over the site's knowledge base with hybrid Cloudflare AI Search across Substack articles and hundreds of LinkedIn conversations.
 - **Dynamic Schema.org Entity Extraction:** Translates retrieved blocks and profile metadata on the fly into rich Schema.org typed items (`Person`, `CreativeWork`, `Event`, `Article`, `EducationalOccupationalCredential`, `Review`, `Occupation`).
 
@@ -310,12 +310,12 @@ The site features a native conversational AI chat widget powered directly by the
 #### Available REST API Endpoints (`/api/*`)
 | Endpoint | Method | Parameters / Body | Description |
 | :--- | :--- | :--- | :--- |
-| `/api` or `/api/v1` | `GET` | None | API directory, endpoint catalog, version metadata, and OpenAPI link. |
+| `/api` or `/api/v1` | `GET` | None | API directory, endpoint catalog, versioning & deprecation policy metadata, and OpenAPI link. |
 | `/api/v1/query` | `GET` | `q` (string, required) | Dynamic question answering grounded in the site's knowledge base. |
-| `/api/v1/query` | `POST` | `{"question": "string"}` | JSON question answering grounded in the site's knowledge base. |
+| `/api/v1/query` | `POST` | `{"question": "string"}` (optional header `Idempotency-Key`) | JSON question answering grounded in the site's knowledge base with 5-minute idempotent retry caching. |
 | `/api/v1/sections/:name` | `GET` | `name` in path or `?name=...` | Direct retrieval of section text and citation links from the site's knowledge base. |
-| `/api/v1/links` | `GET` | None | Returns verified external citation, publication, and profile links. |
-| `/api/v1/resources` | `GET` | None | Returns catalog of underlying knowledge sources and raw profile documents. |
+| `/api/v1/links` | `GET` | `limit` (1–100), `cursor`, `offset` | Returns paginated verified external citation, publication, and profile links. |
+| `/api/v1/resources` | `GET` | `limit` (1–100), `cursor`, `offset` | Returns paginated catalog of underlying knowledge sources and raw profile documents. |
 | `/api/v1/info` | `GET` | None | Returns server version, runtime environment, MCP tools, and operating instructions. |
 
 ### Agent Skills Discovery Index (`/.well-known/agent-skills/index.json`)
