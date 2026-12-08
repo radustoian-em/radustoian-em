@@ -54,6 +54,14 @@
         {
           "href": "https://radustoian.com/api",
           "type": "application/json"
+        },
+        {
+          "href": "https://radustoian.com/docs/#versioning-deprecation",
+          "type": "text/html"
+        },
+        {
+          "href": "https://radustoian.com/docs/index.md",
+          "type": "text/markdown"
         }
       ]
     },
