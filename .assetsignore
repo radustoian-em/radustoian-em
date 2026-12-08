@@ -1,0 +1,14 @@
+# Cloudflare Workers Static Assets Ignore File
+# Prevents uploading backend scripts, configs, and non-asset directories to the static asset CDN.
+
+cloudflare-workers/
+cloudflare-ai-search/
+packages/
+scripts/
+.mcpregistry*
+.mcp-publisher*
+mcp-registry-key*
+*.pem
+*.key
+.env*
+*.dev.vars

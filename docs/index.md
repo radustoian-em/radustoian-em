@@ -28,7 +28,8 @@ This remote MCP server exposes structured, read-only tools and Markdown/JSON res
 | **Server Name / Registry ID** | `Radu Stoian MCP` / `com.radustoian/mcp` (slug: `radustoian-mcp`) |
 | **Version** | `2.5.0` |
 | **Remote Endpoint URL** | `https://radustoian.com/mcp` |
-| **Transport** | Streamable HTTP (`POST`, `DELETE`, `OPTIONS`; JSON-RPC 2.0) |
+| **npm Package (CLI & SDK)** | [`radustoian-mcp`](https://www.npmjs.com/package/radustoian-mcp) (`npx -y radustoian-mcp` for `stdio` clients & `RaduStoianMcpClient` ESM SDK) |
+| **Transport** | Streamable HTTP (`POST`, `DELETE`, `OPTIONS`; JSON-RPC 2.0) and `stdio` via `radustoian-mcp` |
 | **Supported Protocol Versions** | `2025-11-25` (`2025-06-18`, `2025-03-26`, `2024-11-05`) |
 | **Authentication** | Unauthenticated public access by default; optional OAuth 2.0 / OIDC discovery metadata |
 | **Safety Profile** | All 3 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`) |
@@ -55,6 +56,36 @@ Any remote MCP client supporting Streamable HTTP over HTTPS can connect directly
 1. Send a `POST` request to `https://radustoian.com/mcp` with `Content-Type: application/json` and method `initialize`.
 2. Optionally reuse the returned `Mcp-Session-Id` response header across calls.
 3. Call `tools/list`, `tools/call`, `resources/list`, or `resources/read`, and send `DELETE /mcp` to terminate a session.
+
+### Local `stdio` Bridge & Node.js SDK (`npm`)
+For `stdio`-only MCP hosts (Claude Desktop, Cursor, VS Code, Claude Code) or Node.js (`>=18`) applications, use the official zero-dependency [`radustoian-mcp`](https://www.npmjs.com/package/radustoian-mcp) package (proxies to `https://radustoian.com/mcp` with no credentials required):
+
+```json
+{
+  "mcpServers": {
+    "radustoian": {
+      "command": "npx",
+      "args": ["-y", "radustoian-mcp"]
+    }
+  }
+}
+```
+
+Or add via Claude Code CLI:
+```bash
+claude mcp add radustoian -- npx -y radustoian-mcp
+```
+
+Node.js ESM SDK (`npm install radustoian-mcp`):
+```js
+import { RaduStoianMcpClient } from "radustoian-mcp";
+
+const client = new RaduStoianMcpClient();
+await client.initialize();
+const answer = await client.ask("How can our TA team reduce reliance on Indeed?");
+console.log(answer.text);
+await client.close();
+```
 
 #### Initialize Example
 ```bash

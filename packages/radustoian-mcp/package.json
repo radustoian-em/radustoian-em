@@ -1,0 +1,56 @@
+{
+  "name": "radustoian-mcp",
+  "version": "1.0.0",
+  "mcpName": "com.radustoian/mcp",
+  "description": "MCP stdio bridge and lightweight Node.js SDK for Radu Stoian MCP — Talent Acquisition Advisor (https://radustoian.com/mcp)",
+  "type": "module",
+  "bin": {
+    "radustoian-mcp": "bin/radustoian-mcp.js"
+  },
+  "main": "./src/client.js",
+  "types": "./src/client.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/client.d.ts",
+      "import": "./src/client.js"
+    }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "radustoian",
+    "talent-acquisition",
+    "recruitment-marketing",
+    "employer-branding",
+    "geo",
+    "aeo",
+    "cli",
+    "sdk"
+  ],
+  "homepage": "https://radustoian.com/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/radustoian-em/radustoian-em.git",
+    "directory": "packages/radustoian-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/radustoian-em/radustoian-em/issues"
+  },
+  "author": "Radu Stoian <https://radustoian.com>",
+  "license": "MIT",
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "pack:check": "npm pack --dry-run"
+  }
+}
