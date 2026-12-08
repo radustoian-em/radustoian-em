@@ -3,7 +3,7 @@
   "name": "com.radustoian/mcp",
   "title": "Radu Stoian MCP — Talent Acquisition Advisor",
   "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "protocolVersion": "2025-11-25",
   "websiteUrl": "https://radustoian.com",
   "icon": "https://radustoian.com/favicon-32x32.png",
@@ -40,6 +40,16 @@
     "role": "Technical Director at Enhance Media",
     "url": "https://radustoian.com"
   },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "radustoian-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

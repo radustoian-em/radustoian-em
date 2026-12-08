@@ -255,7 +255,8 @@
       <p>It helps talent acquisition (TA) and recruitment marketing professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)&mdash;grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies by Radu Stoian (Technical Director at Enhance Media).</p>
       <div class="docs-specs" aria-label="Server quick specifications">
         <span class="docs-spec-chip"><strong>Endpoint:</strong> https://radustoian.com/mcp</span>
-        <span class="docs-spec-chip"><strong>Transport:</strong> Streamable HTTP (JSON-RPC 2.0)</span>
+        <span class="docs-spec-chip"><strong>npm Package:</strong> radustoian-mcp</span>
+        <span class="docs-spec-chip"><strong>Transport:</strong> Streamable HTTP &amp; stdio</span>
         <span class="docs-spec-chip"><strong>MCP Version:</strong> 2025-11-25</span>
         <span class="docs-spec-chip"><strong>Auth:</strong> Public (No login required)</span>
         <span class="docs-spec-chip"><strong>Access:</strong> Read-Only</span>
@@ -320,8 +321,12 @@
                 <td><code>https://radustoian.com/mcp</code></td>
               </tr>
               <tr>
+                <td><strong>npm Package (CLI &amp; SDK)</strong></td>
+                <td><a href="https://www.npmjs.com/package/radustoian-mcp" target="_blank" rel="noopener noreferrer"><code>radustoian-mcp</code></a> (<code>npx -y radustoian-mcp</code> for <code>stdio</code> clients &amp; <code>RaduStoianMcpClient</code> ESM SDK)</td>
+              </tr>
+              <tr>
                 <td><strong>Transport</strong></td>
-                <td>Streamable HTTP (<code>POST</code>, <code>DELETE</code>, <code>OPTIONS</code>; JSON-RPC 2.0)</td>
+                <td>Streamable HTTP (<code>POST</code>, <code>DELETE</code>, <code>OPTIONS</code>; JSON-RPC 2.0) and <code>stdio</code> via <code>radustoian-mcp</code></td>
               </tr>
               <tr>
                 <td><strong>Supported Protocol Versions</strong></td>
@@ -376,7 +381,35 @@
             <p>2. Optionally reuse the returned <code>Mcp-Session-Id</code> response header across calls.</p>
             <p>3. Call <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, or <code>resources/read</code>, and send <code>DELETE /mcp</code> to terminate a session.</p>
           </article>
+
+          <article class="terms-endpoint-card">
+            <span class="terms-badge">npm (stdio &amp; SDK)</span>
+            <h4>Local stdio Bridge &amp; Node.js</h4>
+            <p>1. For <code>stdio</code>-only clients (Claude Desktop, Cursor, VS Code), run <code>npx -y radustoian-mcp</code> (zero dependencies, zero credentials).</p>
+            <p>2. For Claude Code: <code>claude mcp add radustoian -- npx -y radustoian-mcp</code>.</p>
+            <p>3. Or install <a href="https://www.npmjs.com/package/radustoian-mcp" target="_blank" rel="noopener noreferrer"><code>radustoian-mcp</code></a> to import <code>RaduStoianMcpClient</code> in Node.js (&ge;18).</p>
+          </article>
         </div>
+
+        <h3>Local stdio Bridge &amp; Node.js SDK (npm)</h3>
+        <p>Configure Claude Desktop, Cursor, or any <code>stdio</code> MCP client using <a href="https://www.npmjs.com/package/radustoian-mcp" target="_blank" rel="noopener noreferrer"><code>radustoian-mcp</code></a>:</p>
+<pre class="docs-pre"><code>{
+  "mcpServers": {
+    "radustoian": {
+      "command": "npx",
+      "args": ["-y", "radustoian-mcp"]
+    }
+  }
+}</code></pre>
+
+        <p>Or query directly from Node.js (&ge;18) with the typed ESM SDK (<code>npm install radustoian-mcp</code>):</p>
+<pre class="docs-pre"><code>import { RaduStoianMcpClient } from "radustoian-mcp";
+
+const client = new RaduStoianMcpClient();
+await client.initialize();
+const answer = await client.ask("How can our TA team reduce reliance on Indeed?");
+console.log(answer.text);
+await client.close();</code></pre>
 
         <h3>Quick Protocol Examples (JSON-RPC 2.0)</h3>
         <p>Initialize a session and list available tools:</p>

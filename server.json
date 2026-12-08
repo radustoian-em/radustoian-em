@@ -1,10 +1,20 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.radustoian/mcp",
   "title": "Radu Stoian MCP — Talent Acquisition Advisor",
   "description": "TA & recruitment marketing strategy advisor powered by Radu Stoian's published work & results.",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "websiteUrl": "https://radustoian.com",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "radustoian-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
