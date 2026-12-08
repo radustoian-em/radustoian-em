@@ -36,6 +36,7 @@
       "get": {
         "summary": "Homepage",
         "description": "Returns HTML or Markdown profile depending on Accept header",
+        "operationId": "getHomepage",
         "responses": {
           "200": {
             "description": "Successful profile response",
@@ -59,6 +60,7 @@
       "get": {
         "summary": "LLM Digest",
         "description": "Curated markdown digest for AI models",
+        "operationId": "getLlmsDigest",
         "responses": {
           "200": {
             "description": "LLM digest file",
@@ -77,13 +79,14 @@
       "get": {
         "summary": "Schema.org Profile Graph",
         "description": "Linked Data JSON-LD graph of profile credentials and publications",
+        "operationId": "getProfileMetadata",
         "responses": {
           "200": {
             "description": "JSON-LD graph",
             "content": {
               "application/ld+json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/ProfileMetadata"
                 }
               }
             }
@@ -95,13 +98,14 @@
       "get": {
         "summary": "Agentic Resource Discovery Manifest",
         "description": "ARD v0.91 discovery manifest for AI agents",
+        "operationId": "getArdManifest",
         "responses": {
           "200": {
             "description": "ARD manifest",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/ArdManifest"
                 }
               }
             }
@@ -113,18 +117,19 @@
       "get": {
         "summary": "Agent Skills Discovery Index",
         "description": "Agent Skills Discovery RFC v0.2.0 index of machine-readable capabilities",
+        "operationId": "getAgentSkillsIndex",
         "responses": {
           "200": {
             "description": "Agent skills discovery index",
             "content": {
               "application/ai-registry+json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/AgentSkillsIndex"
                 }
               },
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/AgentSkillsIndex"
                 }
               }
             }
@@ -136,6 +141,7 @@
       "get": {
         "summary": "Full Profile Context",
         "description": "Exhaustive profile context, case studies, client testimonials, and credentials for deep LLM ingestion",
+        "operationId": "getLlmsFullContext",
         "responses": {
           "200": {
             "description": "Full LLM markdown file",
@@ -190,48 +196,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "required": [
-                      "jsonrpc",
-                      "method"
-                    ],
-                    "properties": {
-                      "jsonrpc": {
-                        "type": "string",
-                        "example": "2.0"
-                      },
-                      "id": {
-                        "oneOf": [
-                          {
-                            "type": "integer"
-                          },
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "method": {
-                        "type": "string",
-                        "example": "tools/call"
-                      },
-                      "params": {
-                        "type": "object"
-                      }
-                    }
-                  },
-                  {
-                    "type": "array",
-                    "items": {
-                      "type": "object"
-                    },
-                    "description": "Batch JSON-RPC requests"
-                  }
-                ]
+                "$ref": "#/components/schemas/JsonRpcRequest"
               }
             }
           }
@@ -250,32 +215,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "jsonrpc": {
-                      "type": "string",
-                      "example": "2.0"
-                    },
-                    "id": {
-                      "oneOf": [
-                        {
-                          "type": "integer"
-                        },
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "result": {
-                      "type": "object"
-                    },
-                    "error": {
-                      "type": "object"
-                    }
-                  }
+                  "$ref": "#/components/schemas/JsonRpcResponse"
                 }
               }
             }
@@ -325,17 +265,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "name": { "type": "string" },
-                    "version": { "type": "string" },
-                    "mcpServerVersion": { "type": "string" },
-                    "documentation": { "type": "string" },
-                    "mcpEndpoint": { "type": "string" },
-                    "origin": { "type": "string" },
-                    "versioning": { "type": "object" },
-                    "endpoints": { "type": "object" }
-                  }
+                  "$ref": "#/components/schemas/ApiDirectoryResponse"
                 }
               }
             }
@@ -375,7 +305,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/QueryResponse"
                 }
               }
             }
@@ -425,7 +355,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/QueryResponse"
                 }
               }
             }
@@ -467,7 +397,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/SectionResponse"
                 }
               }
             }
@@ -503,16 +433,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "origin": { "type": "string" },
-                    "totalLinks": { "type": "integer" },
-                    "pagination": { "$ref": "#/components/schemas/PaginationMeta" },
-                    "links": {
-                      "type": "array",
-                      "items": { "type": "object" }
-                    }
-                  }
+                  "$ref": "#/components/schemas/LinksListResponse"
                 }
               }
             }
@@ -547,16 +468,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "origin": { "type": "string" },
-                    "totalResources": { "type": "integer" },
-                    "pagination": { "$ref": "#/components/schemas/PaginationMeta" },
-                    "resources": {
-                      "type": "array",
-                      "items": { "type": "object" }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ResourcesListResponse"
                 }
               }
             }
@@ -586,7 +498,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/SystemInfoResponse"
                 }
               }
             }
@@ -675,6 +587,348 @@
           "nextCursor": {
             "type": ["string", "null"]
           }
+        }
+      },
+      "LinkItem": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "description": { "type": "string" }
+        }
+      },
+      "ArticleResult": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "platform": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "score": { "type": "number" }
+        }
+      },
+      "ResourceItem": {
+        "type": "object",
+        "properties": {
+          "uri": { "type": "string" },
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "mimeType": { "type": "string" }
+        }
+      },
+      "ProfilePerson": {
+        "type": "object",
+        "properties": {
+          "@type": { "type": "string", "example": "Person" },
+          "@id": { "type": "string" },
+          "name": { "type": "string" },
+          "givenName": { "type": "string" },
+          "familyName": { "type": "string" },
+          "jobTitle": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "image": { "type": "string", "format": "uri" },
+          "sameAs": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      },
+      "ProfileMetadata": {
+        "type": "object",
+        "required": ["@context", "@type", "@id", "mainEntity"],
+        "properties": {
+          "@context": { "type": "string", "format": "uri" },
+          "@type": { "type": "string", "example": "ProfilePage" },
+          "@id": { "type": "string" },
+          "mainEntity": { "$ref": "#/components/schemas/ProfilePerson" }
+        }
+      },
+      "ArdHost": {
+        "type": "object",
+        "properties": {
+          "displayName": { "type": "string" },
+          "icon": { "type": "string", "format": "uri" },
+          "creator": { "type": "string" }
+        }
+      },
+      "ArdEntry": {
+        "type": "object",
+        "required": ["identifier", "displayName", "type", "url"],
+        "properties": {
+          "identifier": { "type": "string" },
+          "displayName": { "type": "string" },
+          "description": { "type": "string" },
+          "creator": { "type": "string" },
+          "icon": { "type": "string", "format": "uri" },
+          "type": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "representativeQueries": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "ArdManifest": {
+        "type": "object",
+        "required": ["specVersion", "host", "entries"],
+        "properties": {
+          "specVersion": { "type": "string" },
+          "host": { "$ref": "#/components/schemas/ArdHost" },
+          "entries": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ArdEntry" }
+          }
+        }
+      },
+      "AgentSkillEntry": {
+        "type": "object",
+        "required": ["name", "type", "description", "url", "digest"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "example": "skill-md" },
+          "description": { "type": "string" },
+          "url": { "type": "string" },
+          "digest": { "type": "string" }
+        }
+      },
+      "AgentSkillsIndex": {
+        "type": "object",
+        "required": ["$schema", "skills"],
+        "properties": {
+          "$schema": { "type": "string", "format": "uri" },
+          "skills": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AgentSkillEntry" }
+          }
+        }
+      },
+      "ApiEndpointSummary": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "methods": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "description": { "type": "string" },
+          "example": { "type": "string" }
+        }
+      },
+      "ApiVersioningInfo": {
+        "type": "object",
+        "properties": {
+          "scheme": { "type": "string", "example": "url-path" },
+          "current": { "type": "string", "example": "v1" },
+          "version": { "type": "string", "example": "1.0.0" },
+          "deprecationPolicy": { "type": "string", "format": "uri" },
+          "minimumSunsetNoticeDays": { "type": "integer", "example": 90 },
+          "legacyAliasesDeprecated": { "type": "boolean" }
+        }
+      },
+      "ApiDirectoryEndpoints": {
+        "type": "object",
+        "properties": {
+          "ask": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "who": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "query": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "sections": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "links": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "resources": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "info": { "$ref": "#/components/schemas/ApiEndpointSummary" },
+          "search": { "$ref": "#/components/schemas/ApiEndpointSummary" }
+        }
+      },
+      "ApiDirectoryResponse": {
+        "type": "object",
+        "required": ["name", "version", "endpoints"],
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "mcpServerVersion": { "type": "string" },
+          "documentation": { "type": "string", "format": "uri" },
+          "mcpEndpoint": { "type": "string", "format": "uri" },
+          "origin": { "type": "string", "format": "uri" },
+          "versioning": { "$ref": "#/components/schemas/ApiVersioningInfo" },
+          "endpoints": { "$ref": "#/components/schemas/ApiDirectoryEndpoints" }
+        }
+      },
+      "QueryResponse": {
+        "type": "object",
+        "required": ["query", "found", "section", "answer"],
+        "properties": {
+          "query": { "type": "string" },
+          "question": { "type": "string" },
+          "found": { "type": "boolean" },
+          "section": { "type": "string" },
+          "answer": { "type": "string" },
+          "language": { "type": "string" },
+          "search_queries": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "relevantLinks": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/LinkItem" }
+          },
+          "investigationLinks": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/LinkItem" }
+          },
+          "articles": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ArticleResult" }
+          }
+        }
+      },
+      "SectionResponse": {
+        "type": "object",
+        "required": ["found", "section", "answer"],
+        "properties": {
+          "query": { "type": "string" },
+          "question": { "type": "string" },
+          "found": { "type": "boolean" },
+          "section": { "type": "string" },
+          "answer": { "type": "string" },
+          "relevantLinks": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/LinkItem" }
+          }
+        }
+      },
+      "LinksListResponse": {
+        "type": "object",
+        "required": ["origin", "totalLinks", "pagination", "links"],
+        "properties": {
+          "origin": { "type": "string", "format": "uri" },
+          "totalLinks": { "type": "integer" },
+          "pagination": { "$ref": "#/components/schemas/PaginationMeta" },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/LinkItem" }
+          }
+        }
+      },
+      "ResourcesListResponse": {
+        "type": "object",
+        "required": ["origin", "totalResources", "pagination", "resources"],
+        "properties": {
+          "origin": { "type": "string", "format": "uri" },
+          "totalResources": { "type": "integer" },
+          "pagination": { "$ref": "#/components/schemas/PaginationMeta" },
+          "resources": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ResourceItem" }
+          }
+        }
+      },
+      "SystemAuthor": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      },
+      "SystemEndpoints": {
+        "type": "object",
+        "properties": {
+          "nlwebAsk": { "type": "string", "format": "uri" },
+          "nlwebWho": { "type": "string", "format": "uri" },
+          "nlwebSites": { "type": "string", "format": "uri" },
+          "mcp": { "type": "string", "format": "uri" },
+          "restApi": { "type": "string", "format": "uri" },
+          "wellKnownSearch": { "type": "string", "format": "uri" }
+        }
+      },
+      "SystemInfoResponse": {
+        "type": "object",
+        "required": ["name", "version", "protocolVersion", "nlwebProtocol", "apiVersion", "mcpTools", "endpoints"],
+        "properties": {
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "slug": { "type": "string" },
+          "version": { "type": "string" },
+          "protocolVersion": { "type": "string" },
+          "nlwebProtocol": { "type": "string" },
+          "apiVersion": { "type": "string" },
+          "description": { "type": "string" },
+          "creator": { "type": "string" },
+          "author": { "$ref": "#/components/schemas/SystemAuthor" },
+          "websiteUrl": { "type": "string", "format": "uri" },
+          "icon": { "type": "string", "format": "uri" },
+          "runtime": { "type": "string" },
+          "origin": { "type": "string", "format": "uri" },
+          "instructions": { "type": "string" },
+          "mcpTools": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "endpoints": { "$ref": "#/components/schemas/SystemEndpoints" },
+          "knowledgeBase": { "type": "string", "format": "uri" }
+        }
+      },
+      "McpToolArguments": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "section": { "type": "string" },
+          "platform": { "type": "string" },
+          "limit": { "type": "integer" }
+        }
+      },
+      "JsonRpcParams": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "MCP tool name for tools/call" },
+          "arguments": { "$ref": "#/components/schemas/McpToolArguments" },
+          "uri": { "type": "string", "description": "MCP resource URI for resources/read" },
+          "protocolVersion": { "type": "string" }
+        }
+      },
+      "JsonRpcRequest": {
+        "type": "object",
+        "required": ["jsonrpc", "method"],
+        "properties": {
+          "jsonrpc": { "type": "string", "example": "2.0" },
+          "id": { "type": ["string", "integer", "null"], "example": "1" },
+          "method": { "type": "string", "example": "tools/call" },
+          "params": { "$ref": "#/components/schemas/JsonRpcParams" }
+        }
+      },
+      "McpTextContent": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "example": "text" },
+          "text": { "type": "string" }
+        }
+      },
+      "JsonRpcResult": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/McpTextContent" }
+          },
+          "isError": { "type": "boolean" }
+        }
+      },
+      "JsonRpcError": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "integer" },
+          "message": { "type": "string" },
+          "data": { "type": "string" }
+        }
+      },
+      "JsonRpcResponse": {
+        "type": "object",
+        "required": ["jsonrpc"],
+        "properties": {
+          "jsonrpc": { "type": "string", "example": "2.0" },
+          "id": { "type": ["string", "integer", "null"], "example": "1" },
+          "result": { "$ref": "#/components/schemas/JsonRpcResult" },
+          "error": { "$ref": "#/components/schemas/JsonRpcError" }
         }
       }
     },
