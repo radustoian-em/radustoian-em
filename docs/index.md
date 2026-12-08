@@ -32,7 +32,7 @@ This remote MCP server exposes structured, read-only tools and Markdown/JSON res
 | **Transport** | Streamable HTTP (`POST`, `DELETE`, `OPTIONS`; JSON-RPC 2.0) and `stdio` via `radustoian-mcp` |
 | **Supported Protocol Versions** | `2025-11-25` (`2025-06-18`, `2025-03-26`, `2024-11-05`) |
 | **Authentication** | Unauthenticated public access by default; optional OAuth 2.0 / OIDC discovery metadata |
-| **Safety Profile** | All 3 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`) |
+| **Safety Profile** | All 4 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`) |
 | **Capabilities** | `tools` (`listChanged: false`) and `resources` (`subscribe: false`, `listChanged: false`) |
 
 ---
@@ -45,7 +45,7 @@ Any remote MCP client supporting Streamable HTTP over HTTPS can connect directly
 1. Open **Settings → Connectors** in Claude and add a custom remote MCP connector.
 2. Enter the server URL: `https://radustoian.com/mcp`.
 3. Leave authentication unauthenticated (public server — no API key or test account needed).
-4. Save and verify that `ask`, `get-section`, and `get-investigation-links` appear enabled.
+4. Save and verify that `ask`, `get-section`, `get-investigation-links`, and `search-articles` appear enabled.
 
 ### ChatGPT Apps & Connectors
 1. In ChatGPT Developer Mode or App settings, add a new remote MCP server pointing to `https://radustoian.com/mcp`.
@@ -159,6 +159,15 @@ The server exposes three focused, read-only tools. Responses return structured M
 - **Description:** Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.
 - **Parameters:** None (`{}`)
 - **Returns:** Markdown list of verified external profile, publication, speaking, and credential URLs.
+
+### 4. `search-articles` — Search LinkedIn & Substack Articles and Posts
+- **Annotations:** `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`
+- **Description:** Search all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search. Passes through direct search results—each with a title, platform, optional publish date, relevance score, search result snippet, and canonical link—without LLM synthesis.
+- **Parameters:**
+  - `query` (`string`, **required**): Search keywords or topic query across LinkedIn articles, Substack articles, and LinkedIn posts.
+  - `platform` (`string` enum, optional): `all` (default), `linkedin`, `substack`, or `linkedin_post`.
+  - `limit` (`integer`, optional): Maximum number of results to return (`1`–`20`, default `10`).
+- **Returns:** Numbered Cloudflare AI Search results with title, platform, optional publish date, score, snippet, and canonical link.
 
 ---
 

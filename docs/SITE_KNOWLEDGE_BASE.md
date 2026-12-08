@@ -306,6 +306,7 @@ The site features a native conversational AI chat widget powered directly by the
 | `ask` | `query` (string, required) | Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media—as well as specific questions about Radu Stoian's background, enterprise case studies, speaking engagements, and credentials. |
 | `get-section` | `section` (enum string, required) | Use this tool when the user wants a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations (`about`, `case-studies`, `expertise`, `testimonials`, `colleague-testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture`). |
 | `get-investigation-links` | None (`{}`) | Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph. |
+| `search-articles` | `query` (string, required), `platform` (`all`\|`linkedin`\|`substack`\|`linkedin_post`), `limit` (1–20) | Searches all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search, returning search result snippets and canonical links without LLM synthesis. |
 
 #### Available REST API Endpoints (`/api/*`)
 | Endpoint | Method | Parameters / Body | Description |
@@ -330,7 +331,7 @@ The site adheres to the [Agent Skills Discovery RFC v0.2.0](https://github.com/c
       "type": "skill-md",
       "description": "When to use: Use this skill when querying Radu Stoian MCP — Talent Acquisition Advisor (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.",
       "url": "/.well-known/agent-skills/mcp-server-tools/SKILL.md",
-      "digest": "sha256:f26f521d499331da4f67be472bacfada0351a840821c17971b6dc96a03a756a8"
+      "digest": "sha256:83ef8d3bc25238a5c4c4a0492acaab3bc7cea7879d5adb01604b5324c1634d50"
     },
     {
       "name": "radu-stoian-profile",

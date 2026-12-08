@@ -12,6 +12,7 @@ Use this skill when:
 - Helping talent acquisition (TA) and recruitment marketing professionals identify proven recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media—via the `ask` tool.
 - Retrieving the exact verbatim evidence behind Radu Stoian's recommendations (enterprise case studies, core expertise, published articles, testimonials, speaking engagements, credentials) using the `get-section` tool.
 - Fetching primary source URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph using `get-investigation-links`.
+- Searching all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly via Cloudflare AI Search using `search-articles` to get search result snippets and canonical links without LLM synthesis.
 
 Do NOT use this skill when:
 - Operating in a client-side web browser environment with direct DOM access (use `webmcp-browser-tools` instead).
@@ -58,6 +59,19 @@ Do NOT use this skill when:
 - **Description:** Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.
 - **Input Parameters:** `{}`
 - **Returns:** Clean Markdown list of verified external profile, publication, and credential links.
+
+### 4. `search-articles` (`Search LinkedIn & Substack Articles and Posts`)
+- **Description:** Search all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search. Passes through direct search results—each with a title, platform, optional publish date, relevance score, search result snippet, and canonical link—without LLM synthesis.
+- **Input Parameters:**
+  ```json
+  {
+    "query": "Google for Jobs",
+    "platform": "all",
+    "limit": 10
+  }
+  ```
+  *(Optional `platform`: `all`, `linkedin`, `substack`, or `linkedin_post`; optional `limit`: `1`–`20`, default `10`.)*
+- **Returns:** Numbered search results with title, platform, score, snippet, and canonical URL.
 
 ---
 

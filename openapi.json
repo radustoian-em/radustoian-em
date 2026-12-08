@@ -183,7 +183,7 @@
     "/mcp": {
       "post": {
         "summary": "Radu Stoian MCP — Talent Acquisition Advisor (Streamable HTTP)",
-        "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for Radu Stoian MCP — Talent Acquisition Advisor. Helps TA and recruitment marketing teams identify proven strategies grounded in hundreds of LinkedIn conversations, Substack articles, and client case studies via tools: ask, get-section, and get-investigation-links.",
+        "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for Radu Stoian MCP — Talent Acquisition Advisor. Helps TA and recruitment marketing teams identify proven strategies grounded in hundreds of LinkedIn conversations, Substack articles, and client case studies via tools: ask, get-section, get-investigation-links, and search-articles.",
         "operationId": "callMcpServer",
         "requestBody": {
           "required": true,

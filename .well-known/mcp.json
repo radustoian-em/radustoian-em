@@ -233,6 +233,50 @@
         "type": "object",
         "properties": {}
       }
+    },
+    {
+      "name": "search-articles",
+      "title": "Search LinkedIn & Substack Articles and Posts",
+      "description": "Search all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search. Passes through direct search results—each with a title, platform, optional publish date, relevance score, search result snippet, and canonical link—without LLM synthesis.",
+      "readOnly": true,
+      "icons": [
+        {
+          "src": "https://radustoian.com/favicon-32x32.png",
+          "mimeType": "image/png",
+          "sizes": ["32x32"]
+        }
+      ],
+      "annotations": {
+        "title": "Search LinkedIn & Substack Articles and Posts",
+        "readOnlyHint": true,
+        "readOnly": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keywords or topic query across Radu Stoian's LinkedIn articles, Substack articles, and LinkedIn posts (e.g. 'Google for Jobs', 'careers site conversion', 'Glass Box', 'Indeed reliance')."
+          },
+          "platform": {
+            "type": "string",
+            "enum": ["all", "linkedin", "substack", "linkedin_post"],
+            "description": "Optional platform filter: 'all' (default — LinkedIn articles, Substack articles, and LinkedIn posts), 'linkedin' (LinkedIn articles only), 'substack' (Substack articles only), or 'linkedin_post' (LinkedIn posts only)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum number of search results to return (1-20, default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
     }
   ]
 }
