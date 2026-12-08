@@ -275,7 +275,7 @@ Both edge workers are version-controlled in dedicated Git repositories and autom
 #### Key Architectural Characteristics
 - **Transports:**
   - **MCP:** Streamable HTTP (JSON responses, protocol version `2025-11-25`).
-  - **NLWeb:** Server-Sent Events (SSE) streaming (`text/event-stream`) and standard JSON (`application/json`, protocol version `0.1`).
+  - **NLWeb:** Server-Sent Events (SSE) streaming (`text/event-stream`) and standard JSON (`application/json`, protocol version `0.55`), emitting NLWeb v0.55 `_meta` envelopes (`start`, `result`, `complete`, and `error` SSE events plus `_meta.response_type` and `_meta.version` on JSON responses).
   - **REST:** Standard HTTP/1.1 & HTTP/2 JSON endpoints with CORS (`Access-Control-Allow-Origin: *`) and OpenAPI discovery headers.
 - **Knowledge Grounding:** The dynamic retrieval engine combines BM25 search over the site's knowledge base with hybrid Cloudflare AI Search across Substack articles and hundreds of LinkedIn conversations.
 - **Dynamic Schema.org Entity Extraction:** Translates retrieved blocks and profile metadata on the fly into rich Schema.org typed items (`Person`, `CreativeWork`, `Event`, `Article`, `EducationalOccupationalCredential`, `Review`, `Occupation`).
@@ -283,8 +283,8 @@ Both edge workers are version-controlled in dedicated Git repositories and autom
 #### Available NLWeb Protocol Endpoints (`/ask`, `/who`, `/sites`)
 | Endpoint | Method | Parameters / Body | Description |
 | :--- | :--- | :--- | :--- |
-| `/ask` | `GET` | `query` / `q` (string, required), `prev` (string), `streaming` (boolean), `mode` (`list`\|`summarize`\|`generate`) | Conversational streaming query answering via Server-Sent Events (SSE, default) with dynamic relevance ranking, multi-turn context decontextualization, and Schema.org items. |
-| `/ask` | `POST` | `{"query": "string", "prev": "string", "streaming": false, "mode": "generate"}` | JSON or streaming conversational question answering. Set `Accept: application/json` or `streaming: false` for pure JSON response. |
+| `/ask` | `GET` | `query` / `q` (string, required), `prev` (string), `streaming` (boolean), `mode` (`list`\|`summarize`\|`generate`) | Conversational streaming query answering via Server-Sent Events (SSE, default) emitting NLWeb v0.55 `start` / `complete` / `error` `_meta` envelopes, dynamic relevance ranking, multi-turn context decontextualization, and Schema.org items. |
+| `/ask` | `POST` | `{"query": {"text": "..."}, "prefer": {"streaming": true}, "mode": "generate"}` (or flat `{"query": "...", "prev": "...", "streaming": false}`) | JSON or SSE streaming conversational question answering. Supports v0.55 structured requests (`query.text`, `prefer.streaming`) and legacy flat parameters; explicit `prefer.streaming` / `streaming` is honored even with `Accept: application/json`, or omit/set `streaming: false` for pure JSON with `_meta`. |
 | `/who` or `/who.json` | `GET` | None | Returns authoritative Schema.org `Person` JSON-LD publisher identity extracted dynamically from `/metadata.json`. |
 | `/sites` | `GET` | None | Returns supported backend knowledge sites array (`["https://radustoian.com"]`). |
 
