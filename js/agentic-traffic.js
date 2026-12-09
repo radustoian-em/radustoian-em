@@ -1185,6 +1185,7 @@
     const term = els.mcpSearch.value.trim().toLowerCase();
     const filtered = !term ? all : all.filter((r) => [
       r.agent_name,
+      r.user_agent,
       r.tool_name,
       r.resource_uri,
       r.call_action_label,
@@ -1329,6 +1330,7 @@
     const term = els.webmcpSearch.value.trim().toLowerCase();
     const filtered = !term ? all : all.filter((r) => [
       r.agent_name,
+      r.user_agent,
       r.tool_name,
       r.raw_query,
       r.canonical_topic,
@@ -1631,6 +1633,9 @@
     addDetailBlock(grid, isBrowserTraffic ? "Country" : "Country / AI Network", locBits.join(" · ") || "—");
     addDetailBlock(grid, "Session ID", row.session_id || "—");
     els.dlgBody.appendChild(grid);
+    if (row.traffic_class !== "HUMAN_INTERACTIVE" && row.user_agent && row.user_agent !== "unknown") {
+      addDetailBlock(els.dlgBody, "User-Agent", row.user_agent);
+    }
 
     if (typeof els.detailDialog.showModal === "function") {
       els.detailDialog.showModal();
@@ -1654,6 +1659,7 @@
     const headers = [
       "event_timestamp",
       "agent_name",
+      "user_agent",
       "traffic_class",
       "intent_category",
       "channel_surface",
