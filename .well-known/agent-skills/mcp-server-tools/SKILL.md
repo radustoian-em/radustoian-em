@@ -11,7 +11,7 @@ Use this skill when:
 - Operating as a remote autonomous AI agent, MCP client, or LLM assistant communicating with `https://radustoian.com/mcp`.
 - Helping talent acquisition (TA) and recruitment marketing professionals identify proven recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media—via the `ask` tool.
 - Retrieving the exact verbatim evidence behind Radu Stoian's recommendations (enterprise case studies, core expertise, published articles, testimonials, speaking engagements, credentials) using the `get-section` tool.
-- Fetching primary source URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph using `get-investigation-links`.
+- Fetching primary source URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost using `get-investigation-links`.
 - Searching all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly via Cloudflare AI Search using `search-articles` to get search result snippets and canonical links without LLM synthesis.
 
 Do NOT use this skill when:
@@ -56,7 +56,7 @@ Do NOT use this skill when:
 - **Returns:** Clean Markdown response prefixed with Radu Stoian's official profile image, section heading, and complete section content (or `isError: true` if not found).
 
 ### 3. `get-investigation-links` (`Get Verified Sources & Credentials`)
-- **Description:** Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.
+- **Description:** Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost.
 - **Input Parameters:** `{}`
 - **Returns:** Clean Markdown list of verified external profile, publication, and credential links.
 

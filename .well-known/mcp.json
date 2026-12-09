@@ -212,7 +212,7 @@
     {
       "name": "get-investigation-links",
       "title": "Get Verified Sources & Credentials",
-      "description": "Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.",
+      "description": "Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost.",
       "readOnly": true,
       "icons": [
         {
