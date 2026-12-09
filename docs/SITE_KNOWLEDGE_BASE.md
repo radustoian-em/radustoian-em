@@ -305,7 +305,7 @@ The site features a native conversational AI chat widget powered directly by the
 | :--- | :--- | :--- |
 | `ask` | `query` (string, required) | Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media—as well as specific questions about Radu Stoian's background, enterprise case studies, speaking engagements, and credentials. |
 | `get-section` | `section` (enum string, required) | Use this tool when the user wants a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations (`about`, `case-studies`, `expertise`, `testimonials`, `colleague-testimonials`, `publications`, `speaking`, `skills`, `contact`, `agentic-architecture`). |
-| `get-investigation-links` | None (`{}`) | Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph. |
+| `get-investigation-links` | None (`{}`) | Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost. |
 | `search-articles` | `query` (string, required), `platform` (`all`\|`linkedin`\|`substack`\|`linkedin_post`), `limit` (1–20) | Searches all of Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search, returning search result snippets and canonical links without LLM synthesis. |
 
 #### Available REST API Endpoints (`/api/*`)
@@ -406,7 +406,6 @@ graph TD
 To establish unambiguous Knowledge Graph entity reconciliation, the schema assigns fixed `@id` URIs and bridges to third-party authority networks:
 
 - **Entity ID**: `https://radustoian.com/#person`
-- **Google Knowledge Graph MId**: `https://www.google.com/search?kgmid=/g/11f0z_cqg1`
 - **LinkedIn Profile**: `https://www.linkedin.com/in/radustoian/`
 - **X (Twitter)**: `https://x.com/radustoian`
 - **Substack**: `https://radustoian.substack.com/`

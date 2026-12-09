@@ -156,7 +156,7 @@ The server exposes three focused, read-only tools. Responses return structured M
 
 ### 3. `get-investigation-links` — Get Verified Sources & Credentials
 - **Annotations:** `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`
-- **Description:** Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Cloud Skills Boost, and the Google Knowledge Graph.
+- **Description:** Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost.
 - **Parameters:** None (`{}`)
 - **Returns:** Markdown list of verified external profile, publication, speaking, and credential URLs.
 
@@ -194,7 +194,7 @@ Clients supporting `resources/list` and `resources/read` can read four reference
 | 2 | "How do we audit and improve our employer brand visibility in AI answer engines?" | `ask` (`{"query": "How to audit and improve employer brand in AI answer engines?"}`) | Returns guidance on AI Brand Health Audits, structured data, and GEO/AEO practices with article citations. |
 | 3 | "What proven client results did Radu achieve for Virgin Atlantic and John Lewis Partnership?" | `ask` or `get-section` (`{"section": "case-studies"}`) | Returns verified case study metrics (e.g., 3M+ reach, doubled Google for Jobs conversion rate, 38% peak application lift, smart careers site metrics) with links. |
 | 4 | "Show me external client testimonials separately from colleague recommendations." | `get-section` (`{"section": "testimonials"}` and `{"section": "colleague-testimonials"}`) | Returns external client endorsements and internal colleague recommendations strictly separated. |
-| 5 | "Provide verified primary source links for Radu Stoian's publications and credentials." | `get-investigation-links` (`{}`) | Returns primary profile and verification URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, Google Skills, and Google Knowledge Graph. |
+| 5 | "Provide verified primary source links for Radu Stoian's publications and credentials." | `get-investigation-links` (`{}`) | Returns primary profile and verification URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Skills. |
 
 ### Negative / Out-of-Scope Test Cases
 
