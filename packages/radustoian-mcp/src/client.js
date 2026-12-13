@@ -39,7 +39,7 @@ export class RaduStoianMcpClient {
         : DEFAULT_TIMEOUT_MS;
     this.clientInfo = options.clientInfo || {
       name: "radustoian-mcp-sdk",
-      version: "1.1.0"
+      version: "1.1.1"
     };
     this.protocolVersion = options.protocolVersion || DEFAULT_PROTOCOL_VERSION;
     this.fetchImpl = options.fetch || globalThis.fetch;
