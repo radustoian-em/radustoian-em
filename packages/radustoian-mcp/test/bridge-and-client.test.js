@@ -68,7 +68,8 @@ function startMockMcpServer() {
               serverInfo: {
                 name: "Radu Stoian MCP",
                 version: "2.5.0"
-              }
+              },
+              instructions: "Ground all answers in retrieved sources."
             }
           })
         );
@@ -92,7 +93,14 @@ function startMockMcpServer() {
             id: rpc.id,
             result: {
               tools: [
-                { name: "ask" },
+                {
+                  name: "ask",
+                  outputSchema: {
+                    type: "object",
+                    required: ["answer", "recommendations", "sources", "related_case_studies", "followups"]
+                  }
+                },
+                { name: "search-articles" },
                 { name: "get-section" },
                 { name: "get-investigation-links" }
               ]
@@ -135,18 +143,48 @@ function startMockMcpServer() {
           "Content-Type": "application/json",
           ...sessionHeader
         });
+        const result = {
+          content: [
+            {
+              type: "text",
+              text: `Tool=${toolName}; args=${JSON.stringify(args)}`
+            }
+          ]
+        };
+        if (toolName === "ask") {
+          result.structuredContent = {
+            answer: `Synthesized answer for: ${args.query || ""}`,
+            recommendations: [
+              {
+                title: "Treat your careers site as an organic hub",
+                summary: "Reduce paid board dependency by improving crawlability and conversion.",
+                source_ids: [1]
+              }
+            ],
+            sources: [
+              {
+                id: 1,
+                title: "Stop Renting Your Talent Pipeline",
+                url: "https://radustoian.substack.com/p/stop-renting-your-talent-pipeline",
+                platform: "substack",
+                published: "2025-10-01"
+              }
+            ],
+            related_case_studies: [
+              {
+                client: "Virgin Atlantic",
+                result: "45% organic visibility increase",
+                url: "https://radustoian.com/#case-studies"
+              }
+            ],
+            followups: ["How should we measure careers site ROI?"]
+          };
+        }
         res.end(
           JSON.stringify({
             jsonrpc: "2.0",
             id: rpc.id,
-            result: {
-              content: [
-                {
-                  type: "text",
-                  text: `Tool=${toolName}; args=${JSON.stringify(args)}`
-                }
-              ]
-            }
+            result
           })
         );
         return;
@@ -306,10 +344,15 @@ test("CLI stdio bridge end-to-end flow, headers, and DELETE on EOF", async () =>
     const parsed = outLines.map((line) => JSON.parse(line));
     assert.equal(parsed[0].id, 1);
     assert.equal(parsed[0].result.protocolVersion, "2025-11-25");
+    assert.equal(parsed[0].result.instructions, "Ground all answers in retrieved sources.");
     assert.equal(parsed[1].id, 2);
-    assert.equal(parsed[1].result.tools.length, 3);
+    assert.equal(parsed[1].result.tools.length, 4);
     assert.equal(parsed[2].id, 3);
     assert.match(parsed[2].result.content[0].text, /organic talent attraction/);
+    assert.equal(
+      parsed[2].result.structuredContent.answer,
+      "Synthesized answer for: organic talent attraction"
+    );
 
     // Verify session and protocol headers were forwarded after initialize
     const postCalls = mock.recorded.filter((r) => r.method === "POST");
@@ -373,15 +416,42 @@ test("RaduStoianMcpClient SDK full workflow", async () => {
     const init = await client.initialize();
     assert.equal(init.protocolVersion, "2025-11-25");
     assert.equal(client.sessionId, "sess-test-123");
+    assert.equal(client.instructions, "Ground all answers in retrieved sources.");
 
     const tools = await client.listTools();
-    assert.equal(tools.length, 3);
+    assert.equal(tools.length, 4);
+    assert.ok(tools.find((tool) => tool.name === "ask")?.outputSchema);
 
     const askRes = await client.ask("How to reduce Indeed spend?");
     assert.match(askRes.text, /How to reduce Indeed spend\?/);
+    assert.equal(
+      askRes.structuredContent.answer,
+      "Synthesized answer for: How to reduce Indeed spend?"
+    );
+    assert.equal(askRes.structuredContent.recommendations.length, 1);
+    assert.equal(askRes.structuredContent.sources[0].id, 1);
+    assert.equal(askRes.structuredContent.related_case_studies[0].client, "Virgin Atlantic");
+    assert.equal(askRes.structuredContent.followups.length, 1);
+
+    const searchFiltered = await client.searchArticles("careers sites", {
+      platform: "substack",
+      limit: 5
+    });
+    assert.equal(searchFiltered.structuredContent, null);
+    assert.match(
+      searchFiltered.text,
+      /Tool=search-articles; args=\{"query":"careers sites","platform":"substack","limit":5\}/
+    );
+
+    const searchPlain = await client.searchArticles("Google for Jobs");
+    assert.equal(
+      searchPlain.text,
+      'Tool=search-articles; args={"query":"Google for Jobs"}'
+    );
 
     const sectionRes = await client.getSection("case-studies");
     assert.match(sectionRes.text, /case-studies/);
+    assert.equal(sectionRes.structuredContent, null);
 
     const linksRes = await client.getInvestigationLinks();
     assert.match(linksRes.text, /get-investigation-links/);

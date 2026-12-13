@@ -27,9 +27,52 @@ export interface McpToolContentItem {
   [key: string]: unknown;
 }
 
-export interface McpToolCallResult {
+export type ArticlePlatform = "all" | "linkedin" | "substack" | "linkedin_post";
+
+export interface SearchArticlesOptions {
+  platform?: ArticlePlatform;
+  limit?: number;
+}
+
+export type McpAskSourcePlatform =
+  | "linkedin"
+  | "substack"
+  | "linkedin_post"
+  | "case_study"
+  | "profile";
+
+export interface McpAskRecommendation {
+  title: string;
+  summary: string;
+  source_ids: number[];
+}
+
+export interface McpAskSource {
+  id: number;
+  title: string;
+  url: string;
+  platform: McpAskSourcePlatform;
+  published: string | null;
+}
+
+export interface McpAskCaseStudy {
+  client: string;
+  result: string;
+  url: string;
+}
+
+export interface McpAskStructuredContent {
+  answer: string;
+  recommendations: McpAskRecommendation[];
+  sources: McpAskSource[];
+  related_case_studies: McpAskCaseStudy[];
+  followups: string[];
+}
+
+export interface McpToolCallResult<TStructured = Record<string, unknown>> {
   text: string;
   content: McpToolContentItem[];
+  structuredContent: TStructured | null;
   raw: Record<string, unknown>;
 }
 
@@ -49,6 +92,7 @@ export interface McpToolDefinition {
   title?: string;
   description?: string;
   inputSchema?: Record<string, unknown>;
+  outputSchema?: Record<string, unknown>;
   annotations?: Record<string, unknown>;
   [key: string]: unknown;
 }
@@ -75,12 +119,17 @@ export declare class RaduStoianMcpClient {
   sessionId: string | null;
   serverInfo: Record<string, unknown> | null;
   capabilities: Record<string, unknown> | null;
+  instructions: string | null;
 
   constructor(options?: McpClientOptions);
   initialize(): Promise<Record<string, unknown>>;
   listTools(): Promise<McpToolDefinition[]>;
-  callTool(name: string, args?: Record<string, unknown>): Promise<McpToolCallResult>;
-  ask(query: string): Promise<McpToolCallResult>;
+  callTool<TStructured = Record<string, unknown>>(
+    name: string,
+    args?: Record<string, unknown>
+  ): Promise<McpToolCallResult<TStructured>>;
+  ask(query: string): Promise<McpToolCallResult<McpAskStructuredContent>>;
+  searchArticles(query: string, options?: SearchArticlesOptions): Promise<McpToolCallResult>;
   getSection(section: SectionName): Promise<McpToolCallResult>;
   getInvestigationLinks(): Promise<McpToolCallResult>;
   listResources(): Promise<McpResourceDefinition[]>;

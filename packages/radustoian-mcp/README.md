@@ -97,6 +97,13 @@ const answer = await client.ask(
   "How can our TA team reduce reliance on Indeed and convert more organic traffic?"
 );
 console.log(answer.text);
+console.log(answer.structuredContent?.sources);
+
+const articles = await client.searchArticles("careers sites", {
+  platform: "substack",
+  limit: 5
+});
+console.log(articles.text);
 
 const caseStudies = await client.getSection("case-studies");
 console.log(caseStudies.text);
@@ -109,10 +116,11 @@ await client.close();
 
 ### Available SDK Methods
 
-- `initialize()` — performs the MCP `initialize` handshake and sends `notifications/initialized`.
-- `listTools()` — lists available MCP tools (`ask`, `get-section`, `get-investigation-links`).
-- `callTool(name, args)` — invokes any MCP tool by name.
-- `ask(query)` — queries the Talent Acquisition & recruitment marketing strategy advisor.
+- `initialize()` — performs the MCP `initialize` handshake, captures `serverInfo`, `capabilities`, and `instructions` on the client instance, and sends `notifications/initialized`.
+- `listTools()` — lists available MCP tools (`ask`, `search-articles`, `get-section`, `get-investigation-links`).
+- `callTool(name, args)` — invokes any MCP tool by name and returns `{ text, content, structuredContent, raw }`.
+- `ask(query)` — queries the Talent Acquisition & recruitment marketing strategy advisor, returning synthesized Markdown in `text` and typed structured JSON (`answer`, `recommendations`, `sources`, `related_case_studies`, `followups`) in `structuredContent`.
+- `searchArticles(query, options?)` — searches Radu Stoian's LinkedIn articles, Substack articles, and LinkedIn posts via Cloudflare AI Search without LLM synthesis (`options`: `{ platform?: "all" | "linkedin" | "substack" | "linkedin_post", limit?: number }` with `limit` from `1` to `20`).
 - `getSection(section)` — retrieves a canonical knowledge-base section (`"about"`, `"case-studies"`, `"expertise"`, `"testimonials"`, `"colleague-testimonials"`, `"publications"`, `"speaking"`, `"skills"`, `"contact"`, `"agentic-architecture"`).
 - `getInvestigationLinks()` — retrieves verified primary source links and credentials.
 - `listResources()` / `readResource(uri)` — lists and reads published MCP resources.

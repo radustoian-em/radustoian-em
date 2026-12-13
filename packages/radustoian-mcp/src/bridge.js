@@ -148,7 +148,7 @@ export function startStdioBridge(options = {}) {
     Number.isInteger(options.timeoutMs) && options.timeoutMs > 0
       ? options.timeoutMs
       : DEFAULT_TIMEOUT_MS;
-  const version = options.version || "1.0.0";
+  const version = options.version || "1.1.0";
   const input = options.input || process.stdin;
   const output = options.output || process.stdout;
   const errOutput = options.errOutput || process.stderr;
