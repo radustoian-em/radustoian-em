@@ -39,13 +39,14 @@ export class RaduStoianMcpClient {
         : DEFAULT_TIMEOUT_MS;
     this.clientInfo = options.clientInfo || {
       name: "radustoian-mcp-sdk",
-      version: "1.0.0"
+      version: "1.1.0"
     };
     this.protocolVersion = options.protocolVersion || DEFAULT_PROTOCOL_VERSION;
     this.fetchImpl = options.fetch || globalThis.fetch;
     this.sessionId = null;
     this.serverInfo = null;
     this.capabilities = null;
+    this.instructions = null;
     this._nextId = 1;
   }
 
@@ -65,6 +66,8 @@ export class RaduStoianMcpClient {
       }
       this.serverInfo = result.serverInfo || null;
       this.capabilities = result.capabilities || null;
+      this.instructions =
+        typeof result.instructions === "string" ? result.instructions : null;
     }
 
     await this._notify("notifications/initialized");
@@ -95,6 +98,10 @@ export class RaduStoianMcpClient {
       .filter((item) => item && item.type === "text" && typeof item.text === "string")
       .map((item) => item.text)
       .join("\n\n");
+    const structuredContent =
+      result && typeof result.structuredContent === "object" && result.structuredContent !== null
+        ? result.structuredContent
+        : null;
 
     if (result?.isError) {
       throw new McpClientError(
@@ -107,6 +114,7 @@ export class RaduStoianMcpClient {
     return {
       text,
       content,
+      structuredContent,
       raw: result
     };
   }
@@ -117,6 +125,25 @@ export class RaduStoianMcpClient {
    */
   async ask(query) {
     return this.callTool("ask", { query });
+  }
+
+  /**
+   * Search published LinkedIn articles, Substack articles, and LinkedIn posts
+   * directly through Cloudflare AI Search (raw pass-through, no LLM synthesis).
+   * @param {string} query
+   * @param {{ platform?: "all" | "linkedin" | "substack" | "linkedin_post", limit?: number }} [options]
+   */
+  async searchArticles(query, options = {}) {
+    const args = { query };
+    if (options && typeof options === "object") {
+      if (typeof options.platform === "string" && options.platform.trim()) {
+        args.platform = options.platform.trim();
+      }
+      if (Number.isInteger(options.limit)) {
+        args.limit = options.limit;
+      }
+    }
+    return this.callTool("search-articles", args);
   }
 
   /**
