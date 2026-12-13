@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+    "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
     "description": "Recruitment marketing and talent acquisition strategy advisor MCP server, dynamic question answering (BM25 + Cloudflare AI Search over hundreds of LinkedIn conversations, Substack articles, and case studies), and public REST API (`/api/v1/*`) for Radu Stoian, Technical Director at Enhance Media. Uses URL path versioning (`/api/v1/*`) with a minimum 90-day sunset notice (`Deprecation`, `Sunset`, `Link`), IETF `RateLimit-*` / `Retry-After` headers (60 req/min/IP), optional `Idempotency-Key` deduplication on `POST /api/v1/query`, cursor/limit pagination on collection endpoints, and RFC 9457 `application/problem+json` typed errors.",
     "version": "2.5.0",
     "contact": {
@@ -10,7 +10,7 @@
     },
     "x-logo": {
       "url": "https://radustoian.com/favicon-32x32.png",
-      "altText": "Radu Stoian MCP — Talent Acquisition Advisor Favicon"
+      "altText": "Radu Stoian - TA & Recruitment Marketing Consultant Favicon"
     },
     "x-creator": "Radu Stoian"
   },
@@ -188,8 +188,8 @@
     },
     "/mcp": {
       "post": {
-        "summary": "Radu Stoian MCP — Talent Acquisition Advisor (Streamable HTTP)",
-        "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for Radu Stoian MCP — Talent Acquisition Advisor. Helps TA and recruitment marketing teams identify proven strategies grounded in hundreds of LinkedIn conversations, Substack articles, and client case studies via tools: ask, get-section, get-investigation-links, and search-articles.",
+        "summary": "Radu Stoian - TA & Recruitment Marketing Consultant (Streamable HTTP)",
+        "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for Radu Stoian - TA & Recruitment Marketing Consultant. Helps TA and recruitment marketing teams identify proven strategies grounded in hundreds of LinkedIn conversations, Substack articles, and client case studies via tools: ask, get-section, get-investigation-links, and search-articles.",
         "operationId": "callMcpServer",
         "requestBody": {
           "required": true,

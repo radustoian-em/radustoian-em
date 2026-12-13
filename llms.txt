@@ -8,7 +8,7 @@
 - [Homepage Markdown](https://radustoian.com/index.md.txt): Direct markdown representation of the homepage for AI agents and content negotiation.
 - [Agentic Architecture](https://radustoian.com/agentic-architecture-mcp-llms): Interactive architecture map detailing the dedicated infrastructure for agentic AI discovery, WebMCP in-browser tools, and MCP servers.
 - [Agentic Architecture Markdown](https://radustoian.com/agentic-architecture-mcp-llms.md.txt): Direct markdown representation of the agentic architecture map for AI agents and content negotiation.
-- [MCP Connector Documentation](https://radustoian.com/docs/): Connection guide, tool reference, example prompts, discovery manifests, and support links for connecting AI agents, Claude Connectors, and ChatGPT to Radu Stoian MCP — Talent Acquisition Advisor.
+- [MCP Connector Documentation](https://radustoian.com/docs/): Connection guide, tool reference, example prompts, discovery manifests, and support links for connecting AI agents, Claude Connectors, and ChatGPT to Radu Stoian - TA & Recruitment Marketing Consultant.
 - [MCP Connector Documentation Markdown](https://radustoian.com/docs/index.md): Direct markdown representation of the MCP Connector documentation for AI agents.
 - [Terms and Conditions](https://radustoian.com/terms-and-conditions.html): Terms of Service, Privacy Policy, and Observability Policies covering MCP, Ask, Chatbot, and API endpoints.
 
@@ -24,16 +24,16 @@
 - [Agent Skills Registry Index](https://radustoian.com/.well-known/agent-skills/index.json): Machine-readable discovery manifest indexing available domain skills with cryptographic SHA-256 integrity digests.
 - [Radu Stoian Profile Skill](https://radustoian.com/.well-known/agent-skills/radu-stoian-profile/SKILL.md): Domain skill document for evaluating, citing, and consulting on Radu Stoian's professional career, credentials, and case studies.
 - [Talent Attraction AI Strategy Skill](https://radustoian.com/.well-known/agent-skills/talent-attraction-ai/SKILL.md): Domain skill document for auditing employer brand visibility in LLMs, formulating Organic First talent attraction strategies, and optimizing recruitment funnels for AI search.
-- [MCP Server Tools Skill](https://radustoian.com/.well-known/agent-skills/mcp-server-tools/SKILL.md): Domain skill document and operational manual guiding remote autonomous AI agents on querying Radu Stoian MCP — Talent Acquisition Advisor tools for recruitment marketing & TA strategy guidance.
+- [MCP Server Tools Skill](https://radustoian.com/.well-known/agent-skills/mcp-server-tools/SKILL.md): Domain skill document and operational manual guiding remote autonomous AI agents on querying Radu Stoian - TA & Recruitment Marketing Consultant tools for recruitment marketing & TA strategy guidance.
 - [WebMCP Browser Agent Tools Skill](https://radustoian.com/.well-known/agent-skills/webmcp-browser-tools/SKILL.md): Domain skill document guiding AI-enabled web browsers and client-side agents on navigating and extracting structured data using WebMCP tools.
 
 ## Discovery Catalogs & Protocol Manifests (.well-known)
 
 - [Personal Agent Protocol Manifest](https://radustoian.com/.well-known/poppy.json): Personal Agent Protocol (Poppy) draft 0.1 discovery manifest for autonomous agent discovery and OAuth issuer binding.
 - [Agent Resource Discovery Manifest](https://radustoian.com/.well-known/ard.json): Machine-readable ARD v1.0 catalog indexing WebMCP tools, markdown alternates, and knowledge graph schemas.
-- [MCP Server Card](https://radustoian.com/.well-known/mcp/server-card.json): Model Context Protocol Server Card v2.0 for Radu Stoian MCP — Talent Acquisition Advisor defining server capabilities, TA strategy advisory tools, and execution metadata.
-- [MCP Server Card (Standard Alias)](https://radustoian.com/.well-known/mcp.json): Model Context Protocol Server Card v2.0 for Radu Stoian MCP — Talent Acquisition Advisor defining server capabilities, TA strategy advisory tools, and execution metadata (standard root alias).
-- [MCP Server Specification](https://radustoian.com/.well-known/mcp/server.json): Official MCP server definition schema v2025-12-11 for Radu Stoian MCP — Talent Acquisition Advisor specifying tool schemas and protocol capabilities.
+- [MCP Server Card](https://radustoian.com/.well-known/mcp/server-card.json): Model Context Protocol Server Card v2.0 for Radu Stoian - TA & Recruitment Marketing Consultant defining server capabilities, TA strategy advisory tools, and execution metadata.
+- [MCP Server Card (Standard Alias)](https://radustoian.com/.well-known/mcp.json): Model Context Protocol Server Card v2.0 for Radu Stoian - TA & Recruitment Marketing Consultant defining server capabilities, TA strategy advisory tools, and execution metadata (standard root alias).
+- [MCP Server Specification](https://radustoian.com/.well-known/mcp/server.json): Official MCP server definition schema v2025-12-11 for Radu Stoian - TA & Recruitment Marketing Consultant specifying tool schemas and protocol capabilities.
 - [Agent-to-Agent Card](https://radustoian.com/.well-known/agent-card.json): Agent-to-Agent (A2A) protocol card describing agent capabilities and metadata.
 - [AI Catalog](https://radustoian.com/.well-known/ai-catalog.json): Machine-readable catalog providing AIR URN entries, descriptions, and representative queries for AI discovery.
 - [AI Plugin Manifest](https://radustoian.com/.well-known/ai-plugin.json): OpenAI-compatible AI plugin manifest defining plugin identity and OpenAPI spec location.

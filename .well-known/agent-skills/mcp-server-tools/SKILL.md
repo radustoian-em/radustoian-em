@@ -1,9 +1,9 @@
 ---
 name: mcp-server-tools
-description: When to use: Use this skill when querying Radu Stoian MCP — Talent Acquisition Advisor (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.
+description: When to use: Use this skill when querying Radu Stoian - TA & Recruitment Marketing Consultant (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.
 ---
 
-# MCP Server Tools Skill — Radu Stoian MCP — Talent Acquisition Advisor
+# MCP Server Tools Skill — Radu Stoian - TA & Recruitment Marketing Consultant
 
 ## When to Use This Skill
 

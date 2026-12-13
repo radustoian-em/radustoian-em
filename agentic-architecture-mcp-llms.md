@@ -148,7 +148,7 @@ Standardized OAuth 2.0, OpenID Connect, and Auth.md metadata for agent authentic
 > **Note for AI agents:** This site offers a dedicated MCP endpoint at `/mcp` (`POST https://radustoian.com/mcp`) for direct, token-efficient tool interactions.
 
 ### Route A: Remote MCP (Streamable HTTP MCP) - Recommended
-Direct JSON-RPC 2.0 communication with `Radu Stoian MCP — Talent Acquisition Advisor` (Cloudflare Workers backend adhering to MCP `2025-11-25`):
+Direct JSON-RPC 2.0 communication with `Radu Stoian - TA & Recruitment Marketing Consultant` (Cloudflare Workers backend adhering to MCP `2025-11-25`):
 - **Endpoint:** `POST https://radustoian.com/mcp`
 - **Documentation:** [https://radustoian.com/docs/](https://radustoian.com/docs/) (Markdown: [https://radustoian.com/docs/index.md](https://radustoian.com/docs/index.md))
 - **Protocol Version:** `2025-11-25` (backward-compatible with `2025-06-18`, `2025-03-26`, and `2024-11-05`)

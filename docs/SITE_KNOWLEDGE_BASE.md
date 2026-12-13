@@ -264,7 +264,7 @@ The site implements the emerging [WebMCP specification](https://webmachinelearni
 > [!IMPORTANT]
 > **Note for AI agents:** This site offers a Model Context Protocol (MCP) server at `/mcp` (`POST https://radustoian.com/mcp`) and an `llms.txt` file for structured discovery.
 
-The site deploys a live multi-protocol server on Cloudflare Workers (`radustoian-mcp` / `mcp-server`, advertised as **Radu Stoian MCP — Talent Acquisition Advisor**), providing remote autonomous AI agents with structured JSON-RPC 2.0 access over Streamable HTTP (`POST https://radustoian.com/mcp`), conversational streaming access via the NLWeb Protocol (`GET/POST https://radustoian.com/ask`, `/who`, `/sites`), AND developers, frontend applications, and webhooks with a public REST API (`GET/POST https://radustoian.com/api` and `/api/v1/*`). All three interfaces share a dynamic retrieval engine combining BM25 over the site's knowledge base with hybrid Cloudflare AI Search across Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and enterprise case studies, alongside dynamic Schema.org entity structuring.
+The site deploys a live multi-protocol server on Cloudflare Workers (`radustoian-mcp` / `mcp-server`, advertised as **Radu Stoian - TA & Recruitment Marketing Consultant**), providing remote autonomous AI agents with structured JSON-RPC 2.0 access over Streamable HTTP (`POST https://radustoian.com/mcp`), conversational streaming access via the NLWeb Protocol (`GET/POST https://radustoian.com/ask`, `/who`, `/sites`), AND developers, frontend applications, and webhooks with a public REST API (`GET/POST https://radustoian.com/api` and `/api/v1/*`). All three interfaces share a dynamic retrieval engine combining BM25 over the site's knowledge base with hybrid Cloudflare AI Search across Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and enterprise case studies, alongside dynamic Schema.org entity structuring.
 
 #### CI/CD & Automated Edge Deployment (Cloudflare Workers Builds)
 Both edge workers are version-controlled in dedicated Git repositories and automatically built and deployed via Cloudflare Workers Builds:
@@ -329,7 +329,7 @@ The site adheres to the [Agent Skills Discovery RFC v0.2.0](https://github.com/c
     {
       "name": "mcp-server-tools",
       "type": "skill-md",
-      "description": "When to use: Use this skill when querying Radu Stoian MCP — Talent Acquisition Advisor (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.",
+      "description": "When to use: Use this skill when querying Radu Stoian - TA & Recruitment Marketing Consultant (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.",
       "url": "/.well-known/agent-skills/mcp-server-tools/SKILL.md",
       "digest": "sha256:83ef8d3bc25238a5c4c4a0492acaab3bc7cea7879d5adb01604b5324c1634d50"
     },

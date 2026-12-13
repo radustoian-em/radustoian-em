@@ -1,6 +1,6 @@
 # radustoian-mcp
 
-Lightweight, zero-dependency MCP `stdio` bridge and Node.js SDK for **[Radu Stoian MCP — Talent Acquisition Advisor](https://radustoian.com/docs/)**.
+Lightweight, zero-dependency MCP `stdio` bridge and Node.js SDK for **[Radu Stoian - TA & Recruitment Marketing Consultant](https://radustoian.com/docs/)**.
 
 Connects local `stdio`-only MCP clients (Claude Desktop, Cursor, VS Code, Claude Code) and Node.js applications to the public remote Streamable HTTP MCP server at `https://radustoian.com/mcp`.
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
   "name": "Radu Stoian MCP",
-  "title": "Radu Stoian MCP — Talent Acquisition Advisor",
-  "displayName": "Radu Stoian MCP — Talent Acquisition Advisor",
+  "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
+  "displayName": "Radu Stoian - TA & Recruitment Marketing Consultant",
   "slug": "radustoian-mcp",
   "version": "2.5.0",
   "protocolVersion": "2025-11-25",
@@ -53,8 +53,8 @@
   },
   "serverInfo": {
     "name": "Radu Stoian MCP",
-    "title": "Radu Stoian MCP — Talent Acquisition Advisor",
-    "displayName": "Radu Stoian MCP — Talent Acquisition Advisor",
+    "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
+    "displayName": "Radu Stoian - TA & Recruitment Marketing Consultant",
     "slug": "radustoian-mcp",
     "version": "2.5.0",
     "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
@@ -101,8 +101,8 @@
       "url": "https://radustoian.com"
     },
     "_meta": {
-      "name": "Radu Stoian MCP — Talent Acquisition Advisor",
-      "title": "Radu Stoian MCP — Talent Acquisition Advisor",
+      "name": "Radu Stoian - TA & Recruitment Marketing Consultant",
+      "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
       "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
       "creator": "Radu Stoian",
       "author": {
