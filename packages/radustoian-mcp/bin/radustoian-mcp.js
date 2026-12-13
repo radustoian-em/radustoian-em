@@ -14,7 +14,7 @@ const pkg = JSON.parse(
 function printHelp() {
   process.stdout.write(
     `radustoian-mcp v${pkg.version}
-MCP stdio bridge for Radu Stoian MCP — Talent Acquisition Advisor (${DEFAULT_ENDPOINT})
+MCP stdio bridge for Radu Stoian - TA & Recruitment Marketing Consultant (${DEFAULT_ENDPOINT})
 
 Usage:
   radustoian-mcp [options]

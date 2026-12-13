@@ -1,12 +1,12 @@
 ---
-title: MCP Connector Documentation — Radu Stoian MCP — Talent Acquisition Advisor
-description: Official Model Context Protocol (MCP) connector and plugin documentation for Radu Stoian MCP — Talent Acquisition Advisor. Connection guides for Claude, ChatGPT, and MCP clients, tool schemas, resources, example test cases, and support.
+title: MCP Connector Documentation — Radu Stoian - TA & Recruitment Marketing Consultant
+description: Official Model Context Protocol (MCP) connector and plugin documentation for Radu Stoian - TA & Recruitment Marketing Consultant. Connection guides for Claude, ChatGPT, and MCP clients, tool schemas, resources, example test cases, and support.
 canonical: https://radustoian.com/docs/
 ---
 
-# MCP Connector Documentation — Radu Stoian MCP — Talent Acquisition Advisor
+# MCP Connector Documentation — Radu Stoian - TA & Recruitment Marketing Consultant
 
-> **Radu Stoian MCP — Talent Acquisition Advisor** is a public, read-only Model Context Protocol (MCP) server for AI assistants, Claude Connectors, ChatGPT integrations, and autonomous agents.
+> **Radu Stoian - TA & Recruitment Marketing Consultant** is a public, read-only Model Context Protocol (MCP) server for AI assistants, Claude Connectors, ChatGPT integrations, and autonomous agents.
 
 It helps talent acquisition (TA) and recruitment marketing professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies by Radu Stoian (Technical Director at Enhance Media).
 
@@ -24,7 +24,7 @@ This remote MCP server exposes structured, read-only tools and Markdown/JSON res
 
 | Property | Value |
 | :--- | :--- |
-| **Display Title** | Radu Stoian MCP — Talent Acquisition Advisor |
+| **Display Title** | Radu Stoian - TA & Recruitment Marketing Consultant |
 | **Server Name / Registry ID** | `Radu Stoian MCP` / `com.radustoian/mcp` (slug: `radustoian-mcp`) |
 | **Version** | `2.5.0` |
 | **Remote Endpoint URL** | `https://radustoian.com/mcp` |

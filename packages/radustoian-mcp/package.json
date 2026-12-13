@@ -2,7 +2,7 @@
   "name": "radustoian-mcp",
   "version": "1.1.0",
   "mcpName": "com.radustoian/mcp",
-  "description": "MCP stdio bridge and lightweight Node.js SDK for Radu Stoian MCP — Talent Acquisition Advisor (https://radustoian.com/mcp)",
+  "description": "MCP stdio bridge and lightweight Node.js SDK for Radu Stoian - TA & Recruitment Marketing Consultant (https://radustoian.com/mcp)",
   "type": "module",
   "bin": {
     "radustoian-mcp": "bin/radustoian-mcp.js"
