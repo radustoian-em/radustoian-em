@@ -63,7 +63,7 @@ const PASS1_SYSTEM_PROMPT = [
   'Reply with strictly 3 lines (no JSON, no markdown):',
   'ABOUT: yes   (or "no" only if wholly unrelated to Radu or AI/SEO/recruiting)',
   'QUERIES: 1 to 3 concise English keyword queries separated by | (keep Client Projects/Testimonials separate from Colleague Feedback unless colleagues/leadership asked)',
-  'SEMANTIC: one focused English search query'
+  'SEMANTIC: one focused English search query (for advice/strategy questions, keep it strictly topical—omit "Radu", "Stoian", or "recommendations")'
 ].join('\n');
 
 const PASS2_SYSTEM_PROMPT = [
