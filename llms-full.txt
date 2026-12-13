@@ -115,10 +115,14 @@ radustoian.com implements a dedicated multi-layer technical infrastructure desig
 
 ## Projects, Clients and Case Studies (#projects)
 - [Projects & Clients Case Studies](https://radustoian.com/#projects): Client case studies and project success stories featured in the #projects section on radustoian.com.
-- [Expanding the Reach of Multiple Employer Brands Using Google for Jobs](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/): Case study featuring over 3 million candidates reached in 2023.
-- [Securing Diverse Top-Tier Talent for the University of Surrey](https://www.enhancemedia.co.uk/case-study/securing-diverse-top-tier-talent-for-the-university-of-surrey/): Case study detailing technical optimization for academic roles.
-- [Making Cabin Crew Applications Soar for Virgin Atlantic](https://www.enhancemedia.co.uk/case-study/making-cabin-crew-applications-soar-for-virgin-atlantic/): Case study on establishing robust technical SEO to drive job applications.
-- [Transforming JLPs Candidate Experience with a Smart Careers Site](https://www.enhancemedia.co.uk/case-study/transforming-jlps-candidate-experience-with-a-smart-careers-site/): Case study involving chat bots and smart job search integration.
+
+- [Expanding the Reach of Multiple Employer Brands Using Google for Jobs](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/) (John Lewis Partnership — John Lewis & Waitrose, jlpjobs.com): Over 3 million potential candidates reached in 2023; conversion rate for Google for Jobs referred visits more than doubled vs. standard careers site visitors; 38% year-on-year increase in job applications generated via Google for Jobs during peak hiring.
+
+- [Securing Diverse Top-Tier Talent for the University of Surrey](https://www.enhancemedia.co.uk/case-study/securing-diverse-top-tier-talent-for-the-university-of-surrey/) (University of Surrey — Surrey Future Fellows): Exceeded gender diversity targets with 61% women overall and 81% at senior Fellow levels; met the 30% BAME diversity target across 12+ nationalities; generated 1.2 million+ impressions and 1,400+ applications, filling all roles in the initial campaign phase and contributing to a UHR (Universities Human Resources) Award.
+
+- [Making Cabin Crew Applications Soar for Virgin Atlantic](https://www.enhancemedia.co.uk/case-study/making-cabin-crew-applications-soar-for-virgin-atlantic/) (Virgin Atlantic): +85% year-on-year increase in Google impressions for the Cabin Crew careers page; +75% year-on-year growth in clicks from Google for "cabin crew jobs"; +83% increase in Cabin Crew applications compared to the previous peak recruitment drive; achieved a peak #2 Google ranking for the unbranded search term "cabin crew jobs" through foundational technical SEO, on-page/internal-linking optimisation, and Google for Jobs enhancements.
+
+- [Transforming JLPs Candidate Experience with a Smart Careers Site](https://www.enhancemedia.co.uk/case-study/transforming-jlps-candidate-experience-with-a-smart-careers-site/) (John Lewis Partnership): 50k candidates monthly use the "jobs near me" tool; 2.5k visitors monthly interact with the chatbot; EVP content page visits increased by 10% overall.
 
 ## Speaking and Industry Engagement (#speaking)
 - [Speaking & Industry Engagement](https://radustoian.com/#speaking): Masterclasses, podcast appearances, and technical standards contributions on radustoian.com.
