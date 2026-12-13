@@ -89,19 +89,21 @@ Training and upskilling the next generation of digital leaders, and elevating in
 
 Section `#projects` showcases client case studies from working with major brands developing digital strategies, running AI & SEO campaigns, and implementing complex Google for Jobs and Source-to-Hire analytics solutions:
 
-- **[Expanding the Reach of Multiple Employer Brands Using Google for Jobs](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/)** (John Lewis Partnership)
+- **[Expanding the Reach of Multiple Employer Brands Using Google for Jobs](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/)** (John Lewis Partnership — John Lewis & Waitrose, jlpjobs.com)
   - Over 3 million potential candidates reached in 2023.
-  - Conversion rate for GFJ referred visits more than doubled.
-  - 38% increase in job applications generated during peak hiring.
+  - Conversion rate for Google for Jobs referred visits more than doubled vs. standard careers site visitors.
+  - 38% year-on-year increase in job applications generated via Google for Jobs during peak hiring.
 
-- **[Securing Diverse Top-Tier Talent for the University of Surrey](https://www.enhancemedia.co.uk/case-study/securing-diverse-top-tier-talent-for-the-university-of-surrey/)** (University of Surrey)
-  - Optimised technical foundation for academic roles.
-  - Maximized visibility for highly specialized academic searches.
+- **[Securing Diverse Top-Tier Talent for the University of Surrey](https://www.enhancemedia.co.uk/case-study/securing-diverse-top-tier-talent-for-the-university-of-surrey/)** (University of Surrey — Surrey Future Fellows)
+  - Exceeded gender diversity targets with 61% women overall and 81% at senior Fellow levels.
+  - Met the 30% BAME diversity target across 12+ nationalities.
+  - Generated 1.2 million+ impressions and 1,400+ applications, filling all roles in the initial campaign phase and contributing to a UHR (Universities Human Resources) Award.
 
 - **[Making Cabin Crew Applications Soar for Virgin Atlantic](https://www.enhancemedia.co.uk/case-study/making-cabin-crew-applications-soar-for-virgin-atlantic/)** (Virgin Atlantic)
-  - Transformed digital presence into a "Talent Magnet".
-  - Established robust foundational technical SEO elements.
-  - Drove significant enhancements across Google for Jobs.
+  - +85% year-on-year increase in Google impressions for the Cabin Crew careers page.
+  - +75% year-on-year growth in clicks from Google for "cabin crew jobs".
+  - +83% increase in Cabin Crew applications compared to the previous peak recruitment drive.
+  - Achieved a peak #2 Google ranking for the unbranded search term "cabin crew jobs" through foundational technical SEO, on-page/internal-linking optimisation, and Google for Jobs enhancements.
 
 - **[Transforming JLP's Candidate Experience with a Smart Careers Site](https://www.enhancemedia.co.uk/case-study/transforming-jlps-candidate-experience-with-a-smart-careers-site/)** (John Lewis Partnership)
   - 50k candidates monthly use the "jobs near me" tool.
