@@ -449,7 +449,7 @@ await client.close();</code></pre>
     <section id="tools" class="terms-section">
       <div class="panel card-3d terms-panel">
         <h2 class="section-title">3. MCP Tools Reference</h2>
-        <p>The server exposes three focused, read-only tools. Responses return structured Markdown content with canonical citation links and use standard MCP error signaling (<code>isError: true</code>) when a query is invalid, missing required parameters, or out of scope.</p>
+        <p>The server exposes four focused, read-only tools. Responses return structured Markdown content with canonical citation links and use standard MCP error signaling (<code>isError: true</code>) when a query is invalid, missing required parameters, or out of scope.</p>
 
         <!-- Tool 1: ask -->
         <article class="docs-tool-card" id="tool-ask">
@@ -462,7 +462,7 @@ await client.close();</code></pre>
               <span class="docs-badge">openWorldHint: false</span>
             </div>
           </div>
-          <p><strong>When to use:</strong> Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies&mdash;grounded in Radu Stoian&rsquo;s hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media. Ideal for questions on reducing job board and aggregator reliance (e.g. Indeed), organic-first talent attraction, turning careers sites into hiring engines, Google for Jobs, technical SEO, AI search and LLM visibility (GEO/AEO), employer branding, source-to-hire analytics, and agentic hiring&mdash;as well as specific questions about Radu Stoian&rsquo;s background, enterprise case studies (John Lewis Partnership, Virgin Atlantic, University of Surrey), speaking engagements, and credentials. <em>(Legacy alias: <code>ask-question</code>.)</em></p>
+          <p><strong>When to use:</strong> Use this tool to get a concise, synthesized, grounded, and cited answer to questions on talent acquisition (TA) strategy, recruitment marketing, organic-first talent attraction, careers sites, job boards, Google for Jobs, technical SEO, AI search visibility (GEO/AEO), employer branding, or Radu Stoian&rsquo;s background and verified client case studies. Returns a synthesized Markdown answer with embedded source hyperlinks and structured JSON (<code>structuredContent</code>). <em>(Legacy alias: <code>ask-question</code>.)</em></p>
           <div class="docs-table-wrap" tabindex="0" role="region" aria-label="ask tool parameters">
             <table class="docs-table">
               <thead>
@@ -478,12 +478,12 @@ await client.close();</code></pre>
                   <td><code>query</code></td>
                   <td><code>string</code></td>
                   <td>Yes</td>
-                  <td>A natural language question about recruitment marketing, talent acquisition strategy, or Radu Stoian&rsquo;s work&mdash;grounded in his hundreds of LinkedIn conversations, Substack articles, and client case studies (e.g. <em>&ldquo;How can our TA team reduce reliance on Indeed?&rdquo;</em>, <em>&ldquo;What makes a careers site convert organic search traffic?&rdquo;</em>, <em>&ldquo;How do we audit and improve our employer brand in AI answer engines?&rdquo;</em>, <em>&ldquo;What proven results did Radu achieve for Virgin Atlantic or John Lewis Partnership?&rdquo;</em>).</td>
+                  <td>A natural language question about recruitment marketing, talent acquisition strategy, or Radu Stoian&rsquo;s work (e.g. <em>&ldquo;What does Radu recommend for careers sites?&rdquo;</em>, <em>&ldquo;How can our TA team reduce reliance on job boards?&rdquo;</em>, <em>&ldquo;What results did Radu get for Virgin Atlantic?&rdquo;</em>, <em>&ldquo;Who is Radu Stoian?&rdquo;</em>).</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p><strong>Returns:</strong> Grounded Markdown answer with relevant canonical source URLs (or <code>isError: true</code> if out of scope or invalid).</p>
+          <p><strong>Returns:</strong> Synthesized, cited Markdown answer (<code>content[0].text</code>, &le; 500 words plus numbered <code>### Sources</code>) and matching <code>structuredContent</code> JSON (<code>answer</code>, <code>recommendations</code>, <code>sources</code>, <code>related_case_studies</code>, <code>followups</code>) conforming to <code>outputSchema</code> (or <code>isError: true</code> on invalid/blocked input).</p>
         </article>
 
         <!-- Tool 2: get-section -->
@@ -600,7 +600,7 @@ await client.close();</code></pre>
               <span class="docs-badge">openWorldHint: false</span>
             </div>
           </div>
-          <p><strong>When to use:</strong> Search all of Radu Stoian&rsquo;s published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search. Passes through direct search results&mdash;each with a search result snippet and canonical link&mdash;without LLM synthesis.</p>
+          <p><strong>When to use:</strong> Search all of Radu Stoian&rsquo;s published LinkedIn articles, Substack articles, and LinkedIn posts directly through Cloudflare AI Search. Passes through direct search results&mdash;each with a title, platform, optional publish date, relevance score, search result snippet, and canonical link&mdash;without LLM synthesis.</p>
           <div class="docs-table-wrap" tabindex="0" role="region" aria-label="search-articles parameters">
             <table class="docs-table">
               <thead>
@@ -726,6 +726,12 @@ await client.close();</code></pre>
                 <td>&ldquo;Provide verified primary source links for Radu Stoian&rsquo;s publications and credentials.&rdquo;</td>
                 <td><code>get-investigation-links</code><br><code>{}</code></td>
                 <td>Returns primary profile and verification URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Skills.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>&ldquo;Search Radu Stoian&rsquo;s published articles and posts about Google for Jobs.&rdquo;</td>
+                <td><code>search-articles</code><br><code>{"query": "Google for Jobs", "platform": "all", "limit": 5}</code></td>
+                <td>Returns numbered Cloudflare AI Search results&mdash;each with a title, platform, optional publish date, relevance score, snippet, and canonical URL&mdash;without LLM synthesis.</td>
               </tr>
             </tbody>
           </table>

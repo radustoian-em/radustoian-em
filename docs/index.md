@@ -123,7 +123,7 @@ curl -X POST https://radustoian.com/mcp \
 
 ## 3. MCP Tools Reference
 
-The server exposes three focused, read-only tools. Responses return structured Markdown content with canonical citation links and use standard MCP error signaling (`isError: true`) when a query is invalid, missing required parameters, or out of scope.
+The server exposes four focused, read-only tools. Responses return structured Markdown content with canonical citation links and use standard MCP error signaling (`isError: true`) when a query is invalid, missing required parameters, or out of scope.
 
 ### 1. `ask` — Ask Recruitment & TA Strategy Advisor
 - **Annotations:** `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`
@@ -195,6 +195,7 @@ Clients supporting `resources/list` and `resources/read` can read four reference
 | 3 | "What proven client results did Radu achieve for Virgin Atlantic and John Lewis Partnership?" | `ask` or `get-section` (`{"section": "case-studies"}`) | Returns verified case study metrics (e.g., 3M+ reach, doubled Google for Jobs conversion rate, 38% peak application lift, smart careers site metrics) with links. |
 | 4 | "Show me external client testimonials separately from colleague recommendations." | `get-section` (`{"section": "testimonials"}` and `{"section": "colleague-testimonials"}`) | Returns external client endorsements and internal colleague recommendations strictly separated. |
 | 5 | "Provide verified primary source links for Radu Stoian's publications and credentials." | `get-investigation-links` (`{}`) | Returns primary profile and verification URLs across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Skills. |
+| 6 | "Search Radu Stoian's published articles and posts about Google for Jobs." | `search-articles` (`{"query": "Google for Jobs", "platform": "all", "limit": 5}`) | Returns numbered Cloudflare AI Search results—each with a title, platform, optional publish date, relevance score, snippet, and canonical URL—without LLM synthesis. |
 
 ### Negative / Out-of-Scope Test Cases
 
