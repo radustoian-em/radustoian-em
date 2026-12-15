@@ -38,6 +38,6 @@
 - [AI Catalog](https://radustoian.com/.well-known/ai-catalog.json): Machine-readable catalog providing AIR URN entries, descriptions, and representative queries for AI discovery.
 - [AI Plugin Manifest](https://radustoian.com/.well-known/ai-plugin.json): OpenAI-compatible AI plugin manifest defining plugin identity and OpenAPI spec location.
 - [API Linkset Catalog](https://radustoian.com/.well-known/api-catalog): RFC 9264 application/linkset+json document declaring relationships between services and documentation.
-- [OAuth Protected Resource Metadata](https://radustoian.com/.well-known/oauth-protected-resource): RFC 9728 OAuth 2.0 Protected Resource metadata documenting authorization requirements and resource documentation.
-- [OAuth Authorization Server Metadata](https://radustoian.com/.well-known/oauth-authorization-server): RFC 8414 OAuth 2.0 Authorization Server metadata declaring auth flows, scopes, and token endpoints.
-- [OpenID Connect Discovery Configuration](https://radustoian.com/.well-known/openid-configuration): OpenID Connect Discovery 1.0 configuration document defining issuer, public keys, and supported scopes.
+- [OAuth Protected Resource Metadata](https://radustoian.com/.well-known/oauth-protected-resource): RFC 9728 OAuth 2.1 Protected Resource metadata for the root resource (and [MCP-specific PRM](https://radustoian.com/.well-known/oauth-protected-resource/mcp)).
+- [OAuth Authorization Server Metadata](https://radustoian.com/.well-known/oauth-authorization-server): RFC 8414 OAuth 2.1 Authorization Server metadata declaring PKCE S256 authorization code + refresh token flows, scopes (`read:profile`, `read:ai`), and Poppy 1.0 `protected_resources` binding.
+- [OAuth Discovery Configuration Mirror](https://radustoian.com/.well-known/openid-configuration): Simplified OAuth 2.1 discovery configuration mirror aligned with `/.well-known/oauth-authorization-server` and ES256 JWKS.

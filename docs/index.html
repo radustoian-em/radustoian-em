@@ -337,7 +337,7 @@
               </tr>
               <tr>
                 <td><strong>Authentication</strong></td>
-                <td>Unauthenticated public access by default; optional OAuth 2.0 / OIDC discovery metadata available (see <a href="#discovery">Section 6</a>)</td>
+                <td>Unauthenticated public access by default; optional Public Read-Only OAuth 2.1 (PKCE <code>S256</code>, ES256 JWT, one-click consent &mdash; no account or API key required; see <a href="#discovery">Section 6</a>)</td>
               </tr>
               <tr>
                 <td><strong>Safety Profile</strong></td>
@@ -373,7 +373,7 @@
             <span class="terms-badge">ChatGPT Apps &amp; Connectors</span>
             <h4>Connect in ChatGPT</h4>
             <p>1. In ChatGPT Developer Mode or App settings, add a new remote MCP server pointing to <code>https://radustoian.com/mcp</code>.</p>
-            <p>2. Select <strong>No authentication</strong> (or OAuth discovery if your client explicitly requires an auth flow).</p>
+            <p>2. Select <strong>No authentication</strong>, or use <strong>OAuth</strong> if your client requires it (completes a one-click read-only consent flow with no account or API key needed).</p>
             <p>3. For OpenAPI / legacy plugin integrations, manifest metadata is also published at <code>/.well-known/ai-plugin.json</code> and <code>/openapi.json</code>.</p>
           </article>
 
@@ -774,7 +774,7 @@ await client.close();</code></pre>
       <div class="panel card-3d terms-panel">
         <h2 class="section-title">6. Authentication &amp; Discovery Manifests</h2>
         <p>All MCP tools and resources on <code>radustoian.com</code> are <strong>open and public by default</strong>. Standard MCP clients, Claude Connectors, and ChatGPT integrations do not need an account, API key, or bearer token.</p>
-        <p>For clients that require OAuth 2.0 or OpenID Connect discovery metadata, standard configuration documents are published and documented in the <a href="/auth.md">Authentication Specification (<code>/auth.md</code>)</a> (supporting read-only scopes <code>read:profile</code> and <code>read:ai</code>, plus PKCE <code>S256</code> metadata).</p>
+        <p>For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public Read-Only OAuth 2.1 flow is documented in the <a href="/auth.md">Authentication Specification (<code>/auth.md</code>)</a> (Dynamic Client Registration, PKCE <code>S256</code>, one-click consent with no account or API key required, ES256-signed JWTs verifiable at <code>/.well-known/jwks.json</code>, and read-only scopes <code>read:profile</code> and <code>read:ai</code>). Sending an invalid or expired Bearer token returns <code>HTTP 401</code> with a <code>WWW-Authenticate</code> challenge.</p>
 
         <h3>Machine-Readable Catalogs &amp; Endpoints</h3>
         <div class="docs-table-wrap" tabindex="0" role="region" aria-label="Discovery manifests">
@@ -815,8 +815,8 @@ await client.close();</code></pre>
                 <td>RFC 9264 API linkset, Agent Resource Discovery (ARD), and Personal Agent Protocol (Poppy) catalogs.</td>
               </tr>
               <tr>
-                <td><a href="/auth.md"><code>/auth.md</code></a> &amp; <a href="/.well-known/oauth-protected-resource"><code>/.well-known/oauth-protected-resource</code></a></td>
-                <td>Authentication specification, OAuth Protected Resource, <a href="/.well-known/oauth-authorization-server">Authorization Server</a>, <a href="/.well-known/openid-configuration">OIDC</a>, and <a href="/.well-known/jwks.json">JWKS</a> metadata.</td>
+                <td><a href="/auth.md"><code>/auth.md</code></a>, <a href="/.well-known/oauth-protected-resource"><code>/.well-known/oauth-protected-resource</code></a> &amp; <a href="/.well-known/oauth-protected-resource/mcp"><code>.../mcp</code></a></td>
+                <td>Authentication specification, RFC 9728 Protected Resource (root &amp; MCP), <a href="/.well-known/oauth-authorization-server">OAuth 2.1 Authorization Server</a>, <a href="/.well-known/openid-configuration">discovery mirror</a>, and <a href="/.well-known/jwks.json">ES256 JWKS</a> metadata.</td>
               </tr>
             </tbody>
           </table>

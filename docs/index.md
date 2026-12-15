@@ -13,7 +13,7 @@ It helps talent acquisition (TA) and recruitment marketing professionals identif
 - **Endpoint:** `https://radustoian.com/mcp`
 - **Transport:** Streamable HTTP (`POST`, `DELETE`, `OPTIONS`; JSON-RPC 2.0)
 - **MCP Protocol Version:** `2025-11-25` (backward-compatible with `2025-06-18`, `2025-03-26`, `2024-11-05`)
-- **Authentication:** Public / unauthenticated by default (optional OAuth 2.0 / OIDC discovery metadata available at [`/auth.md`](https://radustoian.com/auth.md))
+- **Authentication:** Public / unauthenticated by default (optional Public Read-Only OAuth 2.1 with PKCE `S256`, ES256 JWKS, and one-click consent documented at [`/auth.md`](https://radustoian.com/auth.md) — no account or API key required)
 - **Access Profile:** Strictly read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`)
 
 ---
@@ -31,7 +31,7 @@ This remote MCP server exposes structured, read-only tools and Markdown/JSON res
 | **npm Package (CLI & SDK)** | [`radustoian-mcp`](https://www.npmjs.com/package/radustoian-mcp) (`npx -y radustoian-mcp` for `stdio` clients & `RaduStoianMcpClient` ESM SDK) |
 | **Transport** | Streamable HTTP (`POST`, `DELETE`, `OPTIONS`; JSON-RPC 2.0) and `stdio` via `radustoian-mcp` |
 | **Supported Protocol Versions** | `2025-11-25` (`2025-06-18`, `2025-03-26`, `2024-11-05`) |
-| **Authentication** | Unauthenticated public access by default; optional OAuth 2.0 / OIDC discovery metadata |
+| **Authentication** | Unauthenticated public access by default; optional Public Read-Only OAuth 2.1 (PKCE `S256`, ES256 JWKS, one-click consent — no account or API key required) |
 | **Safety Profile** | All 4 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`) |
 | **Capabilities** | `tools` (`listChanged: false`) and `resources` (`subscribe: false`, `listChanged: false`) |
 
@@ -49,7 +49,7 @@ Any remote MCP client supporting Streamable HTTP over HTTPS can connect directly
 
 ### ChatGPT Apps & Connectors
 1. In ChatGPT Developer Mode or App settings, add a new remote MCP server pointing to `https://radustoian.com/mcp`.
-2. Select **No authentication** (or OAuth discovery if your client explicitly requires an auth flow).
+2. Select **No authentication**, or use **OAuth** if your client requires it (completes a one-click read-only consent flow with no account or API key needed).
 3. For OpenAPI / plugin integrations, manifest metadata is also published at `https://radustoian.com/.well-known/ai-plugin.json` and `https://radustoian.com/openapi.json`.
 
 ### Direct JSON-RPC 2.0 Clients & Autonomous Agents
@@ -211,7 +211,7 @@ Clients supporting `resources/list` and `resources/read` can read four reference
 
 All MCP tools and resources on `radustoian.com` are **open and public by default**. Standard MCP clients, Claude Connectors, and ChatGPT integrations do not need an account, API key, or bearer token.
 
-For clients that require OAuth 2.0 or OpenID Connect discovery metadata, standard configuration documents are published and documented in [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md) (supporting read-only scopes `read:profile` and `read:ai`, plus PKCE `S256` metadata).
+For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public Read-Only OAuth 2.1 flow is documented in [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md) (Dynamic Client Registration, PKCE `S256`, one-click consent with no account or API key required, ES256-signed JWTs verifiable at `/.well-known/jwks.json`, and read-only scopes `read:profile` and `read:ai`). Sending an invalid or expired Bearer token returns `HTTP 401` with a `WWW-Authenticate` challenge.
 
 | Resource | Purpose |
 | :--- | :--- |
@@ -222,7 +222,7 @@ For clients that require OAuth 2.0 or OpenID Connect discovery metadata, standar
 | [`https://radustoian.com/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) | Agent-to-Agent (A2A) protocol card describing capabilities and example prompts. |
 | [`https://radustoian.com/.well-known/ai-plugin.json`](https://radustoian.com/.well-known/ai-plugin.json) & [`https://radustoian.com/openapi.json`](https://radustoian.com/openapi.json) | AI Plugin manifest and OpenAPI 3.1.0 specification. |
 | [`https://radustoian.com/.well-known/api-catalog`](https://radustoian.com/.well-known/api-catalog), [`https://radustoian.com/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) & [`https://radustoian.com/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | RFC 9264 API linkset, Agent Resource Discovery (ARD), and Personal Agent Protocol (Poppy) catalogs. |
-| [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md) & [`https://radustoian.com/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) | Authentication specification, OAuth Protected Resource, [Authorization Server](https://radustoian.com/.well-known/oauth-authorization-server), [OIDC](https://radustoian.com/.well-known/openid-configuration), and [JWKS](https://radustoian.com/.well-known/jwks.json) metadata. |
+| [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md), [`https://radustoian.com/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) & [`.../mcp`](https://radustoian.com/.well-known/oauth-protected-resource/mcp) | Authentication specification, RFC 9728 Protected Resource (root & MCP), [OAuth 2.1 Authorization Server](https://radustoian.com/.well-known/oauth-authorization-server), [discovery mirror](https://radustoian.com/.well-known/openid-configuration), and [ES256 JWKS](https://radustoian.com/.well-known/jwks.json) metadata. |
 
 ---
 
