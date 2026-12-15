@@ -114,7 +114,7 @@
 /.well-known/oauth-authorization-server
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /.well-known/openid-configuration
   Content-Type: application/json; charset=utf-8
@@ -124,7 +124,7 @@
 /.well-known/oauth-protected-resource
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /.well-known/jwks.json
   Content-Type: application/json; charset=utf-8
