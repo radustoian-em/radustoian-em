@@ -79,7 +79,7 @@ radustoian.com implements a dedicated multi-layer technical infrastructure desig
 - MCP Connector Documentation: Public connector guide at https://radustoian.com/docs/ (Markdown alternate at https://radustoian.com/docs/index.md) detailing Claude/ChatGPT setup, tool schemas, MCP resources, test cases, and discovery manifests.
 - Machine-Readable Catalogs: ARD v1.0 manifest indexing AIR URNs and natural language query embeddings, alongside RFC 9264 API linksets.
 - Agent Skills (SKILL.md): Four specialized domain instruction files at /.well-known/agent-skills/ for remote MCP server usage (mcp-server-tools), career verification (radu-stoian-profile), talent attraction methodology (talent-attraction-ai), and browser tools (webmcp-browser-tools).
-- Personal & Agentic Cards: Standardized manifests for interoperability: Personal Agent Protocol (Poppy 1.0 signed-out manifest, omitting auth so agents access public OpenAPI and MCP endpoints without sign-in), MCP Server Card v2.0, and Agent-to-Agent (A2A) Card v1.0.
+- Personal & Agentic Cards: Standardized manifests for interoperability: Personal Agent Protocol (Poppy 1.0 signed-out manifest with auth.disabled: true so agents access public OpenAPI and MCP endpoints without sign-in), MCP Server Card v2.0, and Agent-to-Agent (A2A) Card v1.0.
 - Authentication & Identity Discovery: RFC 8414 OAuth 2.0 Authorization Server metadata, OpenID Connect Discovery 1.0, RFC 9728 Protected Resource metadata, RFC 7517 JWKS, and auth.md specification.
 
 ### Layer 1: The Technical Infrastructure & Execution Routes (#layer-1)

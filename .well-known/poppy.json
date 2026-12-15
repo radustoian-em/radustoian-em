@@ -5,6 +5,9 @@
     "domain": "radustoian.com",
     "logo_uri": "https://radustoian.com/favicon-32x32.png"
   },
+  "auth": {
+    "disabled": true
+  },
   "apis": [
     {
       "type": "openapi",

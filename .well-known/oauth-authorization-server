@@ -5,6 +5,9 @@
   "revocation_endpoint": "https://radustoian.com/oauth/revoke",
   "jwks_uri": "https://radustoian.com/.well-known/jwks.json",
   "registration_endpoint": "https://radustoian.com/oauth/register",
+  "protected_resources": [
+    "https://radustoian.com"
+  ],
   "scopes_supported": [
     "openid",
     "profile",
