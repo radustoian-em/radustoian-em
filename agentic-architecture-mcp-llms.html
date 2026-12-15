@@ -254,7 +254,7 @@
               </div>
               <div class="flex items-center justify-between">
                 <a href="https://radustoian.com/.well-known/openid-configuration" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">/.../openid-configuration ↗</a>
-                <span class="text-[9px] text-purple-400">OIDC</span>
+                <span class="text-[9px] text-purple-400">OAuth Mirror</span>
               </div>
               <div class="flex items-center justify-between">
                 <a href="https://radustoian.com/.well-known/oauth-protected-resource" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">/.../oauth-protected-resource ↗</a>
@@ -435,7 +435,7 @@
             </div>
             <h3 class="text-sm font-bold text-slate-100">Auth &amp; Identity Discovery</h3>
             <p class="text-[11px] text-slate-400 leading-normal">
-              Standards-based OAuth 2.0, OpenID Connect, and Auth.md discovery endpoints published in <code class="text-purple-300">/.well-known/</code>.
+              Public-by-default anonymous access with optional Public Read-Only OAuth 2.1 (PKCE <code class="text-purple-300">S256</code>, ES256 JWKS) and Auth.md discovery endpoints published in <code class="text-purple-300">/.well-known/</code>.
             </p>
           </div>
           <div class="pt-3 border-t border-slate-800/80 space-y-1 font-mono text-[10px]">
@@ -445,12 +445,12 @@
               </a>
             </div>
             <div>
-              <a href="https://radustoian.com/.well-known/oauth-authorization-server" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white underline block truncate" title="RFC 8414 OAuth 2.0 Authorization Server">
+              <a href="https://radustoian.com/.well-known/oauth-authorization-server" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white underline block truncate" title="RFC 8414 OAuth 2.1 Authorization Server">
                 • oauth-auth-server ↗
               </a>
             </div>
             <div>
-              <a href="https://radustoian.com/.well-known/openid-configuration" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white underline block truncate" title="OpenID Connect Discovery 1.0">
+              <a href="https://radustoian.com/.well-known/openid-configuration" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white underline block truncate" title="Simplified OAuth 2.1 Discovery Mirror">
                 • openid-configuration ↗
               </a>
             </div>
@@ -460,7 +460,7 @@
               </a>
             </div>
             <div>
-              <a href="https://radustoian.com/.well-known/jwks.json" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white underline block truncate" title="RFC 7517 JSON Web Key Set">
+              <a href="https://radustoian.com/.well-known/jwks.json" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white underline block truncate" title="RFC 7517 ES256 JSON Web Key Set">
                 • jwks.json (JWKS) ↗
               </a>
             </div>

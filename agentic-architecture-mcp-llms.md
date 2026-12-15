@@ -93,10 +93,10 @@ Standardized `/.well-known/` paths where agents reliably inspect manifests and c
 - [`/.well-known/ai-catalog.json`](https://radustoian.com/.well-known/ai-catalog.json) - AI Catalog
 - [`/.well-known/api-catalog`](https://radustoian.com/.well-known/api-catalog) - RFC 9264 API Linkset
 - [`/.well-known/agent-skills/index.json`](https://radustoian.com/.well-known/agent-skills/index.json) - Skills Registry Index
-- [`/.well-known/oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) - RFC 8414 OAuth 2.0 Authorization Server Metadata
-- [`/.well-known/openid-configuration`](https://radustoian.com/.well-known/openid-configuration) - OpenID Connect Discovery 1.0 Metadata
-- [`/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) - RFC 9728 OAuth 2.0 Protected Resource Metadata
-- [`/.well-known/jwks.json`](https://radustoian.com/.well-known/jwks.json) - RFC 7517 JSON Web Key Set (JWKS)
+- [`/.well-known/oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) - RFC 8414 OAuth 2.1 Authorization Server Metadata
+- [`/.well-known/openid-configuration`](https://radustoian.com/.well-known/openid-configuration) - Simplified OAuth 2.1 Discovery Configuration Mirror
+- [`/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) - RFC 9728 OAuth Protected Resource Metadata (plus [`/mcp`](https://radustoian.com/.well-known/oauth-protected-resource/mcp) variant)
+- [`/.well-known/jwks.json`](https://radustoian.com/.well-known/jwks.json) - RFC 7517 ES256 JSON Web Key Set (JWKS)
 - [`/.well-known/search?q=...`](https://radustoian.com/.well-known/search?q=Radu+Stoian) - Cloudflare Search for Agents (GET / HTTP QUERY Markdown retrieval)
 - [`/sitemap.xml`](https://radustoian.com/sitemap.xml) - XML Sitemap
 
@@ -133,12 +133,12 @@ Standardized metadata declarations for interoperability across personal agent pr
 - [`agent-card.json`](https://radustoian.com/.well-known/agent-card.json) - Agent-to-Agent (A2A) protocol specification.
 
 ### 05. Authentication & Identity Discovery
-Standardized OAuth 2.0, OpenID Connect, and Auth.md metadata for agent authentication and access delegation:
+Public-by-default anonymous access with optional Public Read-Only OAuth 2.1 (PKCE `S256`, ES256 JWKS) and Auth.md discovery metadata:
 - [`auth.md`](https://radustoian.com/auth.md) - Auth.md agent authentication discovery specification.
-- [`oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) - RFC 8414 OAuth 2.0 Authorization Server metadata.
-- [`openid-configuration`](https://radustoian.com/.well-known/openid-configuration) - OpenID Connect Discovery 1.0 metadata.
-- [`oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) - RFC 9728 OAuth Protected Resource metadata.
-- [`jwks.json`](https://radustoian.com/.well-known/jwks.json) - RFC 7517 JSON Web Key Set (JWKS).
+- [`oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) - RFC 8414 OAuth 2.1 Authorization Server metadata.
+- [`openid-configuration`](https://radustoian.com/.well-known/openid-configuration) - Simplified OAuth 2.1 discovery configuration mirror.
+- [`oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) - RFC 9728 OAuth Protected Resource metadata (root & [`/mcp`](https://radustoian.com/.well-known/oauth-protected-resource/mcp)).
+- [`jwks.json`](https://radustoian.com/.well-known/jwks.json) - RFC 7517 ES256 JSON Web Key Set (JWKS).
 
 ---
 
@@ -231,10 +231,10 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 | 12 | [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | Personal Agent Protocol (Poppy v1.0) manifest / Personal Agent Card |
 | 13 | [`/.well-known/mcp/server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) & [`/.well-known/mcp.json`](https://radustoian.com/.well-known/mcp.json) | MCP Server Card (v2.0) |
 | 14 | [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) | Agent Card (A2A Protocol v1.0) |
-| 15 | [`/.well-known/oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) | RFC 8414 OAuth 2.0 Authorization Server metadata |
-| 16 | [`/.well-known/openid-configuration`](https://radustoian.com/.well-known/openid-configuration) | OpenID Connect Discovery 1.0 metadata |
-| 17 | [`/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) | RFC 9728 OAuth Protected Resource metadata |
-| 18 | [`/.well-known/jwks.json`](https://radustoian.com/.well-known/jwks.json) | RFC 7517 JSON Web Key Set (JWKS) |
+| 15 | [`/.well-known/oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) | RFC 8414 OAuth 2.1 Authorization Server metadata |
+| 16 | [`/.well-known/openid-configuration`](https://radustoian.com/.well-known/openid-configuration) | Simplified OAuth 2.1 discovery configuration mirror |
+| 17 | [`/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) | RFC 9728 OAuth Protected Resource metadata (root & `/mcp`) |
+| 18 | [`/.well-known/jwks.json`](https://radustoian.com/.well-known/jwks.json) | RFC 7517 ES256 JSON Web Key Set (JWKS) |
 | 19 | [`/.well-known/agent-skills/index.json`](https://radustoian.com/.well-known/agent-skills/index.json) | Agent Skills Registry Index |
 | 20 | [`/.../agent-skills/mcp-server-tools/SKILL.md`](https://radustoian.com/.well-known/agent-skills/mcp-server-tools/SKILL.md) | Remote MCP tools skill |
 | 21 | [`/.../agent-skills/radu-stoian-profile/SKILL.md`](https://radustoian.com/.well-known/agent-skills/radu-stoian-profile/SKILL.md) | Radu Stoian profile skill |
