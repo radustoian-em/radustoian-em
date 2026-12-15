@@ -85,7 +85,7 @@ Initial HTTP handshake returns headers pointing to agent entry points and declar
 ### 03. Well-Known URIs (RFC 8615) - Standardized Directories
 Standardized `/.well-known/` paths where agents reliably inspect manifests and catalogs without web scraping:
 
-- [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) - Personal Agent Protocol (Poppy v0.1) Manifest & Personal Agent Card
+- [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) - Personal Agent Protocol (Poppy v1.0) Manifest & Personal Agent Card
 - [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) - Agent Card (A2A Protocol v1.0)
 - [`/.well-known/mcp/server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) - MCP Server Card (v2.0)
 - [`/.well-known/mcp.json`](https://radustoian.com/.well-known/mcp.json) - MCP Server Card / Discovery (v2.0)
@@ -128,7 +128,7 @@ Detailed domain instructions covering MCP server connection, career verification
 
 ### 04. Personal & Agentic Cards
 Standardized metadata declarations for interoperability across personal agent protocols and agent frameworks:
-- [`poppy.json`](https://radustoian.com/.well-known/poppy.json) - Personal Agent Protocol (Poppy v0.1) discovery manifest, direct scopes, and OAuth issuer binding.
+- [`poppy.json`](https://radustoian.com/.well-known/poppy.json) - Personal Agent Protocol (Poppy v1.0) signed-out public discovery manifest (no sign-in required).
 - [`server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) & [`mcp.json`](https://radustoian.com/.well-known/mcp.json) - MCP Server Card (v2.0) declaring tools and JSON schemas.
 - [`agent-card.json`](https://radustoian.com/.well-known/agent-card.json) - Agent-to-Agent (A2A) protocol specification.
 
@@ -228,7 +228,7 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 | 9 | [`/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) | Agent Resource Discovery (ARD v1.0) manifest |
 | 10 | [`/.well-known/ai-catalog.json`](https://radustoian.com/.well-known/ai-catalog.json) | AI Catalog catalog |
 | 11 | [`/.well-known/api-catalog`](https://radustoian.com/.well-known/api-catalog) | RFC 9264 Linkset API Catalog |
-| 12 | [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | Personal Agent Protocol (Poppy v0.1) manifest / Personal Agent Card |
+| 12 | [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | Personal Agent Protocol (Poppy v1.0) manifest / Personal Agent Card |
 | 13 | [`/.well-known/mcp/server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) & [`/.well-known/mcp.json`](https://radustoian.com/.well-known/mcp.json) | MCP Server Card (v2.0) |
 | 14 | [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) | Agent Card (A2A Protocol v1.0) |
 | 15 | [`/.well-known/oauth-authorization-server`](https://radustoian.com/.well-known/oauth-authorization-server) | RFC 8414 OAuth 2.0 Authorization Server metadata |

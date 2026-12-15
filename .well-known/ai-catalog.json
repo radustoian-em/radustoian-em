@@ -116,7 +116,7 @@
       "url": "https://radustoian.com/.well-known/poppy.json",
       "representativeQueries": [
         "Personal Agent Protocol discovery manifest for radustoian.com",
-        "Poppy discovery metadata and OAuth issuer binding",
+        "Poppy 1.0 signed-out public discovery metadata (no sign-in required)",
         "Connect personal agent to Radu Stoian's APIs and profile"
       ]
     },
