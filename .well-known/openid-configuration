@@ -5,42 +5,29 @@
   "revocation_endpoint": "https://radustoian.com/oauth/revoke",
   "jwks_uri": "https://radustoian.com/.well-known/jwks.json",
   "registration_endpoint": "https://radustoian.com/oauth/register",
+  "protected_resources": [
+    "https://radustoian.com",
+    "https://radustoian.com/mcp"
+  ],
   "response_types_supported": [
-    "code",
-    "token",
-    "id_token"
+    "code"
   ],
-  "subject_types_supported": [
-    "public"
-  ],
-  "id_token_signing_alg_values_supported": [
-    "RS256"
+  "response_modes_supported": [
+    "query"
   ],
   "grant_types_supported": [
     "authorization_code",
-    "client_credentials",
     "refresh_token"
   ],
   "scopes_supported": [
-    "openid",
-    "profile",
-    "email",
     "read:profile",
     "read:ai"
   ],
   "token_endpoint_auth_methods_supported": [
-    "client_secret_basic",
-    "client_secret_post",
     "none"
   ],
-  "claims_supported": [
-    "sub",
-    "iss",
-    "aud",
-    "exp",
-    "iat",
-    "name",
-    "email"
+  "revocation_endpoint_auth_methods_supported": [
+    "none"
   ],
   "code_challenge_methods_supported": [
     "S256"
