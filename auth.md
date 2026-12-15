@@ -1,98 +1,60 @@
 # radustoian.com auth.md
 
-Authentication and authorization discovery metadata for autonomous AI agents, crawlers, and API clients interacting with radustoian.com.
+Authentication and authorization discovery metadata for autonomous AI agents, MCP clients, and API clients interacting with radustoian.com.
 
 ---
 
-## 1. Overview & Agent Audience
+## 1. Overview & Access Model
 
-The APIs and agentic interfaces hosted on radustoian.com—including the Model Context Protocol endpoint (/mcp), the NLWeb conversational endpoint (/ask), the Public REST API (/api), and associated discovery catalogs—are open and public by default.
+All public interfaces hosted on radustoian.com—including the Model Context Protocol endpoint (`/mcp`), the NLWeb conversational endpoint (`/ask`), the Public REST API (`/api/v1/*`), and discovery catalogs—are **public and read-only by default**. No account, password, or API key is required for anonymous read access.
 
-This document describes authentication discovery per the Auth.md Specification, RFC 8414, OpenID Connect Discovery 1.0, and RFC 9728 (OAuth Protected Resource Metadata).
+For MCP clients and agents that prefer or require an OAuth 2.1 handshake (such as Gemini MCP connectors), radustoian.com also operates a **Public Read-Only OAuth 2.1 Authorization Server** supporting RFC 7591 Dynamic Client Registration, Authorization Code + PKCE (`S256`) with explicit user click-to-consent, ES256-signed JWT access tokens verifiable via JWKS, rotating refresh tokens, and RFC 7009 revocation.
 
-- Primary Resource Identifier: https://radustoian.com
-- Primary Authorization Server (Issuer): https://radustoian.com
-- Default Access Model: Open / Anonymous public access (no credentials required for standard queries).
-- Bearer Transmission: Authorization: Bearer <token> in HTTP headers.
+- Primary Resource Identifier: `https://radustoian.com`
+- MCP Resource Identifier: `https://radustoian.com/mcp`
+- Primary Authorization Server (Issuer): `https://radustoian.com`
+- Default Access Model: Anonymous public read-only access (no credentials required).
+- Optional Bearer Verification: When an `Authorization: Bearer <jwt>` header is supplied, it is cryptographically verified (ES256 signature, `iss`, `aud`, `exp`, and `scope`). Invalid or expired Bearer tokens return `401 Unauthorized` with a `WWW-Authenticate` challenge pointing to RFC 9728 Protected Resource Metadata.
 
 ---
 
 ## 2. Discovery Endpoints
 
-Autonomous agents can programmatically discover security configuration and endpoints at the following locations:
-
-- OAuth 2.0 Authorization Server: https://radustoian.com/.well-known/oauth-authorization-server
-- OpenID Connect Configuration: https://radustoian.com/.well-known/openid-configuration
-- OAuth Protected Resource Metadata: https://radustoian.com/.well-known/oauth-protected-resource
-- JSON Web Key Set (JWKS): https://radustoian.com/.well-known/jwks.json
-- Personal Agent Protocol (Poppy 1.0, signed-out / no sign-in required): https://radustoian.com/.well-known/poppy.json
-
----
-
-## 3. Agent Authentication Flows & Registration
-
-### Flow A: Anonymous Access (Default)
-Agents and scrapers may query all profile information, query endpoints, and MCP tools anonymously. No token or registration is mandated.
-- identity_types_supported: ["anonymous"]
-- anonymous:
-  - credential_types_supported: ["bearer_token"]
-  - claim_uri: https://radustoian.com/oauth/token
-
-### Flow B: Machine-to-Machine Client Credentials
-Autonomous agents seeking identifiable sessions, higher throughput limits, or telemetric tracking can register dynamically and exchange credentials:
-- Registration URI: https://radustoian.com/oauth/register
-- Token URI: https://radustoian.com/oauth/token
-- Claim URI: https://radustoian.com/oauth/token
-- Grant Type: client_credentials
-- Methods Supported: ["client_credentials", "anonymous", "identity_assertion"]
-
-### Flow C: Identity Assertion (ID-JAG & Verified Email)
-Federated agent identities can assert verified credentials per RFC token exchange mechanisms.
-- identity_types_supported: ["identity_assertion"]
-- identity_assertion:
-  - assertion_types_supported: ["urn:ietf:params:oauth:token-type:id-jag", "verified_email"]
-  - credential_types_supported: ["bearer_token"]
-  - claim_uri: https://radustoian.com/oauth/token
-
-### Standalone Flow Definition
-```json
-{
-  "skill": "https://radustoian.com/auth.md",
-  "register_uri": "https://radustoian.com/oauth/register",
-  "claim_uri": "https://radustoian.com/oauth/token",
-  "identity_types_supported": ["anonymous", "identity_assertion"],
-  "credential_types_supported": ["bearer_token"],
-  "anonymous": {
-    "credential_types_supported": ["bearer_token"],
-    "claim_uri": "https://radustoian.com/oauth/token"
-  },
-  "identity_assertion": {
-    "assertion_types_supported": ["urn:ietf:params:oauth:token-type:id-jag", "verified_email"],
-    "credential_types_supported": ["bearer_token"],
-    "claim_uri": "https://radustoian.com/oauth/token"
-  }
-}
-```
+- Root Protected Resource Metadata (RFC 9728): `https://radustoian.com/.well-known/oauth-protected-resource`
+- MCP Protected Resource Metadata (RFC 9728): `https://radustoian.com/.well-known/oauth-protected-resource/mcp`
+- OAuth 2.1 Authorization Server Metadata (RFC 8414): `https://radustoian.com/.well-known/oauth-authorization-server`
+- Discovery Configuration Mirror: `https://radustoian.com/.well-known/openid-configuration`
+- JSON Web Key Set (ES256 Public Keys, RFC 7517): `https://radustoian.com/.well-known/jwks.json`
+- Personal Agent Protocol (Poppy 1.0, `auth.disabled: true`): `https://radustoian.com/.well-known/poppy.json`
 
 ---
 
-## 4. Scopes & Permissions
+## 3. Supported Flows
 
-- `read:profile`: Read public profile information, biography, credentials, and case studies.
-- `read:ai`: Execute dynamic queries, retrieve citations, query the NLWeb `/ask` conversational stream, and interact with WebMCP / MCP tools.
-- `openid`: OpenID Connect user and machine identity verification.
-- `profile`: Basic profile claims (name, preferred_username).
-- `email`: Identity verification email claim.
+### Option A: Anonymous Public Access (Default — No Key Required)
+Agents may query `/mcp`, `/ask`, and `/api/v1/*` directly without sending an `Authorization` header.
+
+### Option B: Public Read-Only OAuth 2.1 (Authorization Code + PKCE `S256`)
+1. **Dynamic Client Registration (`POST /oauth/register`):** Public clients (`token_endpoint_auth_method: "none"`) register valid HTTPS or loopback (`localhost` / `127.0.0.1` / `[::1]`) `redirect_uris` and receive a `client_id` (no `client_secret` issued).
+2. **Authorization (`GET /oauth/authorize` + `POST /oauth/authorize`):** Requires a registered `client_id`, exact-matched `redirect_uri`, `response_type=code`, and PKCE `code_challenge_method=S256`. Presents an explicit click-to-consent screen (no login or API key needed; no auto-approval) and redirects back to `redirect_uri` with a short-lived, single-use authorization code.
+3. **Token Exchange & Refresh (`POST /oauth/token`):** Supports `grant_type=authorization_code` (with PKCE `code_verifier` validation) and `grant_type=refresh_token` (with single-use refresh token rotation). Returns ES256-signed JWT access tokens (`expires_in: 3600`).
+4. **Revocation (`POST /oauth/revoke`):** Invalidates refresh tokens per RFC 7009.
+
+---
+
+## 4. Scopes
+
+- `read:profile`: Read public biographical facts, client case studies, credentials, and career history.
+- `read:ai`: Execute dynamic question answering, section retrieval, and read-only MCP/NLWeb tools.
 
 ---
 
 ## 5. Endpoints Reference
 
-- Issuer: https://radustoian.com
-- Authorization Endpoint: https://radustoian.com/oauth/authorize
-- Token Endpoint: https://radustoian.com/oauth/token
-- Registration Endpoint: https://radustoian.com/oauth/register
-- Claim Endpoint: https://radustoian.com/oauth/token
-- Revocation Endpoint: https://radustoian.com/oauth/revoke
-- JWKS URI: https://radustoian.com/.well-known/jwks.json
-- Documentation: https://radustoian.com/auth.md
+- Issuer: `https://radustoian.com`
+- Registration Endpoint: `https://radustoian.com/oauth/register`
+- Authorization Endpoint: `https://radustoian.com/oauth/authorize`
+- Token Endpoint: `https://radustoian.com/oauth/token`
+- Revocation Endpoint: `https://radustoian.com/oauth/revoke`
+- JWKS URI: `https://radustoian.com/.well-known/jwks.json`
+- Documentation: `https://radustoian.com/auth.md`

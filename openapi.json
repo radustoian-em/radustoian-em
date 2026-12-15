@@ -31,6 +31,15 @@
       "description": "Production server"
     }
   ],
+  "security": [
+    {},
+    {
+      "oauth2": ["read:profile", "read:ai"]
+    },
+    {
+      "bearerAuth": []
+    }
+  ],
   "paths": {
     "/": {
       "get": {
@@ -1065,40 +1074,43 @@
             "schema": { "$ref": "#/components/schemas/ErrorResponse" }
           }
         }
+      },
+      "Unauthorized": {
+        "description": "Invalid, expired, or malformed Bearer JWT when an Authorization header is supplied. Anonymous requests without an Authorization header are permitted.",
+        "headers": {
+          "WWW-Authenticate": {
+            "description": "RFC 6750 / RFC 9728 Bearer error challenge pointing to resource_metadata",
+            "schema": { "type": "string" }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+          }
+        }
       }
     },
     "securitySchemes": {
       "oauth2": {
         "type": "oauth2",
-        "description": "OAuth 2.0 Authorization Server per RFC 8414",
+        "description": "Public Read-Only OAuth 2.1 Authorization Server (RFC 8414 / PKCE S256). Optional for read access; no account or API key required.",
         "flows": {
-          "clientCredentials": {
-            "tokenUrl": "https://radustoian.com/oauth/token",
-            "scopes": {
-              "read:profile": "Read public profile, credentials, and case studies",
-              "read:ai": "Execute dynamic queries and agent tools"
-            }
-          },
           "authorizationCode": {
             "authorizationUrl": "https://radustoian.com/oauth/authorize",
             "tokenUrl": "https://radustoian.com/oauth/token",
+            "refreshUrl": "https://radustoian.com/oauth/token",
             "scopes": {
               "read:profile": "Read public profile, credentials, and case studies",
-              "read:ai": "Execute dynamic queries and agent tools"
+              "read:ai": "Execute dynamic queries and read-only MCP/NLWeb tools"
             }
           }
         }
-      },
-      "openIdConnect": {
-        "type": "openIdConnect",
-        "description": "OpenID Connect Discovery per OIDC Discovery 1.0",
-        "openIdConnectUrl": "https://radustoian.com/.well-known/openid-configuration"
       },
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "Optional Bearer token for authenticated agent sessions"
+        "description": "Optional ES256-signed JWT access token issued by /oauth/token and verified against /.well-known/jwks.json. Omitting Authorization allows anonymous public read access; sending an invalid Bearer token returns 401."
       }
     }
   }

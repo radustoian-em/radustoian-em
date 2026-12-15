@@ -1,3 +1,13 @@
 {
-  "keys": []
+  "keys": [
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "h4DpVbqRrCMagAfD0Ju-r88AB-qvMx1S2lVZlGwBv68",
+      "y": "7_c3Y-DYiAfSGryBfcFCuLS72psRMbusxPDHV_Jfhek",
+      "kid": "oauth-es256-326f876451b8",
+      "use": "sig",
+      "alg": "ES256"
+    }
+  ]
 }
