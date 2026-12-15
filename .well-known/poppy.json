@@ -1,43 +1,20 @@
 {
-  "protocol_version": "0.1",
+  "protocol_version": "1.0",
   "organization": {
     "name": "Radu Stoian",
     "domain": "radustoian.com",
-    "icon": "https://radustoian.com/favicon-32x32.png"
-  },
-  "auth": {
-    "issuer": "https://radustoian.com",
-    "direct": {
-      "scopes": [
-        "poppy:read",
-        "poppy:write",
-        "read:profile",
-        "read:ai"
-      ]
-    },
-    "custom_scopes": {
-      "read:profile": "Read professional profile, biography, credentials, and case studies",
-      "read:ai": "Query dynamic AI knowledge base, conversational endpoints, and MCP tools"
-    }
+    "logo_uri": "https://radustoian.com/favicon-32x32.png"
   },
   "apis": [
     {
       "type": "openapi",
-      "name": "Radu Stoian MCP",
       "url": "https://radustoian.com/openapi.json",
-      "icon": "https://radustoian.com/favicon-32x32.png",
-      "creator": "Radu Stoian",
-      "description": "Radu Stoian Profile and Agent Endpoints API"
+      "description": "Public read-only REST API for Radu Stoian's profile, case studies, credentials, and knowledge-base queries."
     },
     {
       "type": "mcp",
-      "name": "Radu Stoian MCP",
-      "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
       "url": "https://radustoian.com/mcp",
-      "icon": "https://radustoian.com/favicon-32x32.png",
-      "creator": "Radu Stoian",
       "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies."
     }
-  ],
-  "web": {}
+  ]
 }
