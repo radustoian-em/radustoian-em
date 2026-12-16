@@ -32,5 +32,21 @@
   "code_challenge_methods_supported": [
     "S256"
   ],
-  "service_documentation": "https://radustoian.com/auth.md"
+  "service_documentation": "https://radustoian.com/auth.md",
+  "agent_auth": {
+    "skill": "https://radustoian.com/auth.md",
+    "register_uri": "https://radustoian.com/oauth/register",
+    "revocation_uri": "https://radustoian.com/oauth/revoke",
+    "identity_types_supported": [
+      "anonymous"
+    ],
+    "credential_types_supported": [
+      "bearer_token"
+    ],
+    "anonymous": {
+      "credential_types_supported": [
+        "bearer_token"
+      ]
+    }
+  }
 }
