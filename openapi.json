@@ -46,6 +46,7 @@
         "summary": "Homepage",
         "description": "Returns HTML or Markdown profile depending on Accept header",
         "operationId": "getHomepage",
+        "security": [],
         "responses": {
           "200": {
             "description": "Successful profile response",
@@ -70,6 +71,7 @@
         "summary": "LLM Digest",
         "description": "Curated markdown digest for AI models",
         "operationId": "getLlmsDigest",
+        "security": [],
         "responses": {
           "200": {
             "description": "LLM digest file",
@@ -89,6 +91,7 @@
         "summary": "Schema.org Profile Graph",
         "description": "Linked Data JSON-LD graph of profile credentials and publications",
         "operationId": "getProfileMetadata",
+        "security": [],
         "responses": {
           "200": {
             "description": "JSON-LD graph",
@@ -108,6 +111,7 @@
         "summary": "Agentic Resource Discovery Manifest",
         "description": "ARD v0.91 discovery manifest for AI agents",
         "operationId": "getArdManifest",
+        "security": [],
         "responses": {
           "200": {
             "description": "ARD manifest",
@@ -127,6 +131,7 @@
         "summary": "Agent Skills Discovery Index",
         "description": "Agent Skills Discovery RFC v0.2.0 index of machine-readable capabilities",
         "operationId": "getAgentSkillsIndex",
+        "security": [],
         "responses": {
           "200": {
             "description": "Agent skills discovery index",
@@ -151,6 +156,7 @@
         "summary": "Full Profile Context",
         "description": "Exhaustive profile context, case studies, client testimonials, and credentials for deep LLM ingestion",
         "operationId": "getLlmsFullContext",
+        "security": [],
         "responses": {
           "200": {
             "description": "Full LLM markdown file",
@@ -170,6 +176,7 @@
         "summary": "Search for Agents (Cloudflare AI Search)",
         "description": "Cloudflare Search for Agents hybrid retrieval endpoint. Accepts `q` query param (and also supports the HTTP `QUERY` method with a `text/plain` or `application/json` body) and returns raw `text/markdown` chunks with relevance scores across site content, Substack articles, and hundreds of LinkedIn conversations and posts. For curated answers with canonical LinkedIn/Substack URLs, use `/mcp` or `/ask`.",
         "operationId": "searchForAgents",
+        "security": [],
         "parameters": [
           {
             "name": "q",
@@ -200,6 +207,15 @@
         "summary": "Radu Stoian - TA & Recruitment Marketing Consultant (Streamable HTTP)",
         "description": "JSON-RPC 2.0 Streamable HTTP endpoint (protocol version 2025-11-25) for Radu Stoian - TA & Recruitment Marketing Consultant. Helps TA and recruitment marketing teams identify proven strategies grounded in hundreds of LinkedIn conversations, Substack articles, and client case studies via tools: ask, get-section, get-investigation-links, and search-articles.",
         "operationId": "callMcpServer",
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -231,7 +247,9 @@
           },
           "202": {
             "description": "Notification accepted (no response body)"
-          }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
         }
       },
       "delete": {
@@ -252,7 +270,8 @@
         "responses": {
           "204": {
             "description": "Session terminated cleanly (no content)"
-          }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
         }
       }
     },
@@ -279,6 +298,7 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
           "500": { "$ref": "#/components/responses/InternalServerError" }
@@ -320,6 +340,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
           "500": { "$ref": "#/components/responses/InternalServerError" }
@@ -370,6 +391,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "422": { "$ref": "#/components/responses/UnprocessableEntity" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
@@ -412,6 +434,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "404": { "$ref": "#/components/responses/NotFound" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
@@ -448,6 +471,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
           "500": { "$ref": "#/components/responses/InternalServerError" }
@@ -483,6 +507,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
           "500": { "$ref": "#/components/responses/InternalServerError" }
@@ -512,6 +537,7 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" },
           "500": { "$ref": "#/components/responses/InternalServerError" }
@@ -519,9 +545,23 @@
       }
     }
   },
-  "security": [],
   "components": {
     "schemas": {
+      "OAuthErrorResponse": {
+        "type": "object",
+        "description": "OAuth 2.1 Bearer error response returned when an explicit Authorization header fails validation",
+        "required": ["error", "error_description"],
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "invalid_token"
+          },
+          "error_description": {
+            "type": "string",
+            "example": "Invalid or expired Bearer token."
+          }
+        }
+      },
       "ErrorResponse": {
         "type": "object",
         "description": "RFC 9457 Problem Details error payload with backwards-compatible error/message fields",
@@ -1085,7 +1125,21 @@
         },
         "content": {
           "application/json": {
-            "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+            "schema": { "$ref": "#/components/schemas/OAuthErrorResponse" }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Valid Bearer JWT is missing a required OAuth scope (e.g. read:ai on /mcp). Anonymous requests without an Authorization header are permitted.",
+        "headers": {
+          "WWW-Authenticate": {
+            "description": "RFC 6750 / RFC 9728 Bearer insufficient_scope challenge pointing to resource_metadata",
+            "schema": { "type": "string" }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/OAuthErrorResponse" }
           }
         }
       }

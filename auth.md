@@ -40,6 +40,9 @@ Agents may query `/mcp`, `/ask`, and `/api/v1/*` directly without sending an `Au
 3. **Token Exchange & Refresh (`POST /oauth/token`):** Supports `grant_type=authorization_code` (with PKCE `code_verifier` validation) and `grant_type=refresh_token` (with single-use refresh token rotation). Returns ES256-signed JWT access tokens (`expires_in: 3600`).
 4. **Revocation (`POST /oauth/revoke`):** Invalidates refresh tokens per RFC 7009.
 
+### Option C: Anonymous Agent Claim (`POST /oauth/claim`, `agent_auth`)
+Agents using `auth.md` discovery that simply want a short-lived read-only Bearer JWT without an interactive consent screen can `POST /oauth/claim` with `{"type": "anonymous"}` (or `grant_type=anonymous` form-encoded) and optional read-only `scope` (`read:profile`, `read:ai`). Returns a stateless ES256 JWT (`expires_in: 900`, no `refresh_token`).
+
 ---
 
 ## 4. Scopes
@@ -55,6 +58,7 @@ Agents may query `/mcp`, `/ask`, and `/api/v1/*` directly without sending an `Au
 - Registration Endpoint: `https://radustoian.com/oauth/register`
 - Authorization Endpoint: `https://radustoian.com/oauth/authorize`
 - Token Endpoint: `https://radustoian.com/oauth/token`
+- Anonymous Claim Endpoint: `https://radustoian.com/oauth/claim`
 - Revocation Endpoint: `https://radustoian.com/oauth/revoke`
 - JWKS URI: `https://radustoian.com/.well-known/jwks.json`
 - Documentation: `https://radustoian.com/auth.md`
