@@ -36,7 +36,16 @@
   "agent_auth": {
     "skill": "https://radustoian.com/auth.md",
     "register_uri": "https://radustoian.com/oauth/register",
+    "identity_endpoint": "https://radustoian.com/oauth/register",
+    "claim_uri": "https://radustoian.com/oauth/token",
+    "claim_endpoint": "https://radustoian.com/oauth/token",
     "revocation_uri": "https://radustoian.com/oauth/revoke",
+    "events_supported": [
+      "revocation"
+    ],
+    "methods_supported": [
+      "anonymous"
+    ],
     "identity_types_supported": [
       "anonymous"
     ],
@@ -46,7 +55,8 @@
     "anonymous": {
       "credential_types_supported": [
         "bearer_token"
-      ]
+      ],
+      "claim_uri": "https://radustoian.com/oauth/token"
     }
   }
 }
