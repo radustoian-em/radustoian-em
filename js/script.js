@@ -23,22 +23,28 @@
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     // 1. Global Image Error Handler
-    document.querySelectorAll('img').forEach((img) => {
-      img.addEventListener('error', function () {
-        if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
-          this.src = this.dataset.fallbackSrc;
-        } else {
-          this.style.display = 'none';
-          const fallback =
-            this.closest('.hero-portrait')?.querySelector('.fallback') ||
-            (this.nextElementSibling && this.nextElementSibling.classList.contains('fallback')
-              ? this.nextElementSibling
-              : null);
-          if (fallback) {
-            fallback.style.display = 'flex';
-          }
+    const handleImgError = (img) => {
+      if (img.dataset.fallbackSrc && img.src !== img.dataset.fallbackSrc) {
+        img.src = img.dataset.fallbackSrc;
+      } else {
+        img.style.display = 'none';
+        const fallback =
+          img.closest('.hero-portrait')?.querySelector('.fallback') ||
+          (img.nextElementSibling && img.nextElementSibling.classList.contains('fallback')
+            ? img.nextElementSibling
+            : null);
+        if (fallback) {
+          fallback.hidden = false;
+          fallback.style.display = 'flex';
         }
-      }, { once: true });
+      }
+    };
+
+    document.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('error', () => handleImgError(img), { once: true });
+      if (img.complete && img.naturalWidth === 0) {
+        handleImgError(img);
+      }
     });
 
     // 2. Desktop-only Cursor Glow (Single passive listener, GPU translate3d, zero initial layer/reflow cost)
@@ -398,7 +404,33 @@
     // 6. Testimonials Modal & Lazy Mobile-Only Overflow / Legacy Scroll-Fade Fallback
     const testimonialsSection = document.getElementById('testimonials');
     const testimonialCards = Array.from(document.querySelectorAll('#testimonials .testimonial-card'));
-    const testimonialModal = document.getElementById('testimonialModal');
+    let testimonialModal = document.getElementById('testimonialModal');
+    if (testimonialsSection && !testimonialModal) {
+      const hostPanel = testimonialsSection.querySelector('.panel') || testimonialsSection;
+      testimonialModal = document.createElement('dialog');
+      testimonialModal.id = 'testimonialModal';
+      testimonialModal.className = 'testimonial-modal';
+      testimonialModal.setAttribute('closedby', 'any');
+      testimonialModal.setAttribute('aria-labelledby', 'testimonialModalAuthor');
+      testimonialModal.innerHTML =
+        '<div class="testimonial-modal-inner">' +
+          '<div class="testimonial-modal-header">' +
+            '<div class="quote-mark" aria-hidden="true"></div>' +
+            '<form method="dialog">' +
+              '<button type="submit" class="testimonial-modal-close" aria-label="Close full testimonial" autofocus>' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-close"></use></svg>' +
+              '</button>' +
+            '</form>' +
+          '</div>' +
+          '<blockquote class="testimonial-modal-quote" id="testimonialModalQuote"></blockquote>' +
+          '<div class="testimonial-attr" id="testimonialModalAttr">' +
+            '<h3 class="name" id="testimonialModalAuthor"></h3>' +
+            '<span class="role" id="testimonialModalRole"></span>' +
+            '<span class="context" id="testimonialModalContext"></span>' +
+          '</div>' +
+        '</div>';
+      hostPanel.appendChild(testimonialModal);
+    }
     const testimonialModalQuote = document.getElementById('testimonialModalQuote');
     const testimonialModalAuthor = document.getElementById('testimonialModalAuthor');
     const testimonialModalRole = document.getElementById('testimonialModalRole');
@@ -463,7 +495,18 @@
 
     testimonialCards.forEach((card) => {
       const bq = card.querySelector('blockquote');
-      const expandBtn = card.querySelector('.testimonial-expand-btn');
+      let expandBtn = card.querySelector('.testimonial-expand-btn');
+      if (!expandBtn && bq && testimonialModal) {
+        const authorName = card.querySelector('.testimonial-attr .name')?.textContent?.trim() || 'author';
+        expandBtn = document.createElement('button');
+        expandBtn.type = 'button';
+        expandBtn.className = 'testimonial-expand-btn';
+        expandBtn.setAttribute('aria-label', `Expand testimonial by ${authorName}`);
+        expandBtn.innerHTML =
+          '<svg width="8" height="8" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-expand"></use></svg>' +
+          '<span>Expand</span>';
+        card.insertBefore(expandBtn, bq);
+      }
 
       if (expandBtn && testimonialModal) {
         expandBtn.addEventListener('click', (e) => {
@@ -639,7 +682,35 @@
 
     // 8. Click-to-Reveal Email & Accessible Copy Button (Spam-Hardened Tier A)
     const revealEmailBtn = document.getElementById('revealEmailBtn');
-    const emailRevealPanel = document.getElementById('emailRevealPanel');
+    let emailRevealPanel = document.getElementById('emailRevealPanel');
+    if (revealEmailBtn && !emailRevealPanel) {
+      const actionsRow = revealEmailBtn.closest('.connect-buttons, .terms-email-actions') || revealEmailBtn.parentElement;
+      if (actionsRow) {
+        emailRevealPanel = document.createElement('div');
+        emailRevealPanel.className = 'email-reveal';
+        emailRevealPanel.id = 'emailRevealPanel';
+        emailRevealPanel.hidden = true;
+        emailRevealPanel.innerHTML =
+          '<div class="email-reveal-card">' +
+            '<span class="email-address" id="revealedEmailAddress"></span>' +
+            '<div class="email-reveal-actions">' +
+              '<span class="copy">' +
+                '<button type="button" class="email-action-btn copy-button" id="copyEmailBtn" command="--copy" commandfor="revealedEmailAddress">' +
+                  '<svg class="icon icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                  '<svg class="icon icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>' +
+                  '<span>Copy<span class="sr-only"> email address</span></span>' +
+                '</button>' +
+                '<span class="copy-tip" role="status"></span>' +
+              '</span>' +
+              '<a class="email-action-btn email-mailto-btn" id="openEmailLink">' +
+                '<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-connect"></use></svg>' +
+                '<span>Open mail app</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>';
+        actionsRow.insertAdjacentElement('afterend', emailRevealPanel);
+      }
+    }
     const revealedEmailAddress = document.getElementById('revealedEmailAddress');
     const openEmailLink = document.getElementById('openEmailLink');
     const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -798,6 +869,53 @@
 
     // 7. Discrete Footer On-Demand Translator Bootstrap (Visible on all browsers; Translator API on Chrome desktop)
     const translateControl = document.getElementById('translateControl');
+    if (translateControl && !document.getElementById('translateTrigger')) {
+      translateControl.innerHTML =
+        '<span class="footer-sep" aria-hidden="true">&middot;</span>' +
+        '<button type="button" class="footer-translate-btn" id="translateTrigger" popovertarget="translatePopover">' +
+          '<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg?v=5.4#icon-translate"></use></svg>' +
+          '<span id="translateTriggerLabel">Translate</span>' +
+        '</button>';
+    }
+    if (translateControl && !document.getElementById('translatePopover')) {
+      const popoverHost = translateControl.closest('footer') || document.body;
+      const popoverEl = document.createElement('div');
+      popoverEl.id = 'translatePopover';
+      popoverEl.className = 'translate-popover';
+      popoverEl.setAttribute('popover', 'auto');
+      popoverEl.setAttribute('translate', 'no');
+      popoverEl.innerHTML =
+        '<div class="translate-popover-header">' +
+          '<h2 class="translate-popover-title">Translate page</h2>' +
+          '<button type="button" class="translate-popover-close" popovertarget="translatePopover" popovertargetaction="hide" aria-label="Close translate panel">' +
+            '<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg?v=5.4#icon-close"></use></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="translate-controls" id="translateControls">' +
+          '<label class="translate-field-label" for="translateLangSelect">Target language</label>' +
+          '<select id="translateLangSelect" class="translate-select">' +
+            '<option value="ro">Română</option>' +
+            '<option value="fr">Français</option>' +
+            '<option value="es">Español</option>' +
+            '<option value="de">Deutsch</option>' +
+            '<option value="it">Italiano</option>' +
+            '<option value="pt">Português</option>' +
+            '<option value="nl">Nederlands</option>' +
+            '<option value="pl">Polski</option>' +
+            '<option value="ja">日本語</option>' +
+            '<option value="ar">العربية</option>' +
+          '</select>' +
+          '<p class="translate-note" id="translateNote">Uses Chrome\u2019s built-in Translator API. Selecting a language and translating will trigger a download in your browser of Google\u2019s latest on-device AI translation pack. Translation runs locally on your device.</p>' +
+          '<label class="translate-consent" id="translateConsentWrap">' +
+            '<input type="checkbox" id="translateConsent">' +
+            '<span>I agree to download Google\u2019s AI translation pack in my browser.</span>' +
+          '</label>' +
+          '<button type="button" class="translate-apply-btn" id="translateApplyBtn" disabled>Translate page</button>' +
+        '</div>' +
+        '<p class="translate-note" id="translateUnsupported" hidden>Translate uses Chrome\u2019s built-in AI Translator API and is only available on Chrome desktop.</p>' +
+        '<p class="translate-status" id="translateStatus" role="status" aria-live="polite" hidden></p>';
+      popoverHost.appendChild(popoverEl);
+    }
     const translateTrigger = document.getElementById('translateTrigger');
     const translateTriggerLabel = document.getElementById('translateTriggerLabel');
     const translatePopover = document.getElementById('translatePopover');
