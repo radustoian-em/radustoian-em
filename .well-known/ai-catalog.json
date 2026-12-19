@@ -2,8 +2,8 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Radu Stoian",
-    "icon": "https://radustoian.com/favicon-32x32.png",
-    "creator": "Radu Stoian"
+    "logoUrl": "https://radustoian.com/favicon-32x32.png",
+    "documentationUrl": "https://radustoian.com/docs/"
   },
   "entries": [
     {
