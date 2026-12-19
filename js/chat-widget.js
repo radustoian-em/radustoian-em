@@ -846,6 +846,53 @@ function initChatEngine() {
 
     document.body.appendChild(dialog);
 
+    const askBarWrap = document.getElementById('askBarWrap');
+    if (askBarWrap && !document.getElementById('askAnswerPanel')) {
+      const askPanelEl = document.createElement('div');
+      askPanelEl.className = 'ask-answer-panel';
+      askPanelEl.id = 'askAnswerPanel';
+      askPanelEl.setAttribute('role', 'region');
+      askPanelEl.setAttribute('aria-label', 'Conversation answer');
+      askPanelEl.setAttribute('aria-hidden', 'true');
+      askPanelEl.innerHTML = `
+        <header class="ask-answer-header">
+          <label class="nlweb-local-toggle" for="askLocalAiSwitch" title="Run AI locally in Chrome using Gemini Nano + /ask search">
+            <input id="askLocalAiSwitch" class="nlweb-switch-input" type="checkbox" switch role="switch" aria-checked="false" aria-label="On-Device AI">
+            <span class="nlweb-switch-label">On-Device AI</span>
+          </label>
+          <div class="ask-answer-actions">
+            <button type="button" class="nlweb-icon-btn" id="askResetBtn" title="Reset conversation" aria-label="Reset conversation">
+              <span style="width: 16px; height: 16px; display: inline-flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></span>
+            </button>
+            <button type="button" class="nlweb-icon-btn" id="askCloseBtn" title="Close conversation" aria-label="Close conversation">
+              <span style="width: 18px; height: 18px; display: inline-flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+            </button>
+          </div>
+        </header>
+        <div class="nlweb-messages ask-answer-messages" id="askAnswerBody" role="log" aria-live="polite"></div>
+        <footer class="nlweb-footer ask-answer-footer" id="askAnswerFooter">
+          <form class="nlweb-input-form" id="askFollowupForm">
+            <textarea
+              class="nlweb-input"
+              id="askFollowupInput"
+              rows="2"
+              maxlength="300"
+              placeholder="Ask a follow-up question..."
+              aria-label="Ask a follow-up question about Radu Stoian"
+            ></textarea>
+            <button type="submit" class="nlweb-send-btn" id="askFollowupSendBtn" disabled aria-label="Send message">
+              <span style="width: 16px; height: 16px; display: inline-flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></span>
+            </button>
+          </form>
+          <div class="nlweb-footer-sub">
+            <span>Grounded live via <a href="/ask" target="_blank" rel="noopener">/ask</a> NLWeb and Gemini &middot; <a href="/terms-and-conditions.html" rel="nofollow">see Terms and Conditions</a></span>
+          </div>
+        </footer>
+      `;
+      askBarWrap.appendChild(askPanelEl);
+      document.getElementById('askTextInput')?.setAttribute('aria-controls', 'askAnswerPanel');
+    }
+
     let localAiPopover = document.getElementById('localAiPopover');
     if (!localAiPopover) {
       localAiPopover = document.createElement('div');
