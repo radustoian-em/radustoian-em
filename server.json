@@ -3,8 +3,30 @@
   "name": "com.radustoian/mcp",
   "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
   "description": "TA & recruitment marketing strategy advisor powered by Radu Stoian's published work & results.",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "websiteUrl": "https://radustoian.com",
+  "repository": {
+    "url": "https://github.com/radustoian-em/radustoian-em",
+    "source": "github",
+    "id": "1343151254"
+  },
+  "icons": [
+    {
+      "src": "https://radustoian.com/favicon-32x32.png",
+      "mimeType": "image/png",
+      "sizes": ["32x32"]
+    },
+    {
+      "src": "https://radustoian.com/android-chrome-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://radustoian.com/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
