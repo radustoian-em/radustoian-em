@@ -69,31 +69,89 @@ def extract_post_id(share_link: str) -> str:
     return hashlib.sha1(share_link.encode("utf-8")).hexdigest()[:8]
 
 
-def build_title(body: str, date_ymd: str) -> str:
-    """Derive a clean single-line Markdown heading title from the first non-empty line."""
-    first_line = next((ln.strip() for ln in body.splitlines() if ln.strip()), "")
-    if not first_line:
-        return f"LinkedIn Post ({date_ymd})"
+DANGLING_TAIL_WORDS = {
+    "to", "of", "for", "with", "from", "the", "a", "an", "and", "or", "who",
+    "that", "which", "when", "your", "our", "my", "its", "by", "on", "at", "as",
+    "is", "are", "was", "were", "be", "being", "about", "into", "according", "because",
+    "but", "than", "in", "their", "his", "her", "this", "these", "those", "will",
+    "can", "would", "could", "should", "have", "has", "had", "do", "does", "did",
+    "not", "just", "very", "still", "he", "she", "they", "bad",
+}
 
-    # Strip wrapping quotes, then leading emojis/symbols, then wrapping quotes again.
-    title = first_line.strip(QUOTE_CHARS + " ")
+SENTENCE_END_RE = re.compile(r'(.+?[.!?]["\'”’)]?)(?:\s+|$)')
+
+
+def _strip_dangling_tail(title: str) -> str:
+    cleaned = title.rstrip(" :,;-–—")
+    words = cleaned.split()
+    while len(words) > 3:
+        tail = re.sub(r"[^a-z']", "", words[-1].lower())
+        if tail not in DANGLING_TAIL_WORDS:
+            break
+        words.pop()
+    return " ".join(words).rstrip(" :,;-–—")
+
+
+def _clean_line_for_title(line: str) -> str:
+    title = line.strip(QUOTE_CHARS + " ")
     while title and not title[0].isalnum():
         title = title[1:]
     title = title.strip(QUOTE_CHARS + " ")
-
-    # Remove '#' prefix from hashtags in the title only and keep Markdown links intact.
     title = re.sub(r"#(\w+)", r"\1", title)
     title = title.replace("[", "(").replace("]", ")")
-    title = WHITESPACE_RE.sub(" ", title).strip()
+    return WHITESPACE_RE.sub(" ", title).strip()
 
-    if len(title) > 95:
-        cut = title[:95]
-        last_space = cut.rfind(" ")
-        if last_space >= 40:
-            cut = cut[:last_space]
-        title = cut.rstrip(" :,;-–—")
 
-    return title or f"LinkedIn Post ({date_ymd})"
+def build_title(body: str, date_ymd: str) -> str:
+    """Derive a clean, sentence-aware single-line Markdown heading title from the post opening."""
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    if not lines:
+        return f"LinkedIn Post ({date_ymd})"
+
+    first_line = _clean_line_for_title(lines[0])
+    if not first_line:
+        return f"LinkedIn Post ({date_ymd})"
+
+    # If the opening line is already a short standalone heading/sentence, keep it verbatim.
+    if len(first_line) <= 135 and re.search(r'[.!?]["\'”’)]?$', first_line):
+        # Avoid cutting a very short opener if sentence 1 alone is complete on its own line.
+        return first_line
+
+    # Inspect sentence boundaries within the opening line (or joined with sentence continuation on next line).
+    match = SENTENCE_END_RE.match(first_line)
+    if match:
+        sent1 = match.group(1).strip()
+        rest = first_line[match.end():].strip()
+        if 25 <= len(sent1) <= 135:
+            return sent1
+        if sent1 and len(sent1) < 25 and rest:
+            match2 = SENTENCE_END_RE.match(rest)
+            if match2:
+                combined = f"{sent1} {match2.group(1).strip()}"
+                if len(combined) <= 135:
+                    return combined
+            elif len(f"{sent1} {rest}") <= 135:
+                return f"{sent1} {rest}"
+            return sent1
+
+    # No sentence terminator within the first line: try cutting at a clean clause boundary.
+    if len(first_line) > 135:
+        window = first_line[:125]
+        breaks = [
+            window.rfind(": "),
+            window.rfind("; "),
+            window.rfind(" — "),
+            window.rfind(" - "),
+            window.rfind(", "),
+        ]
+        valid = [idx for idx in breaks if idx >= 45]
+        if valid:
+            return _strip_dangling_tail(window[:max(valid)])
+        last_space = window.rfind(" ")
+        cut = window[:last_space] if last_space >= 45 else window
+        return _strip_dangling_tail(cut)
+
+    return _strip_dangling_tail(first_line) or f"LinkedIn Post ({date_ymd})"
 
 
 def build_slug(title: str, max_len: int = 55) -> str:
