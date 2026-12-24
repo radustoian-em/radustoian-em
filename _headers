@@ -50,9 +50,13 @@
 /site.webmanifest
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Link: <https://radustoian.com/sitemap.xml>; rel="canonical"
 /llms-full.txt
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Link: <https://radustoian.com>; rel="canonical"
 /metadata.json
@@ -62,8 +66,11 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /.well-known/ai-catalog.json
-  Content-Type: application/json; charset=utf-8
+  Content-Type: application/ai-catalog+json; charset=utf-8
   Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, If-None-Match
+  Access-Control-Expose-Headers: ETag
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /.well-known/api-catalog
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"; charset=utf-8
@@ -76,10 +83,16 @@
 /.well-known/mcp/server-card.json
   Content-Type: application/mcp-server-card+json; charset=utf-8
   Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, If-None-Match
+  Access-Control-Expose-Headers: ETag
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /.well-known/mcp.json
   Content-Type: application/mcp-server-card+json; charset=utf-8
   Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, If-None-Match
+  Access-Control-Expose-Headers: ETag
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /.well-known/mcp/server.json
   Content-Type: application/json; charset=utf-8
@@ -97,12 +110,12 @@
   Content-Type: application/agent-card+json; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-/.well-known/agent-skills/index.json
-  Content-Type: application/ai-registry+json; charset=utf-8
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /.well-known/agent-skills/*
   Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/.well-known/agent-skills/index.json
+  Content-Type: application/ai-registry+json; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
