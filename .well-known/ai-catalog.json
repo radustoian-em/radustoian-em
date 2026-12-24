@@ -8,41 +8,13 @@
   "entries": [
     {
       "identifier": "urn:air:radustoian.com:tools:mcp-server",
-      "displayName": "Radu Stoian - TA & Recruitment Marketing Consultant",
-      "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
-      "creator": "Radu Stoian",
-      "icon": "https://radustoian.com/favicon-32x32.png",
-      "type": "application/mcp+json",
-      "url": "https://radustoian.com/mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://radustoian.com/.well-known/mcp/server-card.json",
       "representativeQueries": [
         "How can our TA team reduce reliance on Indeed and job boards?",
         "What organic-first recruitment marketing strategies have proven client results?",
         "How do we turn a careers site into a converting hiring engine and optimise for AI search?",
         "Query Radu Stoian's credentials, speaking engagements, and enterprise case studies via MCP server"
-      ]
-    },
-    {
-      "identifier": "urn:air:radustoian.com:tools:webmcp",
-      "displayName": "WebMCP Browser Agent Tools",
-      "type": "application/mcp-server-card+json",
-      "url": "https://radustoian.com/.well-known/mcp/server-card.json",
-      "representativeQueries": [
-        "What interactive tools are available on radustoian.com?",
-        "Navigate and read case studies on Radu Stoian's website using WebMCP",
-        "Inspect client testimonials for Radu Stoian",
-        "Extract Radu Stoian's publications and Substack article links using WebMCP",
-        "List speaking engagements, credentials, and verified certificates using WebMCP"
-      ]
-    },
-    {
-      "identifier": "urn:air:radustoian.com:manifest:mcp-card",
-      "displayName": "Model Context Protocol Server Card",
-      "type": "application/mcp-server-card+json",
-      "url": "https://radustoian.com/.well-known/mcp.json",
-      "representativeQueries": [
-        "Model Context Protocol server card definition for radustoian.com",
-        "Inspect MCP server capabilities and tool declarations",
-        "MCP server tools schema and execution metadata"
       ]
     },
     {
@@ -69,7 +41,7 @@
     {
       "identifier": "urn:air:radustoian.com:context:llms-txt",
       "displayName": "LLM Digest (llms.txt)",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "type": "text/markdown",
       "url": "https://radustoian.com/llms.txt",
       "representativeQueries": [
         "Who is Radu Stoian and what is his role at Enhance Media?",
@@ -80,7 +52,7 @@
     {
       "identifier": "urn:air:radustoian.com:context:llms-full",
       "displayName": "Full Profile Context (llms-full.txt)",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "type": "text/markdown",
       "url": "https://radustoian.com/llms-full.txt",
       "representativeQueries": [
         "Detailed background and case studies for Radu Stoian",
@@ -91,7 +63,7 @@
     {
       "identifier": "urn:air:radustoian.com:context:markdown-homepage",
       "displayName": "Homepage Markdown Feed",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "type": "text/markdown",
       "url": "https://radustoian.com/index.md.txt",
       "representativeQueries": [
         "Fetch markdown representation of radustoian.com homepage",
@@ -124,7 +96,7 @@
       "identifier": "urn:air:radustoian.com:search:well-known-search",
       "displayName": "Search for Agents (/.well-known/search)",
       "description": "Cloudflare Search for Agents hybrid retrieval endpoint returning raw Markdown chunks across radustoian.com, Substack articles, and hundreds of LinkedIn conversations and posts via GET /.well-known/search?q={query} or HTTP QUERY.",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "type": "text/markdown",
       "url": "https://radustoian.com/.well-known/search",
       "representativeQueries": [
         "Search radustoian.com content and articles in Markdown without MCP",
