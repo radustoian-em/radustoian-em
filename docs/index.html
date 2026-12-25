@@ -204,6 +204,50 @@
     gap: 10px;
     margin-top: 14px;
   }
+  .docs-video-wrap {
+    width: 100%;
+    margin: 16px 0 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    border-top-color: rgba(255, 255, 255, 0.18);
+    background: rgba(8, 2, 16, 0.86);
+    box-shadow: var(--bevel-hi), var(--sh-chip);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .docs-video-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .docs-video-intro .copy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-inline-start: 6px;
+  }
+  .docs-video-intro .copy-tip {
+    z-index: 5;
+  }
+  .docs-copy-btn {
+    min-inline-size: auto;
+    min-block-size: 30px;
+    padding: 4px 11px;
+    font-size: 0.8rem;
+  }
+  .docs-copy-btn .icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  @media (pointer: coarse) {
+    .docs-copy-btn {
+      min-block-size: 44px;
+      padding: 8px 14px;
+    }
+  }
   @media (max-width: 640px) {
     .docs-tool-card {
       padding: 18px 16px;
@@ -392,6 +436,12 @@
             <p>2. For Claude Code: <code>claude mcp add radustoian -- npx -y radustoian-mcp</code>.</p>
             <p>3. Or install <a href="https://www.npmjs.com/package/radustoian-mcp" target="_blank" rel="noopener noreferrer"><code>radustoian-mcp</code></a> to import <code>RaduStoianMcpClient</code> in Node.js (&ge;18).</p>
           </article>
+        </div>
+
+        <h3>Video Walkthrough: Adding a Custom MCP Server</h3>
+        <p class="docs-video-intro">Watch this quick walkthrough showing how to add a custom MCP server using the remote endpoint URL (<code id="mcpEndpointUrl">https://radustoian.com/mcp</code>) <span class="copy"><button type="button" class="email-action-btn copy-button docs-copy-btn" id="copyMcpUrlBtn" command="--copy" commandfor="mcpEndpointUrl"><svg class="icon icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg><span>Copy this URL</span></button><span class="copy-tip" role="status"></span></span></p>
+        <div class="docs-video-wrap">
+          <iframe width="768" height="432" src="https://www.youtube-nocookie.com/embed/U4QhxQ9_4Bk?si=s4_UmIMnYzoEkDQR" title="How to add a custom MCP server — YouTube video walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe>
         </div>
 
         <h3>Local stdio Bridge &amp; Node.js SDK (npm)</h3>
