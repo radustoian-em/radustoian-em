@@ -57,6 +57,9 @@ Any remote MCP client supporting Streamable HTTP over HTTPS can connect directly
 2. Optionally reuse the returned `Mcp-Session-Id` response header across calls.
 3. Call `tools/list`, `tools/call`, `resources/list`, or `resources/read`, and send `DELETE /mcp` to terminate a session.
 
+### Video Walkthrough: Adding a Custom MCP Server
+Watch the walkthrough showing how to add a custom MCP server using `https://radustoian.com/mcp`: [How to Add a Custom MCP Server (YouTube)](https://www.youtube-nocookie.com/embed/U4QhxQ9_4Bk?si=s4_UmIMnYzoEkDQR).
+
 ### Local `stdio` Bridge & Node.js SDK (`npm`)
 For `stdio`-only MCP hosts (Claude Desktop, Cursor, VS Code, Claude Code) or Node.js (`>=18`) applications, use the official zero-dependency [`radustoian-mcp`](https://www.npmjs.com/package/radustoian-mcp) package (proxies to `https://radustoian.com/mcp` with no credentials required):
 
