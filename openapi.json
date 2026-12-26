@@ -585,7 +585,15 @@
         "summary": "A2A Protocol Endpoint Directory",
         "description": "Returns discovery metadata for the live Agent-to-Agent (A2A) v1.0 and v0.3 endpoint, bindings, and Agent Card URLs.",
         "operationId": "getA2aDirectory",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "A2A endpoint directory JSON",
@@ -594,14 +602,23 @@
                 "schema": { "type": "object" }
               }
             }
-          }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
         }
       },
       "post": {
         "summary": "A2A JSON-RPC 2.0 Endpoint",
         "description": "Anonymous public access by default (optional OAuth 2.1 Bearer token supported; invalid tokens return 401). Rate limit: 60 req/min/IP. Handles A2A v1.0 methods (SendMessage, SendStreamingMessage, GetTask, ListTasks [requires contextId], CancelTask, SubscribeToTask, GetExtendedAgentCard) and A2A v0.3 compatibility methods (message/send, message/stream, tasks/get, tasks/cancel, tasks/resubscribe, agent/getAuthenticatedExtendedCard).",
         "operationId": "postA2aJsonRpc",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -620,6 +637,7 @@
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
         }
       }
@@ -629,7 +647,15 @@
         "summary": "A2A HTTP+JSON SendMessage",
         "description": "Anonymous public access by default (optional Bearer OAuth 2.1 supported). Rate limit: 60 req/min/IP. Submits a message over the A2A v1.0 HTTP+JSON binding and returns a completed Task wrapped in { task }. Pass contextId (omitting taskId) for multi-turn follow-ups; terminal taskIds are immutable (409).",
         "operationId": "a2aSendMessageHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -655,6 +681,7 @@
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "description": "Referenced taskId not found (TASK_NOT_FOUND)" },
           "409": { "description": "Referenced taskId is terminal and cannot be overwritten (UNSUPPORTED_OPERATION)" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
@@ -666,7 +693,15 @@
         "summary": "A2A HTTP+JSON SendStreamingMessage",
         "description": "Anonymous public access by default (optional Bearer OAuth 2.1 supported). Rate limit: 60 req/min/IP. Immediately flushes SUBMITTED and WORKING SSE status frames before synthesis begins, then delivers the citation-verified deliverable as a single whole artifactUpdate (append: false, lastChunk: true; non-incremental) followed by final statusUpdate.",
         "operationId": "a2aStreamMessageHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -682,6 +717,7 @@
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "description": "Referenced taskId not found (TASK_NOT_FOUND)" },
           "409": { "description": "Referenced taskId is terminal and cannot be overwritten (UNSUPPORTED_OPERATION)" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
@@ -693,7 +729,15 @@
         "summary": "A2A HTTP+JSON ListTasks",
         "description": "Lists tasks associated with a specific contextId (retained for 1 hour in strongly consistent Cloudflare Durable Objects). Anonymous callers must supply contextId to prevent cross-session task disclosure.",
         "operationId": "a2aListTasksHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "contextId",
@@ -735,7 +779,8 @@
               }
             }
           },
-          "400": { "description": "Missing required contextId or invalid pageToken parameter (INVALID_PARAMS)" }
+          "400": { "description": "Missing required contextId or invalid pageToken parameter (INVALID_PARAMS)" },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
         }
       }
     },
@@ -744,7 +789,15 @@
         "summary": "A2A HTTP+JSON GetTask",
         "description": "Retrieves a stored A2A task by ID (retained for 1 hour in strongly consistent Cloudflare Durable Objects) with optional historyLength query parameter.",
         "operationId": "a2aGetTaskHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "id",
@@ -768,6 +821,7 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
           "404": { "description": "Task not found (TASK_NOT_FOUND)" }
         }
       }
@@ -777,7 +831,15 @@
         "summary": "A2A HTTP+JSON CancelTask",
         "description": "Cancels an in-flight (working) task and returns the canceled Task. Returns 404 if not found or 409 if the task is already in a terminal state.",
         "operationId": "a2aCancelTaskHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "id",
@@ -795,6 +857,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "description": "Task not found (TASK_NOT_FOUND)" },
           "409": { "description": "Task is already terminal and cannot be canceled (TASK_NOT_CANCELABLE)" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
@@ -806,7 +870,15 @@
         "summary": "A2A HTTP+JSON SubscribeToTask",
         "description": "Opens a live SSE stream for an in-flight (working) task until it reaches a terminal state (up to 25s). Returns 404 if not found or 409 (UNSUPPORTED_OPERATION) when the task is already terminal (use GET /a2a/tasks/{id} instead).",
         "operationId": "a2aSubscribeTaskHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "id",
@@ -820,6 +892,8 @@
             "description": "SSE stream of statusUpdate and artifactUpdate frames for the in-flight task",
             "content": { "text/event-stream": { "schema": { "type": "string" } } }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "description": "Task not found (TASK_NOT_FOUND)" },
           "409": { "description": "Task is already terminal and cannot be subscribed to (UNSUPPORTED_OPERATION)" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
@@ -831,9 +905,18 @@
         "summary": "A2A HTTP+JSON GetExtendedAgentCard",
         "description": "Not configured on this agent; always returns HTTP 400 with code -32007 (EXTENDED_AGENT_CARD_NOT_CONFIGURED).",
         "operationId": "a2aGetExtendedAgentCardHttp",
-        "security": [],
+        "security": [
+          {},
+          {
+            "oauth2": ["read:ai"]
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "400": { "description": "Extended agent card not configured (EXTENDED_AGENT_CARD_NOT_CONFIGURED)" }
+          "400": { "description": "Extended agent card not configured (EXTENDED_AGENT_CARD_NOT_CONFIGURED)" },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
         }
       }
     }
