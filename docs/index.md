@@ -1,16 +1,17 @@
 ---
-title: MCP Connector Documentation — Radu Stoian - TA & Recruitment Marketing Consultant
-description: Official Model Context Protocol (MCP) connector and plugin documentation for Radu Stoian - TA & Recruitment Marketing Consultant. Connection guides for Claude, ChatGPT, and MCP clients, tool schemas, resources, example test cases, and support.
+title: MCP Connector and A2A Documentation — Radu Stoian - TA & Recruitment Marketing Consultant
+description: Official Model Context Protocol (MCP) connector and Agent-to-Agent (A2A) documentation for Radu Stoian - TA & Recruitment Marketing Consultant. Connection guides for Claude, ChatGPT, MCP clients, and A2A / Google ADK agents, tool schemas, resources, example test cases, and support.
 canonical: https://radustoian.com/docs/
 ---
 
-# MCP Connector Documentation — Radu Stoian - TA & Recruitment Marketing Consultant
+# MCP Connector and A2A Documentation — Radu Stoian - TA & Recruitment Marketing Consultant
 
 > **Radu Stoian - TA & Recruitment Marketing Consultant** is a public, read-only Model Context Protocol (MCP) server for AI assistants, Claude Connectors, ChatGPT integrations, and autonomous agents.
 
 It helps talent acquisition (TA) and recruitment marketing professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies by Radu Stoian (Technical Director at Enhance Media).
 
 - **Endpoint:** `https://radustoian.com/mcp`
+- **A2A Endpoint:** `https://radustoian.com/a2a` (A2A v1.0 JSON-RPC 2.0 & HTTP+JSON; A2A v0.3 / Google ADK compatible)
 - **Transport:** Streamable HTTP (`POST`, `DELETE`, `OPTIONS`; JSON-RPC 2.0)
 - **MCP Protocol Version:** `2025-11-25` (backward-compatible with `2025-06-18`, `2025-03-26`, `2024-11-05`)
 - **Authentication:** Public / unauthenticated by default (optional Public Read-Only OAuth 2.1 with PKCE `S256`, ES256 JWKS, and one-click consent documented at [`/auth.md`](https://radustoian.com/auth.md) — no account or API key required)
@@ -227,7 +228,9 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 | [`https://radustoian.com/.well-known/api-catalog`](https://radustoian.com/.well-known/api-catalog), [`https://radustoian.com/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) & [`https://radustoian.com/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | RFC 9264 API linkset, Agent Resource Discovery (ARD), and Personal Agent Protocol (Poppy) catalogs. |
 | [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md), [`https://radustoian.com/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) & [`.../mcp`](https://radustoian.com/.well-known/oauth-protected-resource/mcp) | Authentication specification, RFC 9728 Protected Resource (root & MCP), [OAuth 2.1 Authorization Server](https://radustoian.com/.well-known/oauth-authorization-server), [discovery mirror](https://radustoian.com/.well-known/openid-configuration), and [ES256 JWKS](https://radustoian.com/.well-known/jwks.json) metadata. |
 
-### A2A Client Guide (`https://radustoian.com/a2a`)
+---
+
+## 7. A2A Client Guide (`https://radustoian.com/a2a`)
 
 `radustoian.com` exposes a live Agent-to-Agent (A2A) endpoint at `https://radustoian.com/a2a` supporting both **A2A v1.0** (`JSONRPC` and `HTTP+JSON` bindings) and **A2A v0.3** (`JSONRPC` compatibility for Google ADK `RemoteA2aAgent`).
 
@@ -240,7 +243,7 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 - **Payload Layout:** `artifacts[0]` holds the single canonical deliverable (full Markdown `text` + structured `data` part). `history[1]` is text-only and `status.message` on completed tasks is a concise completion notice.
 - **Streaming, Cancel & Resubscribe:** Tasks are persisted in `working` state **before** synthesis starts so in-flight `GetTask`, `CancelTask` (returns `200` with `TASK_STATE_CANCELED` and prevents overwrite on completion), and `SubscribeToTask` / `tasks/resubscribe` / `POST /a2a/tasks/{id}:subscribe` (opens a live SSE stream until terminal state, up to 25s) work while a task is running. `SendStreamingMessage` / `POST /a2a/message:stream` flushes `SUBMITTED` → `WORKING` immediately before synthesis, then delivers the citation-verified deliverable as a **single whole `artifactUpdate`** (`append: false, lastChunk: true`; not incremental token chunks) followed by `COMPLETED` (`final: true`). Terminal tasks return `-32002 TASK_NOT_CANCELABLE` / `-32004 UNSUPPORTED_OPERATION` (`409`). *(Note: Cloudflare KV propagation across different edge PoPs can exhibit brief eventual consistency.)*
 
-#### v1.0 JSON-RPC Request & Response (`SendMessage`)
+### v1.0 JSON-RPC Request & Response (`SendMessage`)
 
 ```json
 {
@@ -280,7 +283,7 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 }
 ```
 
-#### v1.0 HTTP+JSON Endpoints
+### v1.0 HTTP+JSON Endpoints
 
 - `GET /a2a` — Discovery directory (supported versions, bindings, endpoint URLs)
 - `POST /a2a/message:send` — Send message (`{ message, configuration?, metadata? }`), returns `{ task }`
@@ -290,7 +293,7 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 - `POST /a2a/tasks/{id}:cancel` — Cancel an in-flight task (`200` canceled, `404` missing, `409` already terminal)
 - `POST /a2a/tasks/{id}:subscribe` — Subscribe to an in-flight task SSE stream (`200` SSE, `404` missing, `409` already terminal)
 
-#### v1.0 vs v0.3 Wire Differences
+### v1.0 vs v0.3 Wire Differences
 
 | Feature | A2A v1.0 | A2A v0.3 (ADK compat) |
 | :--- | :--- | :--- |
@@ -300,7 +303,7 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 | Send method & result | `SendMessage` → `{ task: Task }` | `message/send` → `Task` (top-level) |
 | Lifecycle methods | `GetTask`, `ListTasks`, `CancelTask`, `SubscribeToTask` | `tasks/get`, `tasks/cancel`, `tasks/resubscribe` |
 
-#### A2A Error Codes
+### A2A Error Codes
 
 | Code | Reason | HTTP Status (HTTP+JSON) | Meaning |
 | :--- | :--- | :--- | :--- |
@@ -315,21 +318,25 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 | `-32007` | `EXTENDED_AGENT_CARD_NOT_CONFIGURED` | `400` | Extended agent card is not configured |
 | `-32009` | `VERSION_NOT_SUPPORTED` | `400` | Unsupported `A2A-Version` header (supported: `1.0`, `0.3`) |
 
-#### Connecting via Google ADK (`RemoteA2aAgent`)
+### Connecting via Google ADK (`RemoteA2aAgent`)
 
 ```python
 from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
 
 radu_advisor = RemoteA2aAgent(
     name="radu_stoian_ta_advisor",
-    description="TA and recruitment marketing strategy advisor grounded in Radu Stoian's published work and client results.",
-    agent_card="https://radustoian.com/.well-known/agent-card.json",  # or /.well-known/agent.json
+    description=(
+        "TA and recruitment marketing strategy advisor grounded in "
+        "Radu Stoian's published work and client results."
+    ),
+    # or https://radustoian.com/.well-known/agent.json
+    agent_card="https://radustoian.com/.well-known/agent-card.json",
 )
 ```
 
 ---
 
-## 7. Usage Policy, Privacy & Support
+## 8. Usage Policy, Privacy & Support
 
 > **Usage & Data Notice:** All MCP tools are strictly read-only and informational. Do not submit passwords, API keys, confidential material, or sensitive personal information in any query. Generated outputs do not constitute binding professional, legal, or commercial advice. Automated clients should respect fair-use rate limits and handle `HTTP 429` responses gracefully.
 
@@ -339,7 +346,7 @@ radu_advisor = RemoteA2aAgent(
 
 ---
 
-## 8. REST API Versioning, Deprecation, Rate Limits & Error Model
+## 9. REST API Versioning, Deprecation, Rate Limits & Error Model
 
 The Public Knowledge REST API (`https://radustoian.com/api/v1/*`, OpenAPI spec at [`https://radustoian.com/openapi.json`](https://radustoian.com/openapi.json)) provides explicit versioning, rate-limiting, idempotency, pagination, and typed error conventions for autonomous AI agents:
 
