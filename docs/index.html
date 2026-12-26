@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>MCP Connector Documentation &mdash; Radu Stoian - TA &amp; Recruitment Marketing Consultant</title>
-<meta name="description" content="Official Model Context Protocol (MCP) connector and plugin documentation for Radu Stoian - TA &amp; Recruitment Marketing Consultant. Connection guides for Claude, ChatGPT, and MCP clients, tool schemas, resources, example test cases, and support." />
+<title>MCP Connector and A2A Documentation &mdash; Radu Stoian - TA &amp; Recruitment Marketing Consultant</title>
+<meta name="description" content="Official Model Context Protocol (MCP) connector and Agent-to-Agent (A2A) documentation for Radu Stoian - TA &amp; Recruitment Marketing Consultant. Connection guides for Claude, ChatGPT, MCP clients, and A2A / Google ADK agents, tool schemas, resources, example test cases, and support." />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#05010a">
 <meta name="color-scheme" content="dark">
@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="mcp-server-card" type="application/mcp-server-card+json" href="https://radustoian.com/.well-known/mcp/server-card.json">
 <link rel="mcp-server-card" type="application/mcp-server-card+json" href="https://radustoian.com/.well-known/mcp.json">
+<link rel="agent-card" type="application/json" href="https://radustoian.com/.well-known/agent-card.json">
 <link rel="api-catalog" type="application/linkset+json" href="https://radustoian.com/.well-known/api-catalog">
 <link rel="service-desc" type="application/openapi+json" href="https://radustoian.com/openapi.json">
 
@@ -112,6 +113,8 @@
   .docs-pre {
     margin: 12px 0 18px;
     padding: 16px 18px;
+    max-width: 100%;
+    box-sizing: border-box;
     border-radius: var(--radius-md);
     border: 1px solid var(--glass-border);
     background: rgba(8, 2, 16, 0.86);
@@ -293,12 +296,13 @@
   <main class="wrap" id="main">
 
     <header class="panel card-3d terms-panel">
-      <span class="docs-eyebrow">Model Context Protocol (MCP) &amp; Connector Guide</span>
-      <h1 class="section-title">MCP Connector Documentation</h1>
+      <span class="docs-eyebrow">Model Context Protocol (MCP) &amp; Agent-to-Agent (A2A) Guide</span>
+      <h1 class="section-title">MCP Connector and A2A Documentation</h1>
       <p class="docs-lead"><strong>Radu Stoian - TA &amp; Recruitment Marketing Consultant</strong> is a public, read-only Model Context Protocol (MCP) server for AI assistants, Claude Connectors, ChatGPT integrations, and autonomous agents.</p>
       <p>It helps talent acquisition (TA) and recruitment marketing professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)&mdash;grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies by Radu Stoian (Technical Director at Enhance Media).</p>
       <div class="docs-specs" aria-label="Server quick specifications">
         <span class="docs-spec-chip"><strong>Endpoint:</strong> https://radustoian.com/mcp</span>
+        <span class="docs-spec-chip"><strong>A2A Endpoint:</strong> https://radustoian.com/a2a</span>
         <span class="docs-spec-chip"><strong>npm Package:</strong> radustoian-mcp</span>
         <span class="docs-spec-chip"><strong>Transport:</strong> Streamable HTTP &amp; stdio</span>
         <span class="docs-spec-chip"><strong>MCP Version:</strong> 2025-11-25</span>
@@ -329,11 +333,14 @@
       <a href="#discovery" class="highlight-tag card-3d">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-expertise"></use></svg> 6. Auth &amp; Discovery
       </a>
+      <a href="#a2a-remote-agent" class="highlight-tag card-3d">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-ai"></use></svg> 7. A2A Client Guide
+      </a>
       <a href="#policy-support" class="highlight-tag card-3d">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-connect"></use></svg> 7. Policy, Privacy &amp; Support
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-connect"></use></svg> 8. Policy, Privacy &amp; Support
       </a>
       <a href="#versioning-deprecation" class="highlight-tag card-3d">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-skills"></use></svg> 8. REST Versioning &amp; Policies
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#icon-skills"></use></svg> 9. REST Versioning &amp; Policies
       </a>
     </div>
 
@@ -871,7 +878,13 @@ await client.close();</code></pre>
             </tbody>
           </table>
         </div>
-        <h3 id="a2a-remote-agent" style="margin-top: 1.5rem;">A2A Client Guide (<code>https://radustoian.com/a2a</code>)</h3>
+      </div>
+    </section>
+
+    <!-- SECTION 7: A2A CLIENT GUIDE -->
+    <section id="a2a-remote-agent" class="terms-section">
+      <div class="panel card-3d terms-panel">
+        <h2 class="section-title">7. A2A Client Guide</h2>
         <p><code>radustoian.com</code> exposes a live Agent-to-Agent (A2A) endpoint at <a href="/a2a"><code>https://radustoian.com/a2a</code></a> supporting both <strong>A2A v1.0</strong> (<code>JSONRPC</code> and <code>HTTP+JSON</code> bindings) and <strong>A2A v0.3</strong> (<code>JSONRPC</code> compatibility for Google ADK <code>RemoteA2aAgent</code>).</p>
         <ul>
           <li><strong>Agent Cards:</strong> <a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a> (canonical v1.0) and <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a> (v0.3 / ADK mirror).</li>
@@ -881,8 +894,8 @@ await client.close();</code></pre>
           <li><strong>Payload Layout:</strong> <code>artifacts[0]</code> holds the single canonical deliverable (full Markdown <code>text</code> + structured <code>data</code>). <code>history[1]</code> is text-only and <code>status.message</code> on completed tasks is a concise completion notice.</li>
           <li><strong>Streaming, Cancel &amp; <code>SubscribeToTask</code>:</strong> Tasks are persisted in <code>working</code> state before synthesis starts so in-flight <code>GetTask</code>, <code>CancelTask</code> (returns <code>200</code> canceled without overwriting on completion), and <code>SubscribeToTask</code> / <code>tasks/resubscribe</code> / <code>POST /a2a/tasks/{id}:subscribe</code> (live SSE stream up to 25s) work while running. <code>SendStreamingMessage</code> / <code>POST /a2a/message:stream</code> flushes <code>SUBMITTED</code> &rarr; <code>WORKING</code> immediately before synthesis, then delivers the citation-verified deliverable as a <strong>single whole <code>artifactUpdate</code></strong> (<code>append: false, lastChunk: true</code>; not incremental token chunks) followed by <code>COMPLETED</code> (<code>final: true</code>). Terminal tasks return <code>-32002</code> / <code>-32004</code> (HTTP <code>409</code>). Cross-PoP Cloudflare KV reads can have brief eventual consistency.</li>
         </ul>
-        <h4 style="margin-top: 1rem;">v1.0 JSON-RPC Example (<code>SendMessage</code>)</h4>
-        <pre><code>{
+        <h3>v1.0 JSON-RPC Example (<code>SendMessage</code>)</h3>
+        <pre class="docs-pre"><code>{
   "jsonrpc": "2.0",
   "id": "req-1",
   "method": "SendMessage",
@@ -894,7 +907,7 @@ await client.close();</code></pre>
     }
   }
 }</code></pre>
-        <h4 style="margin-top: 1rem;">HTTP+JSON Endpoints</h4>
+        <h3>HTTP+JSON Endpoints</h3>
         <ul>
           <li><code>GET /a2a</code> &mdash; Discovery directory</li>
           <li><code>POST /a2a/message:send</code> &mdash; Send message, returns <code>{ task }</code></li>
@@ -904,8 +917,8 @@ await client.close();</code></pre>
           <li><code>POST /a2a/tasks/{id}:cancel</code> &mdash; Cancel in-flight task (<code>200</code> canceled, <code>404</code> missing, <code>409</code> terminal)</li>
           <li><code>POST /a2a/tasks/{id}:subscribe</code> &mdash; Subscribe to in-flight task SSE stream (<code>200</code> SSE, <code>404</code> missing, <code>409</code> terminal)</li>
         </ul>
-        <h4 style="margin-top: 1rem;">Error Codes</h4>
-        <div class="docs-table-wrap">
+        <h3>Error Codes</h3>
+        <div class="docs-table-wrap" tabindex="0" role="region" aria-label="A2A Error Codes">
           <table class="docs-table">
             <thead>
               <tr><th>Code</th><th>Reason</th><th>HTTP</th><th>Meaning</th></tr>
@@ -924,21 +937,25 @@ await client.close();</code></pre>
             </tbody>
           </table>
         </div>
-        <h4 style="margin-top: 1rem;">Connecting via Google ADK (<code>RemoteA2aAgent</code>)</h4>
-        <pre><code>from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+        <h3>Connecting via Google ADK (<code>RemoteA2aAgent</code>)</h3>
+        <pre class="docs-pre"><code>from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
 
 radu_advisor = RemoteA2aAgent(
     name="radu_stoian_ta_advisor",
-    description="TA and recruitment marketing strategy advisor grounded in Radu Stoian's published work and client results.",
-    agent_card="https://radustoian.com/.well-known/agent-card.json",  # or /.well-known/agent.json
+    description=(
+        "TA and recruitment marketing strategy advisor grounded in "
+        "Radu Stoian's published work and client results."
+    ),
+    # or https://radustoian.com/.well-known/agent.json
+    agent_card="https://radustoian.com/.well-known/agent-card.json",
 )</code></pre>
       </div>
     </section>
 
-    <!-- SECTION 7: POLICY, PRIVACY & SUPPORT -->
+    <!-- SECTION 8: POLICY, PRIVACY & SUPPORT -->
     <section id="policy-support" class="terms-section">
       <div class="panel card-3d terms-panel">
-        <h2 class="section-title">7. Usage Policy, Privacy &amp; Support</h2>
+        <h2 class="section-title">8. Usage Policy, Privacy &amp; Support</h2>
         <div class="docs-callout">
           <p><strong>Usage &amp; Data Notice:</strong> All MCP tools are strictly read-only and informational. Do not submit passwords, API keys, confidential material, or sensitive personal information in any query. Generated outputs do not constitute binding professional, legal, or commercial advice. Automated clients should respect fair-use rate limits and handle <code>HTTP 429</code> responses gracefully.</p>
         </div>
@@ -977,10 +994,10 @@ radu_advisor = RemoteA2aAgent(
       </div>
     </section>
 
-    <!-- SECTION 8: REST API VERSIONING, DEPRECATION, RATE LIMITS & ERROR MODEL -->
+    <!-- SECTION 9: REST API VERSIONING, DEPRECATION, RATE LIMITS & ERROR MODEL -->
     <section id="versioning-deprecation" class="terms-section">
       <div class="panel card-3d terms-panel">
-        <h2 class="section-title">8. REST API Versioning, Deprecation, Rate Limits &amp; Error Model</h2>
+        <h2 class="section-title">9. REST API Versioning, Deprecation, Rate Limits &amp; Error Model</h2>
         <p>The Public Knowledge REST API (<code>https://radustoian.com/api/v1/*</code>, described in <a href="/openapi.json"><code>/openapi.json</code></a>) follows explicit versioning, rate-limiting, idempotency, pagination, and typed error conventions for autonomous AI agents and automated integrations.</p>
 
         <h3>Versioning &amp; Deprecation / Sunset Policy</h3>
