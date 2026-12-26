@@ -664,7 +664,7 @@
     "/a2a/message:stream": {
       "post": {
         "summary": "A2A HTTP+JSON SendStreamingMessage",
-        "description": "Anonymous public access by default (optional Bearer OAuth 2.1 supported). Rate limit: 60 req/min/IP. Immediately flushes SUBMITTED and WORKING SSE frames before executing synthesis, followed by artifactUpdate and final statusUpdate.",
+        "description": "Anonymous public access by default (optional Bearer OAuth 2.1 supported). Rate limit: 60 req/min/IP. Immediately flushes SUBMITTED and WORKING SSE status frames before synthesis begins, then delivers the citation-verified deliverable as a single whole artifactUpdate (append: false, lastChunk: true; non-incremental) followed by final statusUpdate.",
         "operationId": "a2aStreamMessageHttp",
         "security": [],
         "requestBody": {
