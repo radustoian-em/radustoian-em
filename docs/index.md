@@ -227,9 +227,95 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 | [`https://radustoian.com/.well-known/api-catalog`](https://radustoian.com/.well-known/api-catalog), [`https://radustoian.com/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) & [`https://radustoian.com/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | RFC 9264 API linkset, Agent Resource Discovery (ARD), and Personal Agent Protocol (Poppy) catalogs. |
 | [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md), [`https://radustoian.com/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) & [`.../mcp`](https://radustoian.com/.well-known/oauth-protected-resource/mcp) | Authentication specification, RFC 9728 Protected Resource (root & MCP), [OAuth 2.1 Authorization Server](https://radustoian.com/.well-known/oauth-authorization-server), [discovery mirror](https://radustoian.com/.well-known/openid-configuration), and [ES256 JWKS](https://radustoian.com/.well-known/jwks.json) metadata. |
 
-### Connecting via Google ADK (`RemoteA2aAgent`)
+### A2A Client Guide (`https://radustoian.com/a2a`)
 
-`radustoian.com` exposes a live A2A endpoint at `https://radustoian.com/a2a` supporting both A2A v1.0 (`SendMessage`, `SendStreamingMessage`, `GetTask`, `ListTasks`, `CancelTask`, and HTTP+JSON routes) and A2A v0.3 (`message/send`, `message/stream`, `tasks/get`, `tasks/cancel`):
+`radustoian.com` exposes a live Agent-to-Agent (A2A) endpoint at `https://radustoian.com/a2a` supporting both **A2A v1.0** (`JSONRPC` and `HTTP+JSON` bindings) and **A2A v0.3** (`JSONRPC` compatibility for Google ADK `RemoteA2aAgent`).
+
+- **Agent Cards:** `https://radustoian.com/.well-known/agent-card.json` (canonical v1.0) and `https://radustoian.com/.well-known/agent.json` (mirror for v0.3 / ADK).
+- **Authentication:** Anonymous public access by default (no API key or sign-in required). Optional OAuth 2.1 Bearer JWT is supported; invalid tokens return HTTP `401`.
+- **Rate Limits:** `60` POST requests per `60` seconds per client IP (`RateLimit-*` and `Retry-After` headers).
+- **Task & Context Retention:** Tasks and per-context history are retained for **1 hour** in Cloudflare KV.
+- **Multi-Turn Conversations:** Reuse `contextId` across follow-up turns **without** passing a completed `taskId`. Terminal `taskId`s are immutable and return `-32004 UNSUPPORTED_OPERATION` (HTTP `409`) if continued.
+- **Listing Tasks (`ListTasks`):** For privacy, anonymous callers **must** supply `contextId` (`POST /a2a` `ListTasks` or `GET /a2a/tasks?contextId=...`); omitting it returns `-32602 INVALID_PARAMS` (HTTP `400`).
+- **Payload Layout:** `artifacts[0]` holds the single canonical deliverable (full Markdown `text` + structured `data` part). `history[1]` is text-only and `status.message` on completed tasks is a concise completion notice.
+- **Streaming & Resubscribe:** `SendStreamingMessage`, `message/stream`, and `POST /a2a/message:stream` flush `SUBMITTED` and `WORKING` SSE events immediately before synthesis completes, followed by `artifactUpdate` and final `statusUpdate`. Because tasks execute synchronously inside a single Worker request, `SubscribeToTask` / `tasks/resubscribe` / `POST /a2a/tasks/{id}:subscribe` return `-32004 UNSUPPORTED_OPERATION` (HTTP `409`) for terminal tasks (use `GetTask` instead).
+
+#### v1.0 JSON-RPC Request & Response (`SendMessage`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-1",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "msg-1",
+      "role": "ROLE_USER",
+      "parts": [{ "text": "How do I reduce my reliance on Indeed?" }]
+    }
+  }
+}
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-1",
+  "result": {
+    "task": {
+      "id": "task_...",
+      "contextId": "ctx_...",
+      "status": {
+        "state": "TASK_STATE_COMPLETED",
+        "timestamp": "2026-12-26T12:54:00.000Z",
+        "message": { "role": "ROLE_AGENT", "parts": [{ "text": "Completed via ask skill. Full answer and structured data are in artifacts[0]." }] }
+      },
+      "artifacts": [{ "artifactId": "art_...", "name": "ask-response", "parts": [{ "text": "..." }, { "data": { "answer": "...", "recommendations": [], "sources": [] } }] }],
+      "history": [
+        { "role": "ROLE_USER", "parts": [{ "text": "How do I reduce my reliance on Indeed?" }] },
+        { "role": "ROLE_AGENT", "parts": [{ "text": "..." }] }
+      ]
+    }
+  }
+}
+```
+
+#### v1.0 HTTP+JSON Endpoints
+
+- `GET /a2a` — Discovery directory (supported versions, bindings, endpoint URLs)
+- `POST /a2a/message:send` — Send message (`{ message, configuration?, metadata? }`), returns `{ task }`
+- `POST /a2a/message:stream` — Stream SSE `StreamResponse` frames (`submitted` → `working` → `artifactUpdate` → `completed`)
+- `GET /a2a/tasks?contextId={id}&pageSize={n}` — List tasks in a context (1h KV TTL)
+- `GET /a2a/tasks/{id}?historyLength={n}` — Retrieve a stored task
+- `POST /a2a/tasks/{id}:cancel` — Cancel task (`404` missing, `409` already terminal)
+- `POST /a2a/tasks/{id}:subscribe` — Subscribe to task (`404` missing, `409` already terminal)
+
+#### v1.0 vs v0.3 Wire Differences
+
+| Feature | A2A v1.0 | A2A v0.3 (ADK compat) |
+| :--- | :--- | :--- |
+| Type discriminators | Omitted (`ProtoJSON` oneof) | `"kind": "task" \| "message" \| "text" \| "data"` |
+| Roles | `"ROLE_USER"`, `"ROLE_AGENT"` | `"user"`, `"agent"` |
+| Task states | `"TASK_STATE_COMPLETED"`, `"TASK_STATE_WORKING"`, etc. | `"completed"`, `"working"`, etc. |
+| Send method & result | `SendMessage` → `{ task: Task }` | `message/send` → `Task` (top-level) |
+| Lifecycle methods | `GetTask`, `ListTasks`, `CancelTask`, `SubscribeToTask` | `tasks/get`, `tasks/cancel`, `tasks/resubscribe` |
+
+#### A2A Error Codes
+
+| Code | Reason | HTTP Status (HTTP+JSON) | Meaning |
+| :--- | :--- | :--- | :--- |
+| `-32700` | `PARSE_ERROR` | `400` | Malformed JSON body |
+| `-32600` | *(standard JSON-RPC)* | `400` | Invalid JSON-RPC 2.0 request envelope |
+| `-32601` | `UNSUPPORTED_OPERATION` | `404` | Unknown method or route |
+| `-32602` | `INVALID_PARAMS` | `400` | Missing/empty `parts`, `id`, or required `contextId` on `ListTasks` |
+| `-32001` | `TASK_NOT_FOUND` | `404` | Task ID does not exist or expired (>1h TTL) |
+| `-32002` | `TASK_NOT_CANCELABLE` | `409` | Task is already in a terminal state |
+| `-32003` | `PUSH_NOTIFICATION_NOT_SUPPORTED` | `400` | Push notification configs are disabled |
+| `-32004` | `UNSUPPORTED_OPERATION` | `409` | Cannot continue/overwrite or subscribe to a terminal task |
+| `-32007` | `EXTENDED_AGENT_CARD_NOT_CONFIGURED` | `400` | Extended agent card is not configured |
+| `-32009` | `VERSION_NOT_SUPPORTED` | `400` | Unsupported `A2A-Version` header (supported: `1.0`, `0.3`) |
+
+#### Connecting via Google ADK (`RemoteA2aAgent`)
 
 ```python
 from google.adk.agents.remote_a2a_agent import RemoteA2aAgent

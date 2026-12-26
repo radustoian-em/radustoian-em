@@ -599,22 +599,14 @@
       },
       "post": {
         "summary": "A2A JSON-RPC 2.0 Endpoint",
-        "description": "Handles A2A v1.0 methods (SendMessage, SendStreamingMessage, GetTask, ListTasks, CancelTask, GetExtendedAgentCard) and A2A v0.3 compatibility methods (message/send, message/stream, tasks/get, tasks/cancel, agent/getAuthenticatedExtendedCard).",
+        "description": "Anonymous public access by default (optional OAuth 2.1 Bearer token supported; invalid tokens return 401). Rate limit: 60 req/min/IP. Handles A2A v1.0 methods (SendMessage, SendStreamingMessage, GetTask, ListTasks [requires contextId], CancelTask, SubscribeToTask, GetExtendedAgentCard) and A2A v0.3 compatibility methods (message/send, message/stream, tasks/get, tasks/cancel, tasks/resubscribe, agent/getAuthenticatedExtendedCard).",
         "operationId": "postA2aJsonRpc",
+        "security": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": {
-                "type": "object",
-                "required": ["jsonrpc", "method"],
-                "properties": {
-                  "jsonrpc": { "type": "string", "const": "2.0" },
-                  "id": { "oneOf": [{ "type": "string" }, { "type": "integer" }, { "type": "null" }] },
-                  "method": { "type": "string" },
-                  "params": { "type": "object" }
-                }
-              }
+              "schema": { "$ref": "#/components/schemas/A2aJsonRpcRequest" }
             }
           }
         },
@@ -635,31 +627,36 @@
     "/a2a/message:send": {
       "post": {
         "summary": "A2A HTTP+JSON SendMessage",
-        "description": "Submits a message over the A2A v1.0 HTTP+JSON binding and returns a completed Task wrapped in { task }.",
+        "description": "Anonymous public access by default (optional Bearer OAuth 2.1 supported). Rate limit: 60 req/min/IP. Submits a message over the A2A v1.0 HTTP+JSON binding and returns a completed Task wrapped in { task }. Pass contextId (omitting taskId) for multi-turn follow-ups; terminal taskIds are immutable (409).",
         "operationId": "a2aSendMessageHttp",
+        "security": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": {
-                "type": "object",
-                "required": ["message"],
-                "properties": {
-                  "message": { "type": "object" },
-                  "configuration": { "type": "object" },
-                  "metadata": { "type": "object" }
-                }
-              }
+              "schema": { "$ref": "#/components/schemas/A2aSendMessageRequest" }
             }
           }
         },
         "responses": {
           "200": {
             "description": "A2A v1.0 SendMessageResponse",
-            "content": { "application/json": { "schema": { "type": "object" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["task"],
+                  "properties": {
+                    "task": { "$ref": "#/components/schemas/A2aTask" }
+                  }
+                }
+              }
+            }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "description": "Referenced taskId not found (TASK_NOT_FOUND)" },
+          "409": { "description": "Referenced taskId is terminal and cannot be overwritten (UNSUPPORTED_OPERATION)" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
         }
       }
@@ -667,21 +664,14 @@
     "/a2a/message:stream": {
       "post": {
         "summary": "A2A HTTP+JSON SendStreamingMessage",
-        "description": "Submits a message over the A2A v1.0 HTTP+JSON binding and streams Task status and artifact updates via Server-Sent Events.",
+        "description": "Anonymous public access by default (optional Bearer OAuth 2.1 supported). Rate limit: 60 req/min/IP. Immediately flushes SUBMITTED and WORKING SSE frames before executing synthesis, followed by artifactUpdate and final statusUpdate.",
         "operationId": "a2aStreamMessageHttp",
+        "security": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": {
-                "type": "object",
-                "required": ["message"],
-                "properties": {
-                  "message": { "type": "object" },
-                  "configuration": { "type": "object" },
-                  "metadata": { "type": "object" }
-                }
-              }
+              "schema": { "$ref": "#/components/schemas/A2aSendMessageRequest" }
             }
           }
         },
@@ -692,14 +682,55 @@
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "description": "Referenced taskId not found (TASK_NOT_FOUND)" },
+          "409": { "description": "Referenced taskId is terminal and cannot be overwritten (UNSUPPORTED_OPERATION)" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
+        }
+      }
+    },
+    "/a2a/tasks": {
+      "get": {
+        "summary": "A2A HTTP+JSON ListTasks",
+        "description": "Lists tasks associated with a specific contextId (retained for 1 hour in KV). Anonymous callers must supply contextId to prevent cross-session task disclosure.",
+        "operationId": "a2aListTasksHttp",
+        "security": [],
+        "parameters": [
+          {
+            "name": "contextId",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+          },
+          {
+            "name": "historyLength",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 0 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of tasks belonging to the requested contextId",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/A2aListTasksResponse" }
+              }
+            }
+          },
+          "400": { "description": "Missing required contextId parameter (INVALID_PARAMS)" }
         }
       }
     },
     "/a2a/tasks/{id}": {
       "get": {
         "summary": "A2A HTTP+JSON GetTask",
-        "description": "Retrieves a stored A2A task by ID with optional historyLength query parameter.",
+        "description": "Retrieves a stored A2A task by ID (retained for 1 hour in KV) with optional historyLength query parameter.",
         "operationId": "a2aGetTaskHttp",
         "security": [],
         "parameters": [
@@ -718,8 +749,12 @@
         ],
         "responses": {
           "200": {
-            "description": "A2A Task object",
-            "content": { "application/json": { "schema": { "type": "object" } } }
+            "description": "A2A Task object (full text and structured data in artifacts[0]; concise text-only status.message and text-only history)",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/A2aTask" }
+              }
+            }
           },
           "404": { "description": "Task not found (TASK_NOT_FOUND)" }
         }
@@ -730,6 +765,7 @@
         "summary": "A2A HTTP+JSON CancelTask",
         "description": "Attempts to cancel an A2A task. Returns 404 if not found or 409 if the task is already in a terminal state.",
         "operationId": "a2aCancelTaskHttp",
+        "security": [],
         "parameters": [
           {
             "name": "id",
@@ -744,10 +780,162 @@
           "429": { "$ref": "#/components/responses/TooManyRequests" }
         }
       }
+    },
+    "/a2a/tasks/{id}:subscribe": {
+      "post": {
+        "summary": "A2A HTTP+JSON SubscribeToTask",
+        "description": "Resubscribes to a task's event stream. Returns 404 if not found or 409 (UNSUPPORTED_OPERATION) when the task is already terminal (use GET /a2a/tasks/{id} instead).",
+        "operationId": "a2aSubscribeTaskHttp",
+        "security": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "404": { "description": "Task not found (TASK_NOT_FOUND)" },
+          "409": { "description": "Task is already terminal and cannot be subscribed to (UNSUPPORTED_OPERATION)" },
+          "429": { "$ref": "#/components/responses/TooManyRequests" }
+        }
+      }
+    },
+    "/a2a/extendedAgentCard": {
+      "get": {
+        "summary": "A2A HTTP+JSON GetExtendedAgentCard",
+        "description": "Not configured on this agent; always returns HTTP 400 with code -32007 (EXTENDED_AGENT_CARD_NOT_CONFIGURED).",
+        "operationId": "a2aGetExtendedAgentCardHttp",
+        "security": [],
+        "responses": {
+          "400": { "description": "Extended agent card not configured (EXTENDED_AGENT_CARD_NOT_CONFIGURED)" }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "A2aPart": {
+        "type": "object",
+        "description": "A2A v1.0 message or artifact part (ProtoJSON oneof: text or data; v0.3 adds kind discriminator).",
+        "properties": {
+          "text": { "type": "string" },
+          "data": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "A2aMessage": {
+        "type": "object",
+        "required": ["role", "parts"],
+        "properties": {
+          "messageId": { "type": "string" },
+          "contextId": { "type": "string" },
+          "taskId": { "type": "string" },
+          "role": { "type": "string", "enum": ["ROLE_USER", "ROLE_AGENT", "user", "agent"] },
+          "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/components/schemas/A2aPart" } },
+          "metadata": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "A2aArtifact": {
+        "type": "object",
+        "required": ["artifactId", "parts"],
+        "properties": {
+          "artifactId": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "parts": { "type": "array", "items": { "$ref": "#/components/schemas/A2aPart" } }
+        }
+      },
+      "A2aTaskStatus": {
+        "type": "object",
+        "required": ["state", "timestamp"],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "TASK_STATE_SUBMITTED",
+              "TASK_STATE_WORKING",
+              "TASK_STATE_COMPLETED",
+              "TASK_STATE_FAILED",
+              "TASK_STATE_CANCELED",
+              "TASK_STATE_REJECTED"
+            ]
+          },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "message": { "$ref": "#/components/schemas/A2aMessage" }
+        }
+      },
+      "A2aTask": {
+        "type": "object",
+        "required": ["id", "contextId", "status", "artifacts"],
+        "properties": {
+          "id": { "type": "string" },
+          "contextId": { "type": "string" },
+          "status": { "$ref": "#/components/schemas/A2aTaskStatus" },
+          "artifacts": { "type": "array", "items": { "$ref": "#/components/schemas/A2aArtifact" } },
+          "history": { "type": "array", "items": { "$ref": "#/components/schemas/A2aMessage" } },
+          "metadata": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "A2aJsonRpcRequest": {
+        "type": "object",
+        "required": ["jsonrpc", "method"],
+        "properties": {
+          "jsonrpc": { "type": "string", "const": "2.0" },
+          "id": { "oneOf": [{ "type": "string" }, { "type": "integer" }, { "type": "null" }] },
+          "method": {
+            "type": "string",
+            "enum": [
+              "SendMessage",
+              "SendStreamingMessage",
+              "GetTask",
+              "ListTasks",
+              "CancelTask",
+              "SubscribeToTask",
+              "GetExtendedAgentCard",
+              "message/send",
+              "message/stream",
+              "tasks/get",
+              "tasks/cancel",
+              "tasks/resubscribe",
+              "agent/getAuthenticatedExtendedCard"
+            ]
+          },
+          "params": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "A2aSendMessageRequest": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": { "$ref": "#/components/schemas/A2aMessage" },
+          "configuration": {
+            "type": "object",
+            "properties": {
+              "historyLength": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "skillId": {
+                "type": "string",
+                "enum": ["ask", "get-section", "search-articles", "get-investigation-links", "talent-attraction-ai", "radu-stoian-profile"]
+              }
+            }
+          }
+        }
+      },
+      "A2aListTasksResponse": {
+        "type": "object",
+        "required": ["tasks", "nextPageToken", "pageSize", "totalSize"],
+        "properties": {
+          "tasks": { "type": "array", "items": { "$ref": "#/components/schemas/A2aTask" } },
+          "nextPageToken": { "type": "string" },
+          "pageSize": { "type": "integer" },
+          "totalSize": { "type": "integer" }
+        }
+      },
       "OAuthErrorResponse": {
         "type": "object",
         "description": "OAuth 2.1 Bearer error response returned when an explicit Authorization header fails validation",
