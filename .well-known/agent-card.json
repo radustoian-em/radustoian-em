@@ -1,37 +1,20 @@
 {
-  "name": "Radu Stoian MCP",
-  "title": "Radu Stoian - TA & Recruitment Marketing Consultant",
+  "name": "Radu Stoian - TA & Recruitment Marketing Consultant",
   "description": "Recruitment marketing and talent acquisition strategy advisor powered by the published work and proven client results of Radu Stoian (Technical Director at Enhance Media). Helps TA professionals identify and apply evidence-based strategies across organic-first talent attraction, careers sites, job board dependency, Google for Jobs, technical SEO, employer branding, and AI search optimisation (GEO/AEO)—grounded in hundreds of LinkedIn conversations, Substack articles, and enterprise case studies.",
-  "version": "2.4.1",
-  "url": "https://radustoian.com",
-  "documentationUrl": "https://radustoian.com/llms-full.txt",
+  "version": "2.5.1",
+  "url": "https://radustoian.com/a2a",
+  "protocolVersion": "1.0",
+  "preferredTransport": "JSONRPC",
+  "documentationUrl": "https://radustoian.com/docs/",
   "iconUrl": "https://radustoian.com/favicon-32x32.png",
-  "icons": [
-    {
-      "src": "https://radustoian.com/favicon-32x32.png",
-      "mimeType": "image/png",
-      "sizes": ["32x32"]
-    },
-    {
-      "src": "https://radustoian.com/android-chrome-192x192.png",
-      "mimeType": "image/png",
-      "sizes": ["192x192"]
-    }
-  ],
-  "creator": "Radu Stoian",
-  "author": {
-    "name": "Radu Stoian",
-    "role": "Technical Director at Enhance Media",
-    "url": "https://radustoian.com"
-  },
   "provider": {
-    "name": "Radu Stoian",
     "organization": "Enhance Media",
     "url": "https://www.enhancemedia.co.uk/"
   },
   "capabilities": {
     "streaming": true,
     "pushNotifications": false,
+    "stateTransitionHistory": true,
     "extendedAgentCard": false
   },
   "defaultInputModes": [
@@ -40,39 +23,36 @@
   ],
   "defaultOutputModes": [
     "text/plain",
-    "application/json"
+    "application/json",
+    "text/markdown"
   ],
   "supportedInterfaces": [
     {
-      "url": "https://radustoian.com/mcp",
+      "url": "https://radustoian.com/a2a",
       "protocolBinding": "JSONRPC",
-      "protocolVersion": "1.0",
-      "transportProtocol": "JSONRPC"
+      "protocolVersion": "1.0"
     },
     {
-      "url": "https://radustoian.com/mcp",
+      "url": "https://radustoian.com/a2a",
       "protocolBinding": "HTTP+JSON",
-      "protocolVersion": "1.0",
-      "transportProtocol": "HTTP+JSON"
+      "protocolVersion": "1.0"
     },
     {
-      "url": "https://radustoian.com/api",
-      "protocolBinding": "REST",
-      "protocolVersion": "1.0",
-      "transportProtocol": "HTTP+JSON"
+      "url": "https://radustoian.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3"
     }
   ],
   "skills": [
     {
       "id": "ask",
       "name": "Ask Recruitment & TA Strategy Advisor",
-      "description": "Use this tool to help talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media. Ideal for questions on reducing job board and aggregator reliance (e.g. Indeed), organic-first talent attraction, turning careers sites into hiring engines, Google for Jobs, technical SEO, AI search and LLM visibility (GEO/AEO), employer branding, source-to-hire analytics, and agentic hiring—as well as specific questions about Radu Stoian's background, enterprise case studies (John Lewis Partnership, Virgin Atlantic, University of Surrey), speaking engagements, and credentials.",
+      "description": "Helps talent acquisition (TA) and recruitment marketing professionals identify proven, practical recruitment strategies—grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and verified client results at Enhance Media. Ideal for questions on reducing job board dependency (e.g. Indeed), organic-first talent attraction, turning careers sites into hiring engines, Google for Jobs, technical SEO, AI search visibility (GEO/AEO), employer branding, source-to-hire analytics, and agentic hiring.",
       "tags": [
         "talent-acquisition",
         "recruitment-marketing",
         "organic-first",
         "qa",
-        "mcp",
         "knowledge-retrieval"
       ],
       "examples": [
@@ -87,13 +67,14 @@
       ],
       "outputModes": [
         "text/plain",
-        "application/json"
+        "application/json",
+        "text/markdown"
       ]
     },
     {
       "id": "get-section",
       "name": "Get Strategy Evidence & Profile Section",
-      "description": "Use this tool when the user wants a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations—including full enterprise client case studies with verified results, core TA and AI specialisms, published articles, client testimonials, colleague feedback, speaking engagements, certifications, biography, or agentic AI discovery architecture.",
+      "description": "Retrieves a complete, verbatim breakdown of the proof and expertise behind Radu Stoian's recruitment marketing recommendations across canonical sections: about, case-studies, expertise, testimonials, colleague-testimonials, publications, speaking, skills, contact, and agentic-architecture.",
       "tags": [
         "sections",
         "profile",
@@ -112,7 +93,54 @@
       ],
       "outputModes": [
         "text/plain",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "search-articles",
+      "name": "Search Published Articles & Posts",
+      "description": "Searches or browses Radu Stoian's published LinkedIn articles, Substack articles, and LinkedIn posts by topic, platform (all, linkedin, substack, linkedin_post), and sort order (relevance or latest).",
+      "tags": [
+        "articles",
+        "publications",
+        "linkedin",
+        "substack",
+        "search"
+      ],
+      "examples": [
+        "Search articles about Google for Jobs and structured data",
+        "Show the latest Substack articles on recruitment marketing"
+      ],
+      "inputModes": [
+        "text/plain",
         "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "get-investigation-links",
+      "name": "Get Verified Sources & Credentials",
+      "description": "Returns primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost.",
+      "tags": [
+        "verification",
+        "external-links",
+        "credentials",
+        "investigation"
+      ],
+      "examples": [
+        "Provide verified links to inspect Radu Stoian's credentials",
+        "Show public profiles for Radu Stoian"
+      ],
+      "inputModes": [
+        "text/plain",
+        "text/markdown"
+      ],
+      "outputModes": [
+        "text/plain",
+        "text/markdown"
       ]
     },
     {
@@ -137,30 +165,8 @@
       ],
       "outputModes": [
         "text/plain",
-        "application/json"
-      ]
-    },
-    {
-      "id": "get-investigation-links",
-      "name": "Get Verified Sources & Credentials",
-      "description": "Use this tool when the user wants primary source links to verify Radu Stoian's recruitment marketing publications, credentials, and industry track record across Substack, LinkedIn, SpeakerDeck, GitHub, Credly, and Google Cloud Skills Boost.",
-      "tags": [
-        "verification",
-        "external-links",
-        "credentials",
-        "investigation"
-      ],
-      "examples": [
-        "Provide verified links to inspect Radu Stoian's credentials",
-        "Show public profiles for Radu Stoian"
-      ],
-      "inputModes": [
-        "text/plain",
-        "application/json"
-      ],
-      "outputModes": [
-        "text/plain",
-        "application/json"
+        "application/json",
+        "text/markdown"
       ]
     },
     {
@@ -183,30 +189,8 @@
       ],
       "outputModes": [
         "text/plain",
-        "application/json"
-      ]
-    },
-    {
-      "id": "webmcp-browser-tools",
-      "name": "WebMCP In-Browser Tools",
-      "description": "Provides client-side WebMCP agent tools for in-browser agents to discover, interact with, and navigate case studies and profile sections directly on radustoian.com.",
-      "tags": [
-        "webmcp",
-        "browser-agent",
-        "client-side-tools",
-        "navigation"
-      ],
-      "examples": [
-        "Discover in-browser WebMCP tools",
-        "Navigate case studies with WebMCP"
-      ],
-      "inputModes": [
-        "text/plain",
-        "application/json"
-      ],
-      "outputModes": [
-        "text/plain",
-        "application/json"
+        "application/json",
+        "text/markdown"
       ]
     }
   ]

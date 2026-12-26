@@ -853,8 +853,8 @@ await client.close();</code></pre>
                 <td>Agent Skills operational guide for querying <code>/mcp</code> (indexed at <a href="/.well-known/agent-skills/index.json"><code>/.well-known/agent-skills/index.json</code></a>).</td>
               </tr>
               <tr>
-                <td><a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a></td>
-                <td>Agent-to-Agent (A2A) protocol card describing capabilities and example prompts.</td>
+                <td><a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a> &amp; <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a></td>
+                <td>Agent-to-Agent (A2A) v1.0 Agent Card (and v0.3 / Google ADK <code>RemoteA2aAgent</code> mirror) pointing to the live <a href="/a2a"><code>https://radustoian.com/a2a</code></a> endpoint (JSON-RPC 2.0 &amp; HTTP+JSON).</td>
               </tr>
               <tr>
                 <td><a href="/.well-known/ai-plugin.json"><code>/.well-known/ai-plugin.json</code></a> &amp; <a href="/openapi.json"><code>/openapi.json</code></a></td>
@@ -871,6 +871,15 @@ await client.close();</code></pre>
             </tbody>
           </table>
         </div>
+        <h3 id="a2a-remote-agent" style="margin-top: 1.5rem;">Connecting via Google ADK (<code>RemoteA2aAgent</code>)</h3>
+        <p><code>radustoian.com</code> exposes a live A2A endpoint at <a href="/a2a"><code>https://radustoian.com/a2a</code></a> supporting both A2A v1.0 (<code>SendMessage</code>, <code>SendStreamingMessage</code>, <code>GetTask</code>, <code>ListTasks</code>, <code>CancelTask</code>, and HTTP+JSON routes) and A2A v0.3 (<code>message/send</code>, <code>message/stream</code>, <code>tasks/get</code>, <code>tasks/cancel</code>):</p>
+        <pre><code>from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+
+radu_advisor = RemoteA2aAgent(
+    name="radu_stoian_ta_advisor",
+    description="TA and recruitment marketing strategy advisor grounded in Radu Stoian's published work and client results.",
+    agent_card="https://radustoian.com/.well-known/agent-card.json",  # or /.well-known/agent.json
+)</code></pre>
       </div>
     </section>
 

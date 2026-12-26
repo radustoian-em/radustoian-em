@@ -5,6 +5,7 @@
       "item": [
         { "href": "https://radustoian.com/api" },
         { "href": "https://radustoian.com/mcp" },
+        { "href": "https://radustoian.com/a2a" },
         { "href": "https://radustoian.com/ask" },
         { "href": "https://radustoian.com/oauth" },
         { "href": "https://radustoian.com/.well-known/search" },
@@ -133,6 +134,33 @@
         {
           "href": "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/",
           "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://radustoian.com/a2a",
+      "service-desc": [
+        {
+          "href": "https://radustoian.com/.well-known/agent-card.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://radustoian.com/.well-known/agent.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://radustoian.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://radustoian.com/docs/",
+          "type": "text/html"
+        },
+        {
+          "href": "https://radustoian.com/docs/index.md",
+          "type": "text/markdown"
         }
       ]
     }

@@ -222,10 +222,24 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 | [`https://radustoian.com/.well-known/mcp/server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) & [`https://radustoian.com/.well-known/mcp.json`](https://radustoian.com/.well-known/mcp.json) | MCP Server Card v2.0 declaring transports, capabilities, and tool JSON schemas. |
 | [`https://radustoian.com/.well-known/mcp/server.json`](https://radustoian.com/.well-known/mcp/server.json) & [`https://radustoian.com/server.json`](https://radustoian.com/server.json) | Official MCP Registry server definition manifests. |
 | [`https://radustoian.com/.well-known/agent-skills/mcp-server-tools/SKILL.md`](https://radustoian.com/.well-known/agent-skills/mcp-server-tools/SKILL.md) | Agent Skills operational guide for querying `/mcp` (indexed at [`https://radustoian.com/.well-known/agent-skills/index.json`](https://radustoian.com/.well-known/agent-skills/index.json)). |
-| [`https://radustoian.com/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) | Agent-to-Agent (A2A) protocol card describing capabilities and example prompts. |
+| [`https://radustoian.com/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) & [`https://radustoian.com/.well-known/agent.json`](https://radustoian.com/.well-known/agent.json) | Agent-to-Agent (A2A) v1.0 Agent Card (and v0.3 / Google ADK `RemoteA2aAgent` mirror) pointing to the live [`https://radustoian.com/a2a`](https://radustoian.com/a2a) endpoint (JSON-RPC 2.0 & HTTP+JSON). |
 | [`https://radustoian.com/.well-known/ai-plugin.json`](https://radustoian.com/.well-known/ai-plugin.json) & [`https://radustoian.com/openapi.json`](https://radustoian.com/openapi.json) | AI Plugin manifest and OpenAPI 3.1.0 specification. |
 | [`https://radustoian.com/.well-known/api-catalog`](https://radustoian.com/.well-known/api-catalog), [`https://radustoian.com/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) & [`https://radustoian.com/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) | RFC 9264 API linkset, Agent Resource Discovery (ARD), and Personal Agent Protocol (Poppy) catalogs. |
 | [`https://radustoian.com/auth.md`](https://radustoian.com/auth.md), [`https://radustoian.com/.well-known/oauth-protected-resource`](https://radustoian.com/.well-known/oauth-protected-resource) & [`.../mcp`](https://radustoian.com/.well-known/oauth-protected-resource/mcp) | Authentication specification, RFC 9728 Protected Resource (root & MCP), [OAuth 2.1 Authorization Server](https://radustoian.com/.well-known/oauth-authorization-server), [discovery mirror](https://radustoian.com/.well-known/openid-configuration), and [ES256 JWKS](https://radustoian.com/.well-known/jwks.json) metadata. |
+
+### Connecting via Google ADK (`RemoteA2aAgent`)
+
+`radustoian.com` exposes a live A2A endpoint at `https://radustoian.com/a2a` supporting both A2A v1.0 (`SendMessage`, `SendStreamingMessage`, `GetTask`, `ListTasks`, `CancelTask`, and HTTP+JSON routes) and A2A v0.3 (`message/send`, `message/stream`, `tasks/get`, `tasks/cancel`):
+
+```python
+from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+
+radu_advisor = RemoteA2aAgent(
+    name="radu_stoian_ta_advisor",
+    description="TA and recruitment marketing strategy advisor grounded in Radu Stoian's published work and client results.",
+    agent_card="https://radustoian.com/.well-known/agent-card.json",  # or /.well-known/agent.json
+)
+```
 
 ---
 
