@@ -217,7 +217,7 @@ Agent-to-Agent (A2A) protocol endpoint supporting both **A2A v1.0** (`SendMessag
 - **Endpoint:** `https://radustoian.com/a2a` (`GET` directory, `POST` JSON-RPC 2.0 & HTTP+JSON bindings)
 - **Agent Cards:** [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) (canonical A2A v1.0) & [`/.well-known/agent.json`](https://radustoian.com/.well-known/agent.json) (A2A v0.3 / ADK mirror)
 - **Skills:** `ask`, `get-section`, `search-articles`, `get-investigation-links`, `talent-attraction-ai`, `radu-stoian-profile`
-- **Streaming & Retention:** Whole-artifact SSE streaming (`SUBMITTED` → `WORKING` → single whole `artifactUpdate` [`append: false, lastChunk: true`] → `COMPLETED`), live in-flight `CancelTask` and `SubscribeToTask` (up to 25s), and 1-hour Cloudflare KV task & multi-turn context retention.
+- **Streaming & Retention:** Whole-artifact SSE streaming (`SUBMITTED` → `WORKING` → single whole `artifactUpdate` [`append: false, lastChunk: true`] → `COMPLETED`), live in-flight `CancelTask` and push-backed `SubscribeToTask` (up to 25s), and 1-hour strongly consistent Cloudflare Durable Object task & multi-turn context retention.
 - **Shared Backend:** Delegates directly to the same retrieval/synthesis engine, optional OAuth 2.1, optional Poppy 1.0 session verification, rate limiting, and telemetry stack as `/mcp`.
 
 ---
