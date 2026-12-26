@@ -77,6 +77,7 @@ Initial HTTP handshake returns headers pointing to agent entry points and declar
 - `rel="service"`: [`/mcp`](https://radustoian.com/mcp) (Streamable HTTP MCP endpoint)
 - `rel="service"`: [`/ask`](https://radustoian.com/ask) (NLWeb Conversational Stream)
 - `rel="mcp-server-card"`: [`/.well-known/mcp/server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) and [`/.well-known/mcp.json`](https://radustoian.com/.well-known/mcp.json) (MCP Server Card)
+- `rel="agent-card"`: [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) (A2A Agent Card)
 - `rel="poppy"`: [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) (Personal Agent Protocol Manifest)
 - `rel="ard"`: [`/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) (Agent Resource Discovery)
 - **Content Negotiation:** `Vary: Accept` (`Accept: text/markdown`)
@@ -212,15 +213,16 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 - **Complementary Role:** Ideal for lightweight HTTP agents seeking fast raw Markdown retrieval without MCP or JSON-RPC overhead; for curated answers with normalized live LinkedIn/Substack URLs and guardrails, use [`/mcp`](https://radustoian.com/mcp) or [`/ask`](https://radustoian.com/ask).
 
 ### Route H: Remote A2A (`POST /a2a` JSON-RPC 2.0 & HTTP+JSON)
-Agent-to-Agent (A2A) protocol endpoint supporting both **A2A v1.0** (`SendMessage`, `SendStreamingMessage`, `GetTask`, `ListTasks`, `CancelTask`, plus `POST /a2a/message:send`, `POST /a2a/message:stream`, `GET /a2a/tasks/{id}`, `POST /a2a/tasks/{id}:cancel`) and **A2A v0.3** (`message/send`, `message/stream`, `tasks/get`, `tasks/cancel`) for Google ADK `RemoteA2aAgent` and distributed multi-agent orchestrators:
+Agent-to-Agent (A2A) protocol endpoint supporting both **A2A v1.0** (`SendMessage`, `SendStreamingMessage`, `GetTask`, `ListTasks`, `CancelTask`, `SubscribeToTask`, plus `POST /a2a/message:send`, `POST /a2a/message:stream`, `GET /a2a/tasks`, `GET /a2a/tasks/{id}`, `POST /a2a/tasks/{id}:cancel`, `POST /a2a/tasks/{id}:subscribe`) and **A2A v0.3** (`message/send`, `message/stream`, `tasks/get`, `tasks/cancel`, `tasks/resubscribe`) for Google ADK `RemoteA2aAgent` and distributed multi-agent orchestrators:
 - **Endpoint:** `https://radustoian.com/a2a` (`GET` directory, `POST` JSON-RPC 2.0 & HTTP+JSON bindings)
 - **Agent Cards:** [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) (canonical A2A v1.0) & [`/.well-known/agent.json`](https://radustoian.com/.well-known/agent.json) (A2A v0.3 / ADK mirror)
 - **Skills:** `ask`, `get-section`, `search-articles`, `get-investigation-links`, `talent-attraction-ai`, `radu-stoian-profile`
+- **Streaming & Retention:** Whole-artifact SSE streaming (`SUBMITTED` → `WORKING` → single whole `artifactUpdate` [`append: false, lastChunk: true`] → `COMPLETED`), live in-flight `CancelTask` and `SubscribeToTask` (up to 25s), and 1-hour Cloudflare KV task & multi-turn context retention.
 - **Shared Backend:** Delegates directly to the same retrieval/synthesis engine, optional OAuth 2.1, optional Poppy 1.0 session verification, rate limiting, and telemetry stack as `/mcp`.
 
 ---
 
-## Master Resource Directory (32 Accessible Endpoints) (#directory)
+## Master Resource Directory (34 Accessible Endpoints) (#directory)
 
 | # | Endpoint / Resource | Description |
 |---|---------------------|-------------|
