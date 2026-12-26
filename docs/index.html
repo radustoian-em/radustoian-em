@@ -877,9 +877,9 @@ await client.close();</code></pre>
           <li><strong>Agent Cards:</strong> <a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a> (canonical v1.0) and <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a> (v0.3 / ADK mirror).</li>
           <li><strong>Auth &amp; Rate Limits:</strong> Anonymous public access by default (optional OAuth 2.1 Bearer JWT supported; invalid tokens return <code>401</code>). Rate limit: <code>60</code> POST requests/min/IP with <code>RateLimit-*</code> and <code>Retry-After</code> headers.</li>
           <li><strong>Retention &amp; Multi-Turn:</strong> Tasks and per-context turns are retained for <strong>1 hour</strong> in Cloudflare KV. Reuse <code>contextId</code> (omitting <code>taskId</code>) for follow-ups; terminal <code>taskId</code>s are immutable and return <code>-32004</code> (HTTP <code>409</code>).</li>
-          <li><strong><code>ListTasks</code> Privacy:</strong> Anonymous callers must supply <code>contextId</code> (<code>POST /a2a</code> <code>ListTasks</code> or <code>GET /a2a/tasks?contextId=...</code>); omitting it returns <code>-32602</code> (HTTP <code>400</code>).</li>
+          <li><strong><code>ListTasks</code> Privacy &amp; Pagination:</strong> Anonymous callers must supply <code>contextId</code> (<code>POST /a2a</code> <code>ListTasks</code> or <code>GET /a2a/tasks?contextId=...</code>); omitting it returns <code>-32602</code> (HTTP <code>400</code>). Supports <code>pageSize</code>, <code>pageToken</code> / <code>nextPageToken</code> cursor pagination, and <code>includeArtifacts: false</code>.</li>
           <li><strong>Payload Layout:</strong> <code>artifacts[0]</code> holds the single canonical deliverable (full Markdown <code>text</code> + structured <code>data</code>). <code>history[1]</code> is text-only and <code>status.message</code> on completed tasks is a concise completion notice.</li>
-          <li><strong>Streaming &amp; <code>SubscribeToTask</code>:</strong> Streaming immediately flushes <code>SUBMITTED</code> and <code>WORKING</code> SSE events before synthesis, followed by <code>artifactUpdate</code> and final <code>statusUpdate</code>. Because tasks finish synchronously in one Worker request, <code>SubscribeToTask</code> / <code>tasks/resubscribe</code> / <code>POST /a2a/tasks/{id}:subscribe</code> return <code>-32004</code> (HTTP <code>409</code>) on terminal tasks (use <code>GetTask</code> instead).</li>
+          <li><strong>Streaming, Cancel &amp; <code>SubscribeToTask</code>:</strong> Tasks are persisted in <code>working</code> state before synthesis starts so in-flight <code>GetTask</code>, <code>CancelTask</code> (returns <code>200</code> canceled without overwriting on completion), and <code>SubscribeToTask</code> / <code>tasks/resubscribe</code> / <code>POST /a2a/tasks/{id}:subscribe</code> (live SSE stream up to 25s) work while running. Terminal tasks return <code>-32002</code> / <code>-32004</code> (HTTP <code>409</code>). Cross-PoP Cloudflare KV reads can have brief eventual consistency.</li>
         </ul>
         <h4 style="margin-top: 1rem;">v1.0 JSON-RPC Example (<code>SendMessage</code>)</h4>
         <pre><code>{
@@ -899,10 +899,10 @@ await client.close();</code></pre>
           <li><code>GET /a2a</code> &mdash; Discovery directory</li>
           <li><code>POST /a2a/message:send</code> &mdash; Send message, returns <code>{ task }</code></li>
           <li><code>POST /a2a/message:stream</code> &mdash; SSE stream (<code>submitted</code> &rarr; <code>working</code> &rarr; <code>artifactUpdate</code> &rarr; <code>completed</code>)</li>
-          <li><code>GET /a2a/tasks?contextId={id}&amp;pageSize={n}</code> &mdash; List tasks in a context (1h TTL)</li>
-          <li><code>GET /a2a/tasks/{id}?historyLength={n}</code> &mdash; Retrieve stored task</li>
-          <li><code>POST /a2a/tasks/{id}:cancel</code> &mdash; Cancel task (<code>404</code> missing, <code>409</code> terminal)</li>
-          <li><code>POST /a2a/tasks/{id}:subscribe</code> &mdash; Subscribe to task (<code>404</code> missing, <code>409</code> terminal)</li>
+          <li><code>GET /a2a/tasks?contextId={id}&amp;pageSize={n}&amp;pageToken={cursor}&amp;includeArtifacts={true|false}</code> &mdash; List tasks in a context with cursor pagination (1h TTL)</li>
+          <li><code>GET /a2a/tasks/{id}?historyLength={n}</code> &mdash; Retrieve stored or in-flight task</li>
+          <li><code>POST /a2a/tasks/{id}:cancel</code> &mdash; Cancel in-flight task (<code>200</code> canceled, <code>404</code> missing, <code>409</code> terminal)</li>
+          <li><code>POST /a2a/tasks/{id}:subscribe</code> &mdash; Subscribe to in-flight task SSE stream (<code>200</code> SSE, <code>404</code> missing, <code>409</code> terminal)</li>
         </ul>
         <h4 style="margin-top: 1rem;">Error Codes</h4>
         <div class="docs-table-wrap">

@@ -236,9 +236,9 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 - **Rate Limits:** `60` POST requests per `60` seconds per client IP (`RateLimit-*` and `Retry-After` headers).
 - **Task & Context Retention:** Tasks and per-context history are retained for **1 hour** in Cloudflare KV.
 - **Multi-Turn Conversations:** Reuse `contextId` across follow-up turns **without** passing a completed `taskId`. Terminal `taskId`s are immutable and return `-32004 UNSUPPORTED_OPERATION` (HTTP `409`) if continued.
-- **Listing Tasks (`ListTasks`):** For privacy, anonymous callers **must** supply `contextId` (`POST /a2a` `ListTasks` or `GET /a2a/tasks?contextId=...`); omitting it returns `-32602 INVALID_PARAMS` (HTTP `400`).
+- **Listing Tasks (`ListTasks`):** For privacy, anonymous callers **must** supply `contextId` (`POST /a2a` `ListTasks` or `GET /a2a/tasks?contextId=...`); omitting it returns `-32602 INVALID_PARAMS` (HTTP `400`). Supports cursor pagination (`pageSize`, `pageToken`, `nextPageToken`) and `includeArtifacts: false` (`?includeArtifacts=false`) to omit artifact bodies on list calls.
 - **Payload Layout:** `artifacts[0]` holds the single canonical deliverable (full Markdown `text` + structured `data` part). `history[1]` is text-only and `status.message` on completed tasks is a concise completion notice.
-- **Streaming & Resubscribe:** `SendStreamingMessage`, `message/stream`, and `POST /a2a/message:stream` flush `SUBMITTED` and `WORKING` SSE events immediately before synthesis completes, followed by `artifactUpdate` and final `statusUpdate`. Because tasks execute synchronously inside a single Worker request, `SubscribeToTask` / `tasks/resubscribe` / `POST /a2a/tasks/{id}:subscribe` return `-32004 UNSUPPORTED_OPERATION` (HTTP `409`) for terminal tasks (use `GetTask` instead).
+- **Streaming, Cancel & Resubscribe:** Tasks are persisted in `working` state **before** synthesis starts so in-flight `GetTask`, `CancelTask` (returns `200` with `TASK_STATE_CANCELED` and prevents overwrite on completion), and `SubscribeToTask` / `tasks/resubscribe` / `POST /a2a/tasks/{id}:subscribe` (opens a live SSE stream until terminal state, up to 25s) work while a task is running. Terminal tasks return `-32002 TASK_NOT_CANCELABLE` / `-32004 UNSUPPORTED_OPERATION` (`409`). *(Note: Cloudflare KV propagation across different edge PoPs can exhibit brief eventual consistency.)*
 
 #### v1.0 JSON-RPC Request & Response (`SendMessage`)
 
@@ -285,10 +285,10 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 - `GET /a2a` — Discovery directory (supported versions, bindings, endpoint URLs)
 - `POST /a2a/message:send` — Send message (`{ message, configuration?, metadata? }`), returns `{ task }`
 - `POST /a2a/message:stream` — Stream SSE `StreamResponse` frames (`submitted` → `working` → `artifactUpdate` → `completed`)
-- `GET /a2a/tasks?contextId={id}&pageSize={n}` — List tasks in a context (1h KV TTL)
-- `GET /a2a/tasks/{id}?historyLength={n}` — Retrieve a stored task
-- `POST /a2a/tasks/{id}:cancel` — Cancel task (`404` missing, `409` already terminal)
-- `POST /a2a/tasks/{id}:subscribe` — Subscribe to task (`404` missing, `409` already terminal)
+- `GET /a2a/tasks?contextId={id}&pageSize={n}&pageToken={cursor}&includeArtifacts={true|false}` — List tasks in a context with cursor pagination (1h KV TTL)
+- `GET /a2a/tasks/{id}?historyLength={n}` — Retrieve a stored or in-flight task
+- `POST /a2a/tasks/{id}:cancel` — Cancel an in-flight task (`200` canceled, `404` missing, `409` already terminal)
+- `POST /a2a/tasks/{id}:subscribe` — Subscribe to an in-flight task SSE stream (`200` SSE, `404` missing, `409` already terminal)
 
 #### v1.0 vs v0.3 Wire Differences
 
