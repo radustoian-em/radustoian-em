@@ -110,6 +110,24 @@
   .docs-table tr:last-child td {
     border-bottom: none;
   }
+  .docs-table-errors th:nth-child(1),
+  .docs-table-errors td:nth-child(1),
+  .docs-table-errors th:nth-child(3),
+  .docs-table-errors td:nth-child(3) {
+    white-space: nowrap;
+    width: 1%;
+  }
+  .docs-table-errors td:nth-child(1) code,
+  .docs-table-errors td:nth-child(2) code,
+  .docs-table-errors td:nth-child(3) code {
+    white-space: nowrap;
+    word-break: normal;
+    display: inline-block;
+  }
+  .docs-table-errors th:nth-child(4),
+  .docs-table-errors td:nth-child(4) {
+    min-width: 220px;
+  }
   .docs-pre {
     margin: 12px 0 18px;
     padding: 16px 18px;
@@ -919,9 +937,9 @@ await client.close();</code></pre>
         </ul>
         <h3>Error Codes</h3>
         <div class="docs-table-wrap" tabindex="0" role="region" aria-label="A2A Error Codes">
-          <table class="docs-table">
+          <table class="docs-table docs-table-errors">
             <thead>
-              <tr><th>Code</th><th>Reason</th><th>HTTP</th><th>Meaning</th></tr>
+              <tr><th scope="col">Code</th><th scope="col">Reason</th><th scope="col">HTTP</th><th scope="col">Meaning</th></tr>
             </thead>
             <tbody>
               <tr><td><code>-32700</code></td><td><code>PARSE_ERROR</code></td><td><code>400</code></td><td>Malformed JSON body</td></tr>
