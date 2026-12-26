@@ -86,7 +86,7 @@ Initial HTTP handshake returns headers pointing to agent entry points and declar
 Standardized `/.well-known/` paths where agents reliably inspect manifests and catalogs without web scraping:
 
 - [`/.well-known/poppy.json`](https://radustoian.com/.well-known/poppy.json) - Personal Agent Protocol (Poppy v1.0) Manifest & Personal Agent Card
-- [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) - Agent Card (A2A Protocol v1.0)
+- [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) - Agent Card (A2A Protocol v1.0; mirrored at [`/.well-known/agent.json`](https://radustoian.com/.well-known/agent.json) for A2A v0.3 / ADK `RemoteA2aAgent` compatibility)
 - [`/.well-known/mcp/server-card.json`](https://radustoian.com/.well-known/mcp/server-card.json) - MCP Server Card (v2.0)
 - [`/.well-known/mcp.json`](https://radustoian.com/.well-known/mcp.json) - MCP Server Card / Discovery (v2.0)
 - [`/.well-known/ard.json`](https://radustoian.com/.well-known/ard.json) - Agent Resource Discovery (ARD v1.0)
@@ -211,6 +211,13 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 - **Response Format:** `text/markdown; charset=utf-8` chunks with source keys and relevance scores across site content and Substack/LinkedIn articles.
 - **Complementary Role:** Ideal for lightweight HTTP agents seeking fast raw Markdown retrieval without MCP or JSON-RPC overhead; for curated answers with normalized live LinkedIn/Substack URLs and guardrails, use [`/mcp`](https://radustoian.com/mcp) or [`/ask`](https://radustoian.com/ask).
 
+### Route H: Remote A2A (`POST /a2a` JSON-RPC 2.0 & HTTP+JSON)
+Agent-to-Agent (A2A) protocol endpoint supporting both **A2A v1.0** (`SendMessage`, `SendStreamingMessage`, `GetTask`, `ListTasks`, `CancelTask`, plus `POST /a2a/message:send`, `POST /a2a/message:stream`, `GET /a2a/tasks/{id}`, `POST /a2a/tasks/{id}:cancel`) and **A2A v0.3** (`message/send`, `message/stream`, `tasks/get`, `tasks/cancel`) for Google ADK `RemoteA2aAgent` and distributed multi-agent orchestrators:
+- **Endpoint:** `https://radustoian.com/a2a` (`GET` directory, `POST` JSON-RPC 2.0 & HTTP+JSON bindings)
+- **Agent Cards:** [`/.well-known/agent-card.json`](https://radustoian.com/.well-known/agent-card.json) (canonical A2A v1.0) & [`/.well-known/agent.json`](https://radustoian.com/.well-known/agent.json) (A2A v0.3 / ADK mirror)
+- **Skills:** `ask`, `get-section`, `search-articles`, `get-investigation-links`, `talent-attraction-ai`, `radu-stoian-profile`
+- **Shared Backend:** Delegates directly to the same retrieval/synthesis engine, optional OAuth 2.1, optional Poppy 1.0 session verification, rate limiting, and telemetry stack as `/mcp`.
+
 ---
 
 ## Master Resource Directory (32 Accessible Endpoints) (#directory)
@@ -249,6 +256,8 @@ Cloudflare-native hybrid retrieval endpoint advertised automatically in HTML via
 | 30 | [`/.well-known/search`](https://radustoian.com/.well-known/search?q=Radu+Stoian) | Cloudflare Search for Agents (Markdown hybrid retrieval) |
 | 31 | [`/docs/`](https://radustoian.com/docs/) | Public MCP Connector Documentation (Claude, ChatGPT & MCP clients) |
 | 32 | [`/docs/index.md`](https://radustoian.com/docs/index.md) | Markdown version of the MCP Connector documentation for AI agents |
+| 33 | [`/a2a`](https://radustoian.com/a2a) | Remote A2A Protocol endpoint (v1.0 & v0.3 JSON-RPC 2.0 + HTTP+JSON bindings) |
+| 34 | [`/.well-known/agent.json`](https://radustoian.com/.well-known/agent.json) | Legacy A2A v0.3 / Google ADK `RemoteA2aAgent` Agent Card mirror |
 
 ---
 

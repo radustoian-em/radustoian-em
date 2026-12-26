@@ -31,7 +31,7 @@
     {
       "identifier": "urn:air:radustoian.com:agent:profile",
       "displayName": "Radu Stoian Profile Agent Card",
-      "type": "application/agent-card+json",
+      "type": "application/json",
       "url": "https://radustoian.com/.well-known/agent-card.json",
       "representativeQueries": [
         "Who is Radu Stoian and what are his credentials?",
