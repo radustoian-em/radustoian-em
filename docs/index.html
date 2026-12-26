@@ -871,8 +871,60 @@ await client.close();</code></pre>
             </tbody>
           </table>
         </div>
-        <h3 id="a2a-remote-agent" style="margin-top: 1.5rem;">Connecting via Google ADK (<code>RemoteA2aAgent</code>)</h3>
-        <p><code>radustoian.com</code> exposes a live A2A endpoint at <a href="/a2a"><code>https://radustoian.com/a2a</code></a> supporting both A2A v1.0 (<code>SendMessage</code>, <code>SendStreamingMessage</code>, <code>GetTask</code>, <code>ListTasks</code>, <code>CancelTask</code>, and HTTP+JSON routes) and A2A v0.3 (<code>message/send</code>, <code>message/stream</code>, <code>tasks/get</code>, <code>tasks/cancel</code>):</p>
+        <h3 id="a2a-remote-agent" style="margin-top: 1.5rem;">A2A Client Guide (<code>https://radustoian.com/a2a</code>)</h3>
+        <p><code>radustoian.com</code> exposes a live Agent-to-Agent (A2A) endpoint at <a href="/a2a"><code>https://radustoian.com/a2a</code></a> supporting both <strong>A2A v1.0</strong> (<code>JSONRPC</code> and <code>HTTP+JSON</code> bindings) and <strong>A2A v0.3</strong> (<code>JSONRPC</code> compatibility for Google ADK <code>RemoteA2aAgent</code>).</p>
+        <ul>
+          <li><strong>Agent Cards:</strong> <a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a> (canonical v1.0) and <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a> (v0.3 / ADK mirror).</li>
+          <li><strong>Auth &amp; Rate Limits:</strong> Anonymous public access by default (optional OAuth 2.1 Bearer JWT supported; invalid tokens return <code>401</code>). Rate limit: <code>60</code> POST requests/min/IP with <code>RateLimit-*</code> and <code>Retry-After</code> headers.</li>
+          <li><strong>Retention &amp; Multi-Turn:</strong> Tasks and per-context turns are retained for <strong>1 hour</strong> in Cloudflare KV. Reuse <code>contextId</code> (omitting <code>taskId</code>) for follow-ups; terminal <code>taskId</code>s are immutable and return <code>-32004</code> (HTTP <code>409</code>).</li>
+          <li><strong><code>ListTasks</code> Privacy:</strong> Anonymous callers must supply <code>contextId</code> (<code>POST /a2a</code> <code>ListTasks</code> or <code>GET /a2a/tasks?contextId=...</code>); omitting it returns <code>-32602</code> (HTTP <code>400</code>).</li>
+          <li><strong>Payload Layout:</strong> <code>artifacts[0]</code> holds the single canonical deliverable (full Markdown <code>text</code> + structured <code>data</code>). <code>history[1]</code> is text-only and <code>status.message</code> on completed tasks is a concise completion notice.</li>
+          <li><strong>Streaming &amp; <code>SubscribeToTask</code>:</strong> Streaming immediately flushes <code>SUBMITTED</code> and <code>WORKING</code> SSE events before synthesis, followed by <code>artifactUpdate</code> and final <code>statusUpdate</code>. Because tasks finish synchronously in one Worker request, <code>SubscribeToTask</code> / <code>tasks/resubscribe</code> / <code>POST /a2a/tasks/{id}:subscribe</code> return <code>-32004</code> (HTTP <code>409</code>) on terminal tasks (use <code>GetTask</code> instead).</li>
+        </ul>
+        <h4 style="margin-top: 1rem;">v1.0 JSON-RPC Example (<code>SendMessage</code>)</h4>
+        <pre><code>{
+  "jsonrpc": "2.0",
+  "id": "req-1",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "msg-1",
+      "role": "ROLE_USER",
+      "parts": [{ "text": "How do I reduce my reliance on Indeed?" }]
+    }
+  }
+}</code></pre>
+        <h4 style="margin-top: 1rem;">HTTP+JSON Endpoints</h4>
+        <ul>
+          <li><code>GET /a2a</code> &mdash; Discovery directory</li>
+          <li><code>POST /a2a/message:send</code> &mdash; Send message, returns <code>{ task }</code></li>
+          <li><code>POST /a2a/message:stream</code> &mdash; SSE stream (<code>submitted</code> &rarr; <code>working</code> &rarr; <code>artifactUpdate</code> &rarr; <code>completed</code>)</li>
+          <li><code>GET /a2a/tasks?contextId={id}&amp;pageSize={n}</code> &mdash; List tasks in a context (1h TTL)</li>
+          <li><code>GET /a2a/tasks/{id}?historyLength={n}</code> &mdash; Retrieve stored task</li>
+          <li><code>POST /a2a/tasks/{id}:cancel</code> &mdash; Cancel task (<code>404</code> missing, <code>409</code> terminal)</li>
+          <li><code>POST /a2a/tasks/{id}:subscribe</code> &mdash; Subscribe to task (<code>404</code> missing, <code>409</code> terminal)</li>
+        </ul>
+        <h4 style="margin-top: 1rem;">Error Codes</h4>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Code</th><th>Reason</th><th>HTTP</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-32700</code></td><td><code>PARSE_ERROR</code></td><td><code>400</code></td><td>Malformed JSON body</td></tr>
+              <tr><td><code>-32600</code></td><td>JSON-RPC</td><td><code>400</code></td><td>Invalid JSON-RPC 2.0 request envelope</td></tr>
+              <tr><td><code>-32601</code></td><td><code>UNSUPPORTED_OPERATION</code></td><td><code>404</code></td><td>Unknown method or route</td></tr>
+              <tr><td><code>-32602</code></td><td><code>INVALID_PARAMS</code></td><td><code>400</code></td><td>Missing <code>parts</code>, <code>id</code>, or required <code>contextId</code></td></tr>
+              <tr><td><code>-32001</code></td><td><code>TASK_NOT_FOUND</code></td><td><code>404</code></td><td>Task ID missing or expired (&gt;1h TTL)</td></tr>
+              <tr><td><code>-32002</code></td><td><code>TASK_NOT_CANCELABLE</code></td><td><code>409</code></td><td>Task already in terminal state</td></tr>
+              <tr><td><code>-32003</code></td><td><code>PUSH_NOTIFICATION_NOT_SUPPORTED</code></td><td><code>400</code></td><td>Push notification configs disabled</td></tr>
+              <tr><td><code>-32004</code></td><td><code>UNSUPPORTED_OPERATION</code></td><td><code>409</code></td><td>Cannot continue/overwrite or subscribe to terminal task</td></tr>
+              <tr><td><code>-32007</code></td><td><code>EXTENDED_AGENT_CARD_NOT_CONFIGURED</code></td><td><code>400</code></td><td>Extended agent card not configured</td></tr>
+              <tr><td><code>-32009</code></td><td><code>VERSION_NOT_SUPPORTED</code></td><td><code>400</code></td><td>Unsupported <code>A2A-Version</code> header</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 style="margin-top: 1rem;">Connecting via Google ADK (<code>RemoteA2aAgent</code>)</h4>
         <pre><code>from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
 
 radu_advisor = RemoteA2aAgent(
