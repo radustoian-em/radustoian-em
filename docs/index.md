@@ -237,11 +237,11 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 - **Agent Cards:** `https://radustoian.com/.well-known/agent-card.json` (canonical v1.0) and `https://radustoian.com/.well-known/agent.json` (mirror for v0.3 / ADK).
 - **Authentication:** Anonymous public access by default (no API key or sign-in required). Optional OAuth 2.1 Bearer JWT is supported; invalid tokens return HTTP `401`.
 - **Rate Limits:** `60` POST requests per `60` seconds per client IP (`RateLimit-*` and `Retry-After` headers).
-- **Task & Context Retention:** Tasks and per-context history are retained for **1 hour** in Cloudflare KV.
+- **Task & Context Retention:** Tasks and per-context history are retained for **1 hour** in strongly consistent Cloudflare Durable Objects.
 - **Multi-Turn Conversations:** Reuse `contextId` across follow-up turns **without** passing a completed `taskId`. Terminal `taskId`s are immutable and return `-32004 UNSUPPORTED_OPERATION` (HTTP `409`) if continued.
 - **Listing Tasks (`ListTasks`):** For privacy, anonymous callers **must** supply `contextId` (`POST /a2a` `ListTasks` or `GET /a2a/tasks?contextId=...`); omitting it returns `-32602 INVALID_PARAMS` (HTTP `400`). Supports cursor pagination (`pageSize`, `pageToken`, `nextPageToken`) and `includeArtifacts: false` (`?includeArtifacts=false`) to omit artifact bodies on list calls.
 - **Payload Layout:** `artifacts[0]` holds the single canonical deliverable (full Markdown `text` + structured `data` part). `history[1]` is text-only and `status.message` on completed tasks is a concise completion notice.
-- **Streaming, Cancel & Resubscribe:** Tasks are persisted in `working` state **before** synthesis starts so in-flight `GetTask`, `CancelTask` (returns `200` with `TASK_STATE_CANCELED` and prevents overwrite on completion), and `SubscribeToTask` / `tasks/resubscribe` / `POST /a2a/tasks/{id}:subscribe` (opens a live SSE stream until terminal state, up to 25s) work while a task is running. `SendStreamingMessage` / `POST /a2a/message:stream` flushes `SUBMITTED` → `WORKING` immediately before synthesis, then delivers the citation-verified deliverable as a **single whole `artifactUpdate`** (`append: false, lastChunk: true`; not incremental token chunks) followed by `COMPLETED` (`final: true`). Terminal tasks return `-32002 TASK_NOT_CANCELABLE` / `-32004 UNSUPPORTED_OPERATION` (`409`). *(Note: Cloudflare KV propagation across different edge PoPs can exhibit brief eventual consistency.)*
+- **Streaming, Cancel & Resubscribe:** Tasks are persisted in `working` state **before** synthesis starts so in-flight `GetTask`, `CancelTask` (returns `200` with `TASK_STATE_CANCELED` and prevents overwrite on completion), and `SubscribeToTask` / `tasks/resubscribe` / `POST /a2a/tasks/{id}:subscribe` (opens a live push-backed SSE stream until terminal state, up to 25s) work while a task is running. `SendStreamingMessage` / `POST /a2a/message:stream` flushes `SUBMITTED` → `WORKING` immediately before synthesis, then delivers the citation-verified deliverable as a **single whole `artifactUpdate`** (`append: false, lastChunk: true`; not incremental token chunks) followed by `COMPLETED` (`final: true`). Terminal tasks return `-32002 TASK_NOT_CANCELABLE` / `-32004 UNSUPPORTED_OPERATION` (`409`).
 
 ### v1.0 JSON-RPC Request & Response (`SendMessage`)
 
@@ -288,7 +288,7 @@ For clients that initiate OAuth (such as ChatGPT or Gemini Connectors), a Public
 - `GET /a2a` — Discovery directory (supported versions, bindings, endpoint URLs)
 - `POST /a2a/message:send` — Send message (`{ message, configuration?, metadata? }`), returns `{ task }`
 - `POST /a2a/message:stream` — Stream SSE `StreamResponse` frames (`submitted` → `working` → single whole `artifactUpdate` [`lastChunk: true`] → `completed`)
-- `GET /a2a/tasks?contextId={id}&pageSize={n}&pageToken={cursor}&includeArtifacts={true|false}` — List tasks in a context with cursor pagination (1h KV TTL)
+- `GET /a2a/tasks?contextId={id}&pageSize={n}&pageToken={cursor}&includeArtifacts={true|false}` — List tasks in a context with cursor pagination (1h Durable Object TTL)
 - `GET /a2a/tasks/{id}?historyLength={n}` — Retrieve a stored or in-flight task
 - `POST /a2a/tasks/{id}:cancel` — Cancel an in-flight task (`200` canceled, `404` missing, `409` already terminal)
 - `POST /a2a/tasks/{id}:subscribe` — Subscribe to an in-flight task SSE stream (`200` SSE, `404` missing, `409` already terminal)

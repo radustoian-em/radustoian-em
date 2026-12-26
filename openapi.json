@@ -691,7 +691,7 @@
     "/a2a/tasks": {
       "get": {
         "summary": "A2A HTTP+JSON ListTasks",
-        "description": "Lists tasks associated with a specific contextId (retained for 1 hour in KV). Anonymous callers must supply contextId to prevent cross-session task disclosure.",
+        "description": "Lists tasks associated with a specific contextId (retained for 1 hour in strongly consistent Cloudflare Durable Objects). Anonymous callers must supply contextId to prevent cross-session task disclosure.",
         "operationId": "a2aListTasksHttp",
         "security": [],
         "parameters": [
@@ -742,7 +742,7 @@
     "/a2a/tasks/{id}": {
       "get": {
         "summary": "A2A HTTP+JSON GetTask",
-        "description": "Retrieves a stored A2A task by ID (retained for 1 hour in KV) with optional historyLength query parameter.",
+        "description": "Retrieves a stored A2A task by ID (retained for 1 hour in strongly consistent Cloudflare Durable Objects) with optional historyLength query parameter.",
         "operationId": "a2aGetTaskHttp",
         "security": [],
         "parameters": [
