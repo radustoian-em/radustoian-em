@@ -503,7 +503,8 @@
     name: 'getContactLinks',
     title: 'Get contact & profile links',
     description:
-      'Returns Radu Stoian\'s contact and profile links (LinkedIn, X, Substack, GitHub). ' +
+      'Returns Radu Stoian\'s contact and profile links (LinkedIn, X, Substack, GitHub), ' +
+      'plus the MCP TA advisor connection tutorial and connection guide links from #connect. ' +
       'LinkedIn is the preferred channel for enquiries, speaking and podcast invitations.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true },
