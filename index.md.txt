@@ -1,6 +1,6 @@
 ---
 title: Radu Stoian - Technical Director, Enhance Media
-description: Radu Stoian is the Technical Director at Enhance Media. He helps employers move from search results to AI recommendations.
+description: Radu Stoian helps employers be recommended by AI. His site's AI assistant and MCP server answer TA & recruitment marketing questions.
 image: https://radustoian.com/radu-stoian-enhance-media.jpg
 canonical: https://radustoian.com
 ---
@@ -24,6 +24,8 @@ canonical: https://radustoian.com
 - AI Optimisation
 - Google for Jobs
 - Recruitment Marketing
+
+> **Did you know?** This site's MCP server (`radustoian.com/mcp`) answers talent acquisition & recruitment marketing questions, grounded in Radu Stoian's published insights and case studies, and can be connected to Claude, [ChatGPT](https://www.youtube.com/watch?v=U4QhxQ9_4Bk) and other MCP clients. [Documentation](https://radustoian.com/docs/)
 
 ---
 
@@ -213,6 +215,9 @@ Looking to transform your employer brand's visibility or share ideas with your a
 
 - **Interested in being recommended by AI?**  
   Let’s combine technical SEO, smart careers sites, and AI optimisation to ensure AI recommends your employer brand.
+- **Connect to my TA advisor:**  
+  This site's MCP server is a talent acquisition & recruitment marketing strategy advisor, offering advice on AI visibility, careers sites, Google for Jobs and job-board dependency, grounded in my published insights and case studies. It can be connected to Claude, ChatGPT and other MCP clients.  
+  MCP endpoint: `https://radustoian.com/mcp` · [Connection tutorial](https://www.youtube.com/watch?v=U4QhxQ9_4Bk) · [Connection guide](https://radustoian.com/docs/#connect-guide)
 - **Invite me to speak or join podcasts:**  
   Available for conferences and podcasts to discuss AI, SEO, Google for Jobs, and the future of talent attraction.
 - [Connect on LinkedIn](https://www.linkedin.com/in/radustoian/)

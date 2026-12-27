@@ -148,6 +148,7 @@ radustoian.com implements a dedicated multi-layer technical infrastructure desig
 - [Contact and Connect](https://radustoian.com/#connect): Direct channels and links to get in touch with Radu Stoian on radustoian.com.
 This section (#connect) provides direct links to contact and connect with Radu Stoian:
 - [Connect on LinkedIn](https://www.linkedin.com/in/radustoian/): Primary channel to get in touch, discuss AI optimisation, employer brand strategy, speaking engagements, and podcast appearances.
+- Connect to my TA advisor: This site's MCP server (`https://radustoian.com/mcp`) is a talent acquisition & recruitment marketing strategy advisor covering AI visibility, careers sites, Google for Jobs, and job-board dependency, grounded in Radu Stoian's published insights and case studies. Compatible with Claude, ChatGPT, and other MCP clients. [Connection tutorial](https://www.youtube.com/watch?v=U4QhxQ9_4Bk) · [Connection guide](https://radustoian.com/docs/#connect-guide).
 - [Radu Stoian Website](https://radustoian.com/): Official portfolio and digital hub.
 - [Substack Newsletter](https://radustoian.substack.com/): Contact and subscribe for articles on talent attraction and AI.
 - [GitHub](https://github.com/radustoian-em): Code repositories and agentic AI discovery infrastructure.

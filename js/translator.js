@@ -23,12 +23,16 @@ const STRUCTURAL_BLOCK_SELECTOR =
 
 // Ordered longest-first, case-sensitive; AI, AS, IS, AVAILABLE remain translatable
 const PROTECTED_TERMS = [
+  'radustoian.com/mcp',
+  'Google for Jobs',
   'Radu Stoian',
   'Enhance Media',
   'radustoian.com',
   'BrightonSEO',
   'BigQuery',
   'JSON-RPC',
+  'ChatGPT',
+  'Claude',
   'NLWeb',
   'Radu',
   'LLMs',
