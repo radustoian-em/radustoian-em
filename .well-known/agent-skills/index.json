@@ -27,7 +27,7 @@
       "type": "skill-md",
       "description": "When to use: Use this skill when operating inside an AI-enabled web browser or automated agent to discover, invoke, and navigate radustoian.com using client-side WebMCP tools.",
       "url": "/.well-known/agent-skills/webmcp-browser-tools/SKILL.md",
-      "digest": "sha256:dafe8fd420bd7b392c052cd69cde5fc7a4de93e4e0037345665abf2ef5ca0ad6"
+      "digest": "sha256:0b50ab63c1e4190431162cbe01dffc9784a0c33ba8e0dccb64929adb33f783e8"
     }
   ]
 }

@@ -108,7 +108,7 @@ radustoian-em/
 ├── index.md.txt                         # High-fidelity Markdown representation of homepage (.md.txt)
 ├── js/
 │   ├── script.js                        # Modular, dependency-free JavaScript engine (412 lines)
-│   └── webmcp.js                        # WebMCP in-browser AI agent tools (9 tools: navigation, carousels, case studies, testimonials, contacts, publications, speaking, skills, chat)
+│   └── webmcp.js                        # WebMCP in-browser AI agent tools (10 tools: navigation, carousels, case studies, client testimonials, colleague testimonials, contacts, publications, speaking, skills, chat)
 ├── llms.txt                             # Standardized summary file for LLMs & AI crawlers
 ├── llms-full.txt                        # Exhaustive context and biographical markdown for deep ingestion
 ├── metadata.json                        # Standalone JSON-LD Schema.org profile document
@@ -241,23 +241,23 @@ In [`index.html`](file:///home/radu/antigravity/radu/index.html), explicit machi
 The profile highlights contributions to the **Open Job Context Protocol (OJCP)** (pull request #8: standardizing `url` and `official_job_url` schema fields). This connection directly impacts how Model Context Protocol (MCP) agents extract and verify corporate job postings without intermediate aggregator interference.
 
 ### WebMCP In-Browser Tool Suite (`js/webmcp.js`)
-The site implements the emerging [WebMCP specification](https://webmachinelearning.github.io/webmcp/) via `document.modelContext.registerTool` (or `navigator.modelContext`), exposing native structured tools to AI-enabled browsers and autonomous web agents with `readOnlyHint: true` annotations:
+The site implements the emerging [WebMCP specification](https://webmachinelearning.github.io/webmcp/) via `document.modelContext.registerTool` (or `navigator.modelContext`), exposing 10 native structured tools with JSON `outputSchema` definitions and standard `annotations.readOnlyHint` metadata (`true` for read-only/scroll tools; `false` for UI-mutating tools `showCarouselSlide` and `askChatbot`):
 
 | Tool Name | Title | Input Parameters | Description |
 | :--- | :--- | :--- | :--- |
 | `navigateToSection` | Go to page section | `section` (enum: `top`, `about`, `expertise`, `insights`, `projects`, `testimonials`, `speaking`, `skills`, `connect`) | Scrolls the page smoothly or instantly to a section and returns its heading and text content. |
-| `showCarouselSlide` | Browse case studies or testimonials | `carousel` (`caseStudies` \| `testimonials` \| `colleagueTestimonials`), `action` (`next` \| `previous` \| `goto`), `index` (optional 1-based integer) | Controls interactive multi-view carousels (automatically switching the Testimonials tab when needed), awaiting CSS transitions before reporting visible cards and boundary states. |
-| `listCaseStudies` | List client case studies | None (`{}`) | Returns all client case studies (John Lewis Partnership, University of Surrey, Virgin Atlantic, JLP Smart Careers) with titles, metric highlights, and case study links. |
-| `listTestimonials` | List client testimonials | None (`{}`) | Returns all verified client testimonials (names, roles, companies, and complete quotes — strictly client feedback only). |
-| `listColleagueTestimonials` | List feedback from colleagues | None (`{}`) | Returns all colleague and peer testimonials (names, current roles, relationship contexts, and complete quotes — distinct from client testimonials). |
-| `getContactLinks` | Get contact & profile links | None (`{}`) | Extracts deduplicated social and profile links (LinkedIn, X, Substack, GitHub). |
+| `showCarouselSlide` | Browse page carousels | `carousel` (always-active: `caseStudies` \| `testimonials` \| `colleagueTestimonials`; mobile-only: `expertise` \| `insights` \| `speaking`), `action` (`next` \| `previous` \| `goto`), `index` (optional 1-based integer) | Controls interactive multi-view carousels (automatically switching the Testimonials tab when needed), awaiting `scrollend` before reporting visible cards and boundary states. |
+| `listCaseStudies` | List client case studies | None (`{}`) | Returns `totalCaseStudies` and all client case studies (John Lewis Partnership, University of Surrey, Virgin Atlantic, JLP Smart Careers) with titles, metric highlights, and case study links. |
+| `listTestimonials` | List client testimonials | None (`{}`) | Returns `totalTestimonials` and all verified client testimonials (names, roles, companies, and complete quotes — strictly client feedback only). |
+| `listColleagueTestimonials` | List feedback from colleagues | None (`{}`) | Returns `totalColleagueTestimonials` and all colleague and peer testimonials (names, current roles, relationship contexts, and complete quotes — distinct from client testimonials). |
+| `getContactLinks` | Get contact & profile links | None (`{}`) | Returns `totalLinks` and deduplicated social/profile links (LinkedIn, X, Substack, GitHub, MCP tutorial/guide). |
 | `listPublications` | List publications & Substack articles | `platform` (optional enum: `all`, `substack`, `linkedin`) | Extracts main publications (titles, topics, summaries, URLs) and specifically identifies all direct links to Radu's articles on Substack. |
 | `listSpeakingEngagements` | List speaking & industry engagements | `format` (optional string filter) | Returns conference masterclasses (BrightonSEO), podcast appearances, expert panels, and open standards contributions (OJCP) with event links and media resources (YouTube, Speaker Deck, GitHub). |
 | `listCertificatesAndSkills` | List certificates, skills & profile links | None (`{}`) | Returns professional certificates (Deploy Multi-Agent Architectures, Google Cloud GenAI Leader, Intro to GenAI), skill tags, and verified external profile links to all skills and certifications on LinkedIn, Credly, and Google Skills. |
 | `askChatbot` | Ask Chatbot | `question` (optional string) | Opens the interactive AI chatbot box and focuses the chat input ready for the user to ask recruitment marketing & TA strategy questions (grounded in Radu Stoian's hundreds of LinkedIn conversations, Substack articles, and client case studies) or questions about Radu Stoian. |
 
 > [!NOTE]
-> **CSS Styling & WebMCP Synchronization Invariant:** Following any CSS styling or layout modifications (e.g. changes to class names, DOM selectors, card structures, or carousel transition timings), verify whether the WebMCP tools in `js/webmcp.js` require corresponding updates. WebMCP tools rely directly on DOM element queries, class selectors (such as `.talk-item`, `.cert-item`, `.skill-tag`), and carousel transition events (`transitionend` on `#expTrack` and `#testTrack`).
+> **CSS Styling & WebMCP Synchronization Invariant:** Following any CSS styling or layout modifications (e.g. changes to class names, DOM selectors, card structures, or carousel scroll behavior), verify whether the WebMCP tools in `js/webmcp.js` require corresponding updates. WebMCP tools rely directly on DOM element queries, class selectors (such as `.talk-item`, `.cert-item`, `.skill-tag`), and carousel `scrollend` events on `#expTrack`, `#testTrack`, `#colleagueTrack`, `#expertiseTrack`, `#insightsTrack`, and `#speakingTrack`.
 
 ### Multi-Protocol Cloudflare Worker: Model Context Protocol (MCP), NLWeb Protocol & Public REST API
 
