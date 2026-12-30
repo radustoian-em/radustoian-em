@@ -21,7 +21,7 @@ Do NOT use this skill when:
 
 `radustoian.com` implements the [WebMCP specification](https://webmachinelearning.github.io/webmcp/) via `document.modelContext.registerTool` (with fallback to `navigator.modelContext`). Tools are registered client-side upon page load and provide structured programmatic access to page data without DOM scraping.
 
-All WebMCP tools are marked with `readOnly: true`, `readOnlyHint: true`, `idempotentHint: true`, and `destructiveHint: false`.
+All WebMCP tools declare standard `annotations.readOnlyHint` metadata (`true` for read-only extraction and scroll tools; `false` for `showCarouselSlide` and `askChatbot`, which mutate UI state). Each tool declares an `outputSchema` and returns a plain JSON object directly (or `{ isError: true, error }` on invalid input).
 
 ---
 
@@ -33,32 +33,35 @@ All WebMCP tools are marked with `readOnly: true`, `readOnlyHint: true`, `idempo
    - **Behavior:** Smoothly scrolls the viewport to the target section (or instantly if `prefers-reduced-motion` is active) and returns section heading (with fallback for headingless sections like `#about`) and text.
 2. **`showCarouselSlide`**
    - **Parameters:**
-     - `carousel`: `"caseStudies"` | `"testimonials"`
+     - `carousel`: Always-active: `"caseStudies"` | `"testimonials"` | `"colleagueTestimonials"`; mobile-only (all 4 items visible on desktop): `"expertise"` | `"insights"` | `"speaking"`.
      - `action`: `"next"` | `"previous"` | `"goto"`
      - `index` (optional integer): 1-based slide index when `action` is `"goto"`.
-   - **Behavior:** Operates the multi-card carousel, waits for CSS transition completion (`transitionend`), and returns visible slide objects and boundary states (`atStart`, `atEnd`).
+   - **Behavior:** Operates the multi-card carousel (automatically switching the Testimonials tab when needed), waits for `scrollend`, and returns visible slide objects and boundary states (`atStart`, `atEnd`).
 
 ### Structured Data Extraction
-3. **`listCaseStudies`** (alias: `getCaseStudies`)
+3. **`listCaseStudies`**
    - **Parameters:** `{}`
-   - **Returns:** Full array of client case study cards (John Lewis Partnership, University of Surrey, Virgin Atlantic, JLP Smart Careers) with titles, metric highlights, and direct `url` / `link` fields.
-4. **`listTestimonials`** (alias: `getTestimonials`)
+   - **Returns:** Object with `totalCaseStudies` and `caseStudies` array (John Lewis Partnership, University of Surrey, Virgin Atlantic, JLP Smart Careers) containing titles, metric highlights, and direct `url` / `link` fields.
+4. **`listTestimonials`**
    - **Parameters:** `{}`
-   - **Returns:** Verified client testimonials including person name, organizational role, and complete recommendation quotes.
-5. **`getContactLinks`**
+   - **Returns:** Object with `totalTestimonials` and `testimonials` array of verified client testimonials including person name, organizational role, and complete recommendation quotes.
+5. **`listColleagueTestimonials`**
    - **Parameters:** `{}`
-   - **Returns:** Deduplicated list of official profile and outreach links (LinkedIn, Substack, GitHub, X) with `url` and `link` fields.
-6. **`listPublications`** (alias: `getPublications`)
+   - **Returns:** Object with `totalColleagueTestimonials` and `colleagueTestimonials` array of feedback and recommendations from colleagues, direct reports, and team members (distinct from client testimonials), including `name`, `role`, `relationshipContext`, and full `quote`.
+6. **`getContactLinks`**
+   - **Parameters:** `{}`
+   - **Returns:** Object with `totalLinks` and deduplicated `links` array of official profile and outreach links (LinkedIn, Substack, GitHub, X, MCP tutorial/guide) with `url` and `link` fields.
+7. **`listPublications`**
    - **Parameters:** `{ "platform": "all" | "substack" | "linkedin" }` (optional)
    - **Returns:** Main publications, topics, summaries, and specifically identifies all direct links to Radu's articles on Substack (`/p/` article links) with `url` and `link` fields.
-7. **`listSpeakingEngagements`** (aliases: `getSpeakingEngagements`, `getSpeakingEngagement`)
+8. **`listSpeakingEngagements`**
    - **Parameters:** `{ "format": string }` (optional keyword filter)
    - **Returns:** Speaking engagements, masterclasses (BrightonSEO), podcast guest spots, panel sessions, and open-source contributions (OJCP RFC) with normalized direct `url` and `link` fields, `eventUrl`, and `resource` media links (YouTube, Speaker Deck, GitHub).
-8. **`listCertificatesAndSkills`** (alias: `getCertificatesAndSkills`)
+9. **`listCertificatesAndSkills`**
    - **Parameters:** `{}`
-   - **Returns:** Professional credentials (Deploy Multi-Agent Architectures, Google Cloud GenAI Leader, Intro to GenAI), skill tags, and external profile links to all skills and certifications on LinkedIn, Credly, and Google Skills.
+   - **Returns:** Professional credentials (Deploy Multi-Agent Architectures, Google Cloud GenAI Leader, Intro to GenAI), skill tags, and external profile links to all skills and certifications on LinkedIn, Credly, and Google Skills (public profile URL).
 
 ### Conversational Chat
-9. **`askChatbot`** (aliases: `askAIAboutRadu`, `askAiAboutRadu`, `openChatbot`, `openChat`, `askAboutRadu`, `ask_chatbot`)
-   - **Parameters:** `{ "question": string }` (optional)
-   - **Behavior:** Opens the interactive conversational AI chat dialog on the page, ensures the chat window is visible, and focuses the chat input box ready for the user to type their question (with optional pre-filled question text).
+10. **`askChatbot`**
+    - **Parameters:** `{ "question": string }` (optional)
+    - **Behavior:** Opens the interactive conversational AI chat dialog on the page, ensures the chat window is visible, and focuses the chat input box ready for the user to type their question (with optional pre-filled question text).

@@ -18,10 +18,8 @@
   const controller = new AbortController();
 
   // ---------- Helpers ----------
-  const ok = (data) => ({
-    content: [{ type: 'text', text: typeof data === 'string' ? data : JSON.stringify(data, null, 2) }]
-  });
-  const fail = (message) => ({ content: [{ type: 'text', text: message }], isError: true });
+  const ok = (data) => data;
+  const fail = (message) => ({ isError: true, error: String(message) });
   const clean = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
 
   // `html { scroll-behavior: smooth }` makes 'auto' smooth too, so use 'instant' for reduced motion.
@@ -58,14 +56,6 @@
         ? waitFor(window, 'scrollend', 1200)
         : new Promise((r) => setTimeout(r, 700)));
     }
-  };
-
-  // Complete read-only annotations to ensure tools are recognized as safe read operations across all MCP & WebMCP implementations
-  const READ_ONLY_ANNOTATIONS = {
-    readOnlyHint: true,
-    readOnly: true,
-    idempotentHint: true,
-    destructiveHint: false
   };
 
   // Ephemeral in-memory page-load session ID (avoids browser storage under PECR/ePrivacy)
@@ -142,7 +132,12 @@
         window.location.hostname === 'radustoian.com' ||
         window.location.hostname === 'www.radustoian.com';
       const endpoint = `${isProd ? '' : 'https://radustoian.com'}/api/v1/telemetry`;
-      const resultText = result?.content?.[0]?.text || '';
+      const resultText =
+        typeof result === 'string'
+          ? result
+          : result != null
+            ? JSON.stringify(result)
+            : '';
       const rawQuery =
         (args && (args.question || args.query || args.section || args.carousel || args.platform || args.format)) ||
         (args && Object.keys(args).length > 0 ? JSON.stringify(args) : toolName);
@@ -168,7 +163,7 @@
         response_bytes: resultText.length,
         response_preview: resultText.slice(0, 1000),
         is_error: Boolean(result?.isError || errMsg),
-        error_message: errMsg || (result?.isError ? resultText.slice(0, 300) : null)
+        error_message: errMsg || (result?.isError ? String(result.error || resultText).slice(0, 300) : null)
       });
 
       fetch(endpoint, {
@@ -187,27 +182,23 @@
   };
 
   const wrapExecuteWithTelemetry = (toolName, executeFn) => async (args = {}, client = null) => {
+    const safeArgs = args && typeof args === 'object' && !Array.isArray(args) ? args : {};
     const startMs = Date.now();
     try {
-      const res = await executeFn(args, client);
-      reportWebMcpTelemetry(toolName, args, res, Date.now() - startMs, null, client);
+      const res = await executeFn(safeArgs, client);
+      reportWebMcpTelemetry(toolName, safeArgs, res, Date.now() - startMs, null, client);
       return res;
     } catch (err) {
-      reportWebMcpTelemetry(toolName, args, null, Date.now() - startMs, err?.message || String(err), client);
+      reportWebMcpTelemetry(toolName, safeArgs, null, Date.now() - startMs, err?.message || String(err), client);
       throw err;
     }
   };
 
-  const register = (tool, aliases = []) => {
+  const register = (tool) => {
     const toolDef = {
       ...tool,
       execute: wrapExecuteWithTelemetry(tool.name, tool.execute),
-      readOnly: true,
-      readOnlyHint: true,
-      annotations: {
-        ...READ_ONLY_ANNOTATIONS,
-        ...(tool.annotations || {})
-      }
+      annotations: tool.annotations
     };
     try {
       Promise.resolve(modelContext.registerTool(toolDef, { signal: controller.signal }))
@@ -216,21 +207,73 @@
       // One failing tool must not prevent the others from registering.
       console.warn(`[WebMCP] Could not register "${toolDef.name}":`, err);
     }
+  };
 
-    for (const alias of aliases) {
-      try {
-        const aliasDef = {
-          ...toolDef,
-          name: alias,
-          title: `${toolDef.title} (${alias} alias)`,
-          execute: wrapExecuteWithTelemetry(alias, tool.execute)
-        };
-        Promise.resolve(modelContext.registerTool(aliasDef, { signal: controller.signal }))
-          .catch((err) => console.warn(`[WebMCP] Could not register alias "${alias}":`, err));
-      } catch (err) {
-        console.warn(`[WebMCP] Could not register alias "${alias}":`, err);
+  // ---------- Output schema helpers ----------
+  const NULLABLE_STRING = { anyOf: [{ type: 'string' }, { type: 'null' }] };
+
+  const CASE_STUDY_ITEM_SCHEMA = {
+    type: 'object',
+    properties: {
+      position: { type: 'string' },
+      client: { type: 'string' },
+      title: { type: 'string' },
+      highlights: { type: 'array', items: { type: 'string' } },
+      url: NULLABLE_STRING,
+      link: NULLABLE_STRING
+    },
+    required: ['position', 'client', 'title', 'highlights', 'url', 'link']
+  };
+
+  const TESTIMONIAL_ITEM_SCHEMA = {
+    type: 'object',
+    properties: {
+      position: { type: 'string' },
+      name: { type: 'string' },
+      role: { type: 'string' },
+      quote: { type: 'string' }
+    },
+    required: ['position', 'name', 'role', 'quote']
+  };
+
+  const COLLEAGUE_TESTIMONIAL_ITEM_SCHEMA = {
+    type: 'object',
+    properties: {
+      position: { type: 'string' },
+      name: { type: 'string' },
+      role: { type: 'string' },
+      relationshipContext: { type: 'string' },
+      quote: { type: 'string' }
+    },
+    required: ['position', 'name', 'role', 'relationshipContext', 'quote']
+  };
+
+  const CAROUSEL_SLIDE_ITEM_SCHEMA = {
+    anyOf: [
+      CASE_STUDY_ITEM_SCHEMA,
+      TESTIMONIAL_ITEM_SCHEMA,
+      COLLEAGUE_TESTIMONIAL_ITEM_SCHEMA,
+      {
+        type: 'object',
+        properties: {
+          position: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string' }
+        },
+        required: ['position', 'title', 'description']
+      },
+      {
+        type: 'object',
+        properties: {
+          position: { type: 'string' },
+          format: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string' },
+          url: NULLABLE_STRING
+        },
+        required: ['position', 'format', 'title', 'description', 'url']
       }
-    }
+    ]
   };
 
   // ---------- Page model ----------
@@ -344,10 +387,19 @@
       },
       required: ['section']
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        section: { type: 'string' },
+        heading: { type: 'string' },
+        text: { type: 'string' }
+      },
+      required: ['section', 'heading', 'text']
+    },
     annotations: { readOnlyHint: true },
     execute: async ({ section } = {}) => {
       // Browsers do not guarantee schema validation, so validate against the allowlist.
-      if (!SECTION_IDS.includes(section)) {
+      if (typeof section !== 'string' || !SECTION_IDS.includes(section)) {
         return fail(`Unknown section "${section}". Use one of: ${SECTION_IDS.join(', ')}.`);
       }
 
@@ -366,23 +418,46 @@
   // ---------- Tool 2: Carousel control ----------
   register({
     name: 'showCarouselSlide',
-    title: 'Browse case studies or testimonials',
+    title: 'Browse page carousels',
     description:
-      'Moves the "caseStudies" (client projects), "testimonials" (client testimonials), or "colleagueTestimonials" (feedback from colleagues) carousel (next, previous, or go to a 1-based slide index), ' +
-      'scrolls it into view, and returns the slides now visible plus whether the start/end has been reached.',
+      'Moves a carousel on the page (next, previous, or go to a 1-based slide index), scrolls it into view, and returns the slides now visible plus whether the start/end has been reached. ' +
+      'Always-active carousels: "caseStudies" (client projects), "testimonials" (client testimonials), "colleagueTestimonials" (feedback from colleagues). ' +
+      'Mobile-only carousels (all 4 items are visible on desktop): "expertise", "insights", "speaking".',
     inputSchema: {
       type: 'object',
       properties: {
-        carousel: { type: 'string', enum: Object.keys(CAROUSELS), description: 'Which carousel to control.' },
+        carousel: {
+          type: 'string',
+          enum: Object.keys(CAROUSELS),
+          description: 'Which carousel to control. Always active: "caseStudies", "testimonials", "colleagueTestimonials". Mobile-only (all visible on desktop): "expertise", "insights", "speaking".'
+        },
         action: { type: 'string', enum: ['next', 'previous', 'goto'], description: 'How to move the carousel.' },
         index: { type: 'integer', minimum: 1, description: '1-based slide number. Required when action is "goto".' }
       },
       required: ['carousel', 'action']
     },
-    annotations: { readOnlyHint: true },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        carousel: { type: 'string' },
+        moved: { type: 'boolean' },
+        message: { type: 'string' },
+        atStart: { type: 'boolean' },
+        atEnd: { type: 'boolean' },
+        totalSlides: { type: 'integer' },
+        visibleSlides: { type: 'array', items: CAROUSEL_SLIDE_ITEM_SCHEMA }
+      },
+      required: ['carousel', 'moved', 'atStart', 'atEnd', 'totalSlides', 'visibleSlides']
+    },
+    annotations: { readOnlyHint: false },
     execute: async ({ carousel, action, index } = {}) => {
+      if (typeof carousel !== 'string' || !Object.prototype.hasOwnProperty.call(CAROUSELS, carousel)) {
+        return fail(`Unknown carousel "${carousel}". Use one of: ${Object.keys(CAROUSELS).join(', ')}.`);
+      }
+      if (typeof action !== 'string' || !['next', 'previous', 'goto'].includes(action)) {
+        return fail('"action" must be "next", "previous" or "goto".');
+      }
       const cfg = CAROUSELS[carousel];
-      if (!cfg) return fail(`Unknown carousel "${carousel}". Use one of: ${Object.keys(CAROUSELS).join(', ')}.`);
 
       if (cfg.tabId) {
         const tabBtn = document.getElementById(cfg.tabId);
@@ -407,17 +482,15 @@
         button = action === 'next' ? next : prev;
         clicks = 1;
       } else if (action === 'goto') {
-        const target = Number(index) - 1;
-        if (!Number.isInteger(target) || target < 0 || target >= slides.length) {
+        if (typeof index !== 'number' || !Number.isInteger(index) || index < 1 || index > slides.length) {
           return fail(`"index" must be an integer between 1 and ${slides.length}.`);
         }
+        const target = index - 1;
         const visible = getVisibleIndexes(cfg);
         const first = visible.length ? visible[0] : 0;
         const last = visible.length ? visible[visible.length - 1] : 0;
         if (target > last) { button = next; clicks = target - last; }
         else if (target < first) { button = prev; clicks = first - target; }
-      } else {
-        return fail('"action" must be "next", "previous" or "goto".');
       }
 
       // script.js updates `disabled` synchronously on each click, so this stops cleanly at either end.
@@ -439,17 +512,18 @@
       }
 
       const visible = getVisibleIndexes(cfg);
-      return ok({
+      const response = {
         carousel,
         moved: moved > 0,
-        message: clicks > 0 && moved === 0
-          ? `Did not move: already at the ${button === next ? 'end' : 'start'} of the carousel.`
-          : undefined,
         atStart: prev.disabled,
         atEnd: next.disabled,
         totalSlides: slides.length,
         visibleSlides: visible.map((i) => cfg.serialize(slides[i], i, slides.length))
-      });
+      };
+      if (clicks > 0 && moved === 0) {
+        response.message = `Did not move: already at the ${button === next ? 'end' : 'start'} of the carousel.`;
+      }
+      return ok(response);
     }
   });
 
@@ -461,12 +535,21 @@
       `Returns every client case study on the page${clientNames ? ` (${clientNames})` : ''} ` +
       'with title, key results and a link to the full case study. Does not change the page.',
     inputSchema: { type: 'object', properties: {} },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalCaseStudies: { type: 'integer' },
+        caseStudies: { type: 'array', items: CASE_STUDY_ITEM_SCHEMA }
+      },
+      required: ['totalCaseStudies', 'caseStudies']
+    },
     annotations: { readOnlyHint: true },
     execute: async () => {
       const slides = getSlides(CAROUSELS.caseStudies);
-      return ok(slides.map((card, i) => serializeCaseStudy(card, i, slides.length)));
+      const caseStudies = slides.map((card, i) => serializeCaseStudy(card, i, slides.length));
+      return ok({ totalCaseStudies: caseStudies.length, caseStudies });
     }
-  }, ['getCaseStudies']);
+  });
 
   // ---------- Tool 4: Testimonial data ----------
   register({
@@ -476,12 +559,21 @@
       'Returns every external client testimonial on the page (client project feedback — distinct from colleague feedback) with the person\'s name, role/company and full quote. ' +
       'Does not change the page.',
     inputSchema: { type: 'object', properties: {} },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalTestimonials: { type: 'integer' },
+        testimonials: { type: 'array', items: TESTIMONIAL_ITEM_SCHEMA }
+      },
+      required: ['totalTestimonials', 'testimonials']
+    },
     annotations: { readOnlyHint: true },
     execute: async () => {
       const slides = getSlides(CAROUSELS.testimonials);
-      return ok(slides.map((card, i) => serializeTestimonial(card, i, slides.length)));
+      const testimonials = slides.map((card, i) => serializeTestimonial(card, i, slides.length));
+      return ok({ totalTestimonials: testimonials.length, testimonials });
     }
-  }, ['getTestimonials']);
+  });
 
   // ---------- Tool 4b: Colleague testimonial data ----------
   register({
@@ -491,12 +583,21 @@
       'Returns feedback and recommendations from Radu Stoian\'s colleagues, direct reports, and team members (distinct from client testimonials), including each person\'s name, current role, relationship context, and full quote. ' +
       'Does not change the page.',
     inputSchema: { type: 'object', properties: {} },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalColleagueTestimonials: { type: 'integer' },
+        colleagueTestimonials: { type: 'array', items: COLLEAGUE_TESTIMONIAL_ITEM_SCHEMA }
+      },
+      required: ['totalColleagueTestimonials', 'colleagueTestimonials']
+    },
     annotations: { readOnlyHint: true },
     execute: async () => {
       const slides = getSlides(CAROUSELS.colleagueTestimonials);
-      return ok(slides.map((card, i) => serializeColleagueTestimonial(card, i, slides.length)));
+      const colleagueTestimonials = slides.map((card, i) => serializeColleagueTestimonial(card, i, slides.length));
+      return ok({ totalColleagueTestimonials: colleagueTestimonials.length, colleagueTestimonials });
     }
-  }, ['getColleagueTestimonials', 'listFeedbackFromColleagues']);
+  });
 
   // ---------- Tool 5: Contact links ----------
   register({
@@ -507,13 +608,32 @@
       'plus the MCP TA advisor connection tutorial and connection guide links from #connect. ' +
       'LinkedIn is the preferred channel for enquiries, speaking and podcast invitations.',
     inputSchema: { type: 'object', properties: {} },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalLinks: { type: 'integer' },
+        links: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              label: { type: 'string' },
+              url: { type: 'string' },
+              link: { type: 'string' }
+            },
+            required: ['label', 'url', 'link']
+          }
+        }
+      },
+      required: ['totalLinks', 'links']
+    },
     annotations: { readOnlyHint: true },
     execute: async () => {
       const seen = new Set();
       const links = Array.from(document.querySelectorAll('.hero-links a, #connect a'))
         .map((a) => ({ label: clean(a), url: a.href, link: a.href }))
         .filter((l) => l.url && !seen.has(l.url) && seen.add(l.url));
-      return ok(links);
+      return ok({ totalLinks: links.length, links });
     }
   });
 
@@ -534,8 +654,52 @@
         }
       }
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalPublications: { type: 'integer' },
+        publications: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              title: { type: 'string' },
+              topic: { type: 'string' },
+              summary: { type: 'string' },
+              url: NULLABLE_STRING,
+              link: NULLABLE_STRING,
+              platform: { type: 'string' },
+              isSubstack: { type: 'boolean' }
+            },
+            required: ['title', 'topic', 'summary', 'url', 'link', 'platform', 'isSubstack']
+          }
+        },
+        substackArticles: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              title: { type: 'string' },
+              url: { type: 'string' },
+              link: { type: 'string' },
+              topic: { type: 'string' },
+              summary: { type: 'string' }
+            },
+            required: ['title', 'url', 'link', 'topic', 'summary']
+          }
+        },
+        substackProfileUrl: { type: 'string' }
+      },
+      required: ['totalPublications', 'publications', 'substackArticles', 'substackProfileUrl']
+    },
     annotations: { readOnlyHint: true },
-    execute: async ({ platform = 'all' } = {}) => {
+    execute: async ({ platform } = {}) => {
+      const ALLOWED_PLATFORMS = ['all', 'substack', 'linkedin'];
+      if (platform !== undefined && (typeof platform !== 'string' || !ALLOWED_PLATFORMS.includes(platform))) {
+        return fail(`Invalid platform "${platform}". Use one of: ${ALLOWED_PLATFORMS.join(', ')}.`);
+      }
+      const selectedPlatform = platform === undefined ? 'all' : platform;
+
       const container = document.getElementById('insights');
       if (!container) return fail('Publications section ("insights") not found on page.');
 
@@ -595,9 +759,9 @@
         || 'https://radustoian.substack.com/';
 
       let filtered = publications;
-      if (platform === 'substack') {
+      if (selectedPlatform === 'substack') {
         filtered = publications.filter((p) => p.isSubstack);
-      } else if (platform === 'linkedin') {
+      } else if (selectedPlatform === 'linkedin') {
         filtered = publications.filter((p) => p.platform === 'LinkedIn');
       }
 
@@ -608,7 +772,7 @@
         substackProfileUrl
       });
     }
-  }, ['getPublications']);
+  });
 
   // ---------- Tool 7: Speaking & industry engagements ----------
   register({
@@ -626,8 +790,49 @@
         }
       }
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalEngagements: { type: 'integer' },
+        engagements: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              title: { type: 'string' },
+              format: { type: 'string' },
+              description: { type: 'string' },
+              url: NULLABLE_STRING,
+              link: NULLABLE_STRING,
+              eventUrl: NULLABLE_STRING,
+              resourceUrl: NULLABLE_STRING,
+              resource: {
+                anyOf: [
+                  {
+                    type: 'object',
+                    properties: {
+                      label: { type: 'string' },
+                      url: { type: 'string' }
+                    },
+                    required: ['label', 'url']
+                  },
+                  { type: 'null' }
+                ]
+              }
+            },
+            required: ['title', 'format', 'description', 'url', 'link', 'eventUrl', 'resourceUrl', 'resource']
+          }
+        },
+        note: { type: 'string' }
+      },
+      required: ['totalEngagements', 'engagements']
+    },
     annotations: { readOnlyHint: true },
     execute: async ({ format, query, keyword, filter, topic, type } = {}) => {
+      if (format !== undefined && typeof format !== 'string') {
+        return fail('"format" must be a string.');
+      }
+
       const container = document.getElementById('speaking');
       if (!container) return fail('Speaking section ("speaking") not found on page.');
 
@@ -657,7 +862,8 @@
         };
       });
 
-      const rawTerm = (format || query || keyword || filter || topic || type || '').trim().toLowerCase();
+      const fallbackTerm = [query, keyword, filter, topic, type].find((v) => typeof v === 'string' && v.trim());
+      const rawTerm = ((format !== undefined ? format : fallbackTerm) || '').trim().toLowerCase();
 
       // Broad or generic terms that mean "return all speaking engagements"
       const GENERIC_TERMS = new Set([
@@ -697,7 +903,7 @@
         engagements: filtered
       });
     }
-  }, ['getSpeakingEngagements', 'getSpeakingEngagement']);
+  });
 
   // ---------- Tool 8: Certificates & skills ----------
   register({
@@ -707,6 +913,61 @@
       'Extracts Radu Stoian\'s main certificates and core skills, and identifies external links ' +
       'to all skills and certifications on LinkedIn, Credly, and Google Skills.',
     inputSchema: { type: 'object', properties: {} },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        totalCertificates: { type: 'integer' },
+        certificates: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              title: { type: 'string' },
+              issuer: { type: 'string' },
+              date: { type: 'string' },
+              url: NULLABLE_STRING,
+              link: NULLABLE_STRING
+            },
+            required: ['title', 'issuer', 'date', 'url', 'link']
+          }
+        },
+        skills: { type: 'array', items: { type: 'string' } },
+        externalProfiles: {
+          type: 'object',
+          properties: {
+            linkedInSkills: {
+              type: 'object',
+              properties: {
+                platform: { type: 'string' },
+                description: { type: 'string' },
+                url: NULLABLE_STRING
+              },
+              required: ['platform', 'description', 'url']
+            },
+            credlySkills: {
+              type: 'object',
+              properties: {
+                platform: { type: 'string' },
+                description: { type: 'string' },
+                url: NULLABLE_STRING
+              },
+              required: ['platform', 'description', 'url']
+            },
+            googleSkills: {
+              type: 'object',
+              properties: {
+                platform: { type: 'string' },
+                description: { type: 'string' },
+                url: NULLABLE_STRING
+              },
+              required: ['platform', 'description', 'url']
+            }
+          },
+          required: ['linkedInSkills', 'credlySkills', 'googleSkills']
+        }
+      },
+      required: ['totalCertificates', 'certificates', 'skills', 'externalProfiles']
+    },
     annotations: { readOnlyHint: true },
     execute: async () => {
       const container = document.getElementById('skills');
@@ -739,8 +1000,9 @@
         || document.querySelector('a[href*="credly.com/users/"][href*="badges"]')?.href
         || 'https://www.credly.com/users/radu-stoian-technical-director-enhance-media/badges/credly';
 
-      const googleSkillsUrl = container.querySelector('a[href*="skills.google"]')?.href
-        || document.querySelector('a[href*="skills.google"]')?.href
+      const googleSkillsUrl =
+        container.querySelector('a[href*="skills.google/public_profiles/"]:not([href*="/badges/"])')?.href
+        || document.querySelector('a[href*="skills.google/public_profiles/"]:not([href*="/badges/"])')?.href
         || null;
 
       return ok({
@@ -766,7 +1028,7 @@
         }
       });
     }
-  }, ['getCertificatesAndSkills']);
+  });
 
   // ---------- Tool 9: Ask Chatbot (Conversational Chatbot) ----------
   register({
@@ -786,11 +1048,29 @@
         }
       }
     },
-    annotations: { readOnlyHint: true },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        status: { type: 'string' },
+        readyForInput: { type: 'boolean' },
+        message: { type: 'string' },
+        prefilledQuestion: { type: 'string' }
+      },
+      required: ['status', 'readyForInput', 'message']
+    },
+    annotations: { readOnlyHint: false },
     execute: async ({ question, query, prompt } = {}) => {
+      if (question !== undefined && typeof question !== 'string') {
+        return fail('"question" must be a string.');
+      }
+
       closeMobileNav();
 
-      const textToPrefill = (question || query || prompt || '').trim();
+      const rawQuestion =
+        question !== undefined
+          ? question
+          : (typeof query === 'string' ? query : (typeof prompt === 'string' ? prompt : ''));
+      const textToPrefill = rawQuestion.trim();
 
       // Open the chat dialog (awaiting lazy engine load when triggered for the first time)
       if (window.nlwebChat && typeof window.nlwebChat.openReady === 'function') {
@@ -826,12 +1106,15 @@
         }, 120);
       }
 
-      return ok({
+      const response = {
         status: 'open',
         readyForInput: true,
-        message: 'The chatbot box is open and ready for the user to type their question.',
-        prefilledQuestion: textToPrefill || undefined
-      });
+        message: 'The chatbot box is open and ready for the user to type their question.'
+      };
+      if (textToPrefill) {
+        response.prefilledQuestion = textToPrefill;
+      }
+      return ok(response);
     }
-  }, ['askAIAboutRadu', 'askAiAboutRadu', 'openChatbot', 'openChat', 'askAboutRadu', 'ask_chatbot']);
+  });
 })();
