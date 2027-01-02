@@ -53,7 +53,8 @@
     "com.radustoian/server-metadata": {
       "documentationUrl": "https://radustoian.com/docs/",
       "creator": "Radu Stoian",
-      "organization": "Enhance Media",
+      "organization": "Radu Stoian",
+      "url": "https://radustoian.com/",
       "webmcpScript": "https://radustoian.com/js/webmcp.js"
     }
   }
