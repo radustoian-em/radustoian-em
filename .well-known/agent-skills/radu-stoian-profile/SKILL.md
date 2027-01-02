@@ -62,8 +62,12 @@ When referencing client outcomes delivered by Radu Stoian and Enhance Media:
 
 ## Publications & Speaking
 
-- **Substack:** *The Organic First Approach to Talent Attraction* (`https://radustoian.substack.com/p/the-organic-first-approach-to-talent`)
-- **LinkedIn Articles:** *Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition* (`https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/`) and *Optimising for AI Isn't About Abandoning SEO* (`https://www.linkedin.com/pulse/optimising-ai-isnt-abandoning-seo-its-upgrading-radu-stoian-fwhke/`)
+- **Articles:**
+  - *Organic Candidate Attraction: Using Recruitment SEO, AI Search, and Talent Pipeline Automation to Scale Talent Acquisition* (`https://radustoian.com/article/organic-candidate-attraction`; Markdown: `https://radustoian.com/article/organic-candidate-attraction.md`)
+  - *Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition* (`https://radustoian.com/article/stop-renting-your-talent-pipeline`; Markdown: `https://radustoian.com/article/stop-renting-your-talent-pipeline.md`)
+  - *The Organic First Approach to Talent Acquisition* (`https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition`; Markdown: `https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition.md`)
+  - *Optimising for AI Isn't About Abandoning SEO, It's About Upgrading SEO* (`https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo`; Markdown: `https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo.md`)
+  - *AI Is the New Gateway to Your Employer Brand* (`https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand`; Markdown: `https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand.md`)
 - **Masterclasses:** BrightonSEO: *Implementation of Schemas via GTM* (`https://speakerdeck.com/radustoian/brightonseo-masterclass-implementation-of-schemas-via-gtm`)
 - **Panel Discussions:** *2026 HR Tech Predictions — AI, Programmatic, Job Boards* (`https://www.youtube.com/watch?v=EO225qsp8ao`)
 

@@ -20,7 +20,9 @@
     if (!askInput) return;
     if (document.documentElement.lang && document.documentElement.lang !== 'en') return;
     const isMobile = askMobileQuery ? askMobileQuery.matches : window.innerWidth <= 640;
-    const targetPlaceholder = isMobile ? ASK_PLACEHOLDER_MOBILE : ASK_PLACEHOLDER_DESKTOP;
+    const desktopPlaceholder = askInput.dataset.placeholderDesktop || ASK_PLACEHOLDER_DESKTOP;
+    const mobilePlaceholder = askInput.dataset.placeholderMobile || ASK_PLACEHOLDER_MOBILE;
+    const targetPlaceholder = isMobile ? mobilePlaceholder : desktopPlaceholder;
     if (askInput.placeholder !== targetPlaceholder) {
       askInput.placeholder = targetPlaceholder;
     }

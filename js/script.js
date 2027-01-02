@@ -868,7 +868,119 @@
       emailRevealPanel.addEventListener('keydown', handleEmailEscape);
     }
 
-    // 7. Discrete Footer On-Demand Translator Bootstrap (Visible on all browsers; Translator API on Chrome desktop)
+    // 7. Blog Article Share Native <dialog> Pop-up (placed before Translator early return)
+    const shareBtn = document.getElementById('articleShareBtn');
+    const shareDialog = document.getElementById('articleShareDialog');
+    const shareClose = document.getElementById('articleShareClose');
+    const shareCopyBtn = document.getElementById('shareCopyLink');
+
+    if (shareBtn && shareDialog) {
+      const getShareData = () => {
+        const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+        const url =
+          window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? canonical || window.location.href
+            : window.location.href;
+        const titleEl = document.querySelector('.article-header h1');
+        const title = titleEl ? titleEl.textContent.trim() : document.title;
+        return { url, copyUrl: window.location.href, title };
+      };
+
+      const updateShareLinks = () => {
+        const { url, title } = getShareData();
+        const encodedUrl = encodeURIComponent(url);
+        const encodedTitle = encodeURIComponent(title);
+        const encodedWhatsApp = encodeURIComponent(`${title} — ${url}`);
+
+        const li = document.getElementById('shareLinkedIn');
+        const x = document.getElementById('shareX');
+        const fb = document.getElementById('shareFacebook');
+        const wa = document.getElementById('shareWhatsApp');
+
+        if (li) li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+        if (x) x.href = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+        if (fb) fb.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+        if (wa) wa.href = `https://api.whatsapp.com/send?text=${encodedWhatsApp}`;
+      };
+
+      shareBtn.addEventListener('click', () => {
+        updateShareLinks();
+        if (typeof shareDialog.showModal === 'function') {
+          if (!shareDialog.open) {
+            shareDialog.showModal();
+          }
+        } else {
+          shareDialog.setAttribute('open', '');
+        }
+        shareBtn.setAttribute('aria-expanded', 'true');
+      });
+
+      shareDialog.addEventListener('close', () => {
+        shareBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (shareClose) {
+        shareClose.addEventListener('click', () => {
+          if (typeof shareDialog.close === 'function') {
+            shareDialog.close();
+          } else {
+            shareDialog.removeAttribute('open');
+            shareBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (e) => {
+          const r = shareDialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutsideShare = false;
+        shareDialog.addEventListener('pointerdown', (e) => {
+          pressedOutsideShare = isOutsideDialog(e);
+        });
+        shareDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutsideShare && isOutsideDialog(e)) shareDialog.close();
+        });
+      }
+
+      if (shareCopyBtn) {
+        let copyResetTimer = null;
+        shareCopyBtn.addEventListener('click', async () => {
+          const { copyUrl } = getShareData();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(copyUrl);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = copyUrl;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            const copyText = document.getElementById('shareCopyText');
+            const copyIconUse = document.querySelector('#shareCopyIcon use');
+            shareCopyBtn.classList.add('is-copied');
+            if (copyText) copyText.textContent = 'Link Copied!';
+            if (copyIconUse) copyIconUse.setAttribute('href', '/icons.svg?v=5.5#icon-check');
+
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              shareCopyBtn.classList.remove('is-copied');
+              if (copyText) copyText.textContent = 'Copy Link';
+              if (copyIconUse) copyIconUse.setAttribute('href', '/icons.svg?v=5.5#icon-link');
+            }, 2200);
+          } catch {
+            // Clipboard unavailable
+          }
+        });
+      }
+    }
+
+    // 8. Discrete Footer On-Demand Translator Bootstrap (Visible on all browsers; Translator API on Chrome desktop)
     const translateControl = document.getElementById('translateControl');
     if (translateControl && !document.getElementById('translateTrigger')) {
       translateControl.innerHTML =

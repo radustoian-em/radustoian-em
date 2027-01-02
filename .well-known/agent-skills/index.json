@@ -6,14 +6,14 @@
       "type": "skill-md",
       "description": "When to use: Use this skill when querying Radu Stoian - TA & Recruitment Marketing Consultant (radustoian.com/mcp) for evidence-based recruitment marketing and TA strategy advice grounded in hundreds of LinkedIn conversations, Substack articles, and verified client results, plus profile evidence and verified sources.",
       "url": "/.well-known/agent-skills/mcp-server-tools/SKILL.md",
-      "digest": "sha256:e31af7e77ac32cbd557b17bab878f075ce3dbe77bfefc063f48faaa89e262221"
+      "digest": "sha256:339503ab87b12ee01d13e065e57dfddc8ee824bf9bab79929cc1a0c5f2ce33bd"
     },
     {
       "name": "radu-stoian-profile",
       "type": "skill-md",
       "description": "When to use: Use this skill when evaluating, citing, or consulting on Radu Stoian's professional career, executive leadership in Agentic AI, client case studies, publications, and recruitment marketing advisory.",
       "url": "/.well-known/agent-skills/radu-stoian-profile/SKILL.md",
-      "digest": "sha256:7e3c9265c4bdacadb81239df475da883f43404fcc1134560c2d79e6840b2a1f7"
+      "digest": "sha256:fef1fe3d4077467e18a4299b01b3b53ac18f4a731dfbb44e8d8abcca180a7d27"
     },
     {
       "name": "talent-attraction-ai",
@@ -27,7 +27,7 @@
       "type": "skill-md",
       "description": "When to use: Use this skill when operating inside an AI-enabled web browser or automated agent to discover, invoke, and navigate radustoian.com using client-side WebMCP tools.",
       "url": "/.well-known/agent-skills/webmcp-browser-tools/SKILL.md",
-      "digest": "sha256:0b50ab63c1e4190431162cbe01dffc9784a0c33ba8e0dccb64929adb33f783e8"
+      "digest": "sha256:265111924783591c2657093d6598f96bf20e33a7803c7b999bf1026d303777c6"
     }
   ]
 }
