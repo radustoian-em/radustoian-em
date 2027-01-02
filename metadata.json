@@ -133,8 +133,17 @@
     "subjectOf": [
       {
         "@type": "CreativeWork",
-        "@id": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
-        "url": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
+        "@id": "https://radustoian.com/article/organic-candidate-attraction",
+        "url": "https://radustoian.com/article/organic-candidate-attraction",
+        "name": "Organic Candidate Attraction: Using Recruitment SEO, AI Search, and Talent Pipeline Automation to Scale Talent Acquisition",
+        "author": {
+          "@id": "https://radustoian.com/#person"
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://radustoian.com/article/stop-renting-your-talent-pipeline",
+        "url": "https://radustoian.com/article/stop-renting-your-talent-pipeline",
         "name": "Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition",
         "author": {
           "@id": "https://radustoian.com/#person"
@@ -151,18 +160,27 @@
       },
       {
         "@type": "CreativeWork",
-        "@id": "https://www.linkedin.com/pulse/organic-first-approach-talent-attraction-radu-stoian-augne/",
-        "url": "https://www.linkedin.com/pulse/organic-first-approach-talent-attraction-radu-stoian-augne/",
-        "name": "Organic first approach to talent attraction",
+        "@id": "https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition",
+        "url": "https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition",
+        "name": "The Organic First Approach to Talent Acquisition",
         "author": {
           "@id": "https://radustoian.com/#person"
         }
       },
       {
         "@type": "CreativeWork",
-        "@id": "https://www.linkedin.com/pulse/optimising-ai-isnt-abandoning-seo-its-upgrading-radu-stoian-fwhke/",
-        "url": "https://www.linkedin.com/pulse/optimising-ai-isnt-abandoning-seo-its-upgrading-radu-stoian-fwhke/",
-        "name": "Optimising AI is an upgrade to SEO",
+        "@id": "https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo",
+        "url": "https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo",
+        "name": "Optimising for AI Isn't About Abandoning SEO, It's About Upgrading SEO",
+        "author": {
+          "@id": "https://radustoian.com/#person"
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand",
+        "url": "https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand",
+        "name": "AI Is the New Gateway to Your Employer Brand",
         "author": {
           "@id": "https://radustoian.com/#person"
         }

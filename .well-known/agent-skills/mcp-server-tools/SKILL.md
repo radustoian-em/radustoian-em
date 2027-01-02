@@ -103,11 +103,11 @@ curl -X POST https://radustoian.com/mcp \
     "content": [
       {
         "type": "text",
-        "text": "To reduce reliance on job boards like Indeed, Radu Stoian recommends an **Organic First** approach that turns your corporate careers site into an owned hiring engine rather than renting candidate traffic ([Stop Renting Your Talent Pipeline](https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/)).\n\n1. **Upgrade technical SEO and Google for Jobs visibility:** Implement structured `JobPosting` schema and foundational SEO so candidates discover roles directly in organic search ([The Organic First Approach to Talent Attraction](https://radustoian.substack.com/p/the-organic-first-approach-to-talent)).\n2. **Connect source-to-hire attribution:** Measure conversion from organic search and careers site journeys to proved hires, shifting budget from aggregator spend into owned assets.\n\n### Related Case Studies\n- **John Lewis Partnership**: Over 3 million potential candidates reached in 2023; Google for Jobs conversion rate more than doubled vs. standard careers site visitors; 38% YoY peak hiring application lift ([View case study](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/)).\n\n### Sources\n1. [Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition](https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/) — LinkedIn\n2. [The Organic First Approach to Talent Attraction](https://radustoian.substack.com/p/the-organic-first-approach-to-talent) — Substack\n3. [Expanding the Reach of Multiple Employer Brands Using Google for Jobs](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/) — Case Study\n\n### Suggested Follow-ups\n- How should we structure JobPosting schema for Google for Jobs?\n- What metrics prove ROI when shifting budget from job boards to careers sites?"
+        "text": "To reduce reliance on job boards like Indeed, Radu Stoian recommends an **Organic First** approach that turns your corporate careers site into an owned hiring engine rather than renting candidate traffic ([Stop Renting Your Talent Pipeline](https://radustoian.com/article/stop-renting-your-talent-pipeline)).\n\n1. **Upgrade technical SEO and Google for Jobs visibility:** Implement structured `JobPosting` schema and foundational SEO so candidates discover roles directly in organic search ([The Organic First Approach to Talent Acquisition](https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition)).\n2. **Connect source-to-hire attribution:** Measure conversion from organic search and careers site journeys to proved hires, shifting budget from aggregator spend into owned assets.\n\n### Related Case Studies\n- **John Lewis Partnership**: Over 3 million potential candidates reached in 2023; Google for Jobs conversion rate more than doubled vs. standard careers site visitors; 38% YoY peak hiring application lift ([View case study](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/)).\n\n### Sources\n1. [Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition](https://radustoian.com/article/stop-renting-your-talent-pipeline) — radustoian.com\n2. [The Organic First Approach to Talent Acquisition](https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition) — radustoian.com\n3. [Expanding the Reach of Multiple Employer Brands Using Google for Jobs](https://www.enhancemedia.co.uk/case-study/expanding-the-reach-of-multiple-employer-brands-using-google-for-jobs/) — Case Study\n\n### Suggested Follow-ups\n- How should we structure JobPosting schema for Google for Jobs?\n- What metrics prove ROI when shifting budget from job boards to careers sites?"
       }
     ],
     "structuredContent": {
-      "answer": "To reduce reliance on job boards like Indeed, Radu Stoian recommends an **Organic First** approach that turns your corporate careers site into an owned hiring engine rather than renting candidate traffic ([Stop Renting Your Talent Pipeline](https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/)).\n\n1. **Upgrade technical SEO and Google for Jobs visibility:** Implement structured `JobPosting` schema and foundational SEO so candidates discover roles directly in organic search ([The Organic First Approach to Talent Attraction](https://radustoian.substack.com/p/the-organic-first-approach-to-talent)).\n2. **Connect source-to-hire attribution:** Measure conversion from organic search and careers site journeys to proved hires, shifting budget from aggregator spend into owned assets.",
+      "answer": "To reduce reliance on job boards like Indeed, Radu Stoian recommends an **Organic First** approach that turns your corporate careers site into an owned hiring engine rather than renting candidate traffic ([Stop Renting Your Talent Pipeline](https://radustoian.com/article/stop-renting-your-talent-pipeline)).\n\n1. **Upgrade technical SEO and Google for Jobs visibility:** Implement structured `JobPosting` schema and foundational SEO so candidates discover roles directly in organic search ([The Organic First Approach to Talent Acquisition](https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition)).\n2. **Connect source-to-hire attribution:** Measure conversion from organic search and careers site journeys to proved hires, shifting budget from aggregator spend into owned assets.",
       "recommendations": [
         {
           "title": "Turn your careers site into an owned hiring engine",
@@ -119,15 +119,15 @@ curl -X POST https://radustoian.com/mcp \
         {
           "id": 1,
           "title": "Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition",
-          "url": "https://www.linkedin.com/pulse/stop-renting-your-talent-pipeline-turn-careers-site-hiring-stoian-eesse/",
-          "platform": "linkedin",
+          "url": "https://radustoian.com/article/stop-renting-your-talent-pipeline",
+          "platform": "website",
           "published": null
         },
         {
           "id": 2,
-          "title": "The Organic First Approach to Talent Attraction",
-          "url": "https://radustoian.substack.com/p/the-organic-first-approach-to-talent",
-          "platform": "substack",
+          "title": "The Organic First Approach to Talent Acquisition",
+          "url": "https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition",
+          "platform": "website",
           "published": null
         },
         {

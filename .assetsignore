@@ -12,3 +12,10 @@ mcp-registry-key*
 *.key
 .env*
 *.dev.vars
+.agents/
+.wrangler/
+mcp-server/
+markdown-for-agents/
+concepts_brief.md
+agentic-analytics-architecture-header.jpg
+mcp-edge-case-testing-infographic.png

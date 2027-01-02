@@ -71,6 +71,66 @@
       ]
     },
     {
+      "identifier": "urn:air:radustoian.com:article:organic-candidate-attraction",
+      "displayName": "Organic Candidate Attraction: Using Recruitment SEO, AI Search, and Talent Pipeline Automation to Scale Talent Acquisition",
+      "description": "Close the discoverability gap with an Organic First model combining recruitment SEO, automated Career Hub pages, Google for Jobs, AI search optimisation, and talent pipeline automation.",
+      "type": "text/markdown",
+      "url": "https://radustoian.com/article/organic-candidate-attraction.md",
+      "representativeQueries": [
+        "How do automated Career Hub pages capture both organic search and AI query fan-outs?",
+        "How do employers combine recruitment SEO, Google for Jobs, and AI search optimisation?",
+        "How does upstream talent pipeline automation connect organic discovery to always-on hiring?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radustoian.com:article:stop-renting-talent-pipeline",
+      "displayName": "Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition",
+      "description": "Comprehensive roadmap to escaping aggregator fees and transforming corporate careers sites into owned, dual-architecture, AI- and MCP-ready hiring engines with source-to-hire attribution.",
+      "type": "text/markdown",
+      "url": "https://radustoian.com/article/stop-renting-your-talent-pipeline.md",
+      "representativeQueries": [
+        "How do employers escape aggregator dependency and turn their careers site into a hiring engine?",
+        "Why should talent acquisition teams pull jobs out of the ATS onto a bespoke careers site?",
+        "How do dual architecture, MCP servers, and OJCP make careers sites ready for AI agents?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radustoian.com:article:organic-first-talent-acquisition",
+      "displayName": "The Organic First Approach to Talent Acquisition",
+      "description": "Article explaining how SEO, Google for Jobs, AI visibility, and organic social media lead candidate attraction, with programmatic ads, dynamic remarketing, and targeted campaigns filling gaps on an owned smart careers site.",
+      "type": "text/markdown",
+      "url": "https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition.md",
+      "representativeQueries": [
+        "What is the Organic First approach to talent acquisition?",
+        "How should employers combine SEO, Google for Jobs, AI visibility, and programmatic job ads?",
+        "Why bring jobs out of the ATS onto a bespoke smart careers site?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radustoian.com:article:optimising-ai-upgrading-seo",
+      "displayName": "Optimising for AI Isn't About Abandoning SEO, It's About Upgrading SEO",
+      "description": "Two-part AI optimisation framework pairing SEO quick wins, query fan-outs, and chain-of-thought reasoning alignment with long-term knowledge-base authority.",
+      "type": "text/markdown",
+      "url": "https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo.md",
+      "representativeQueries": [
+        "How does optimising for AI search relate to traditional SEO?",
+        "What are AI query fan-outs and chain-of-thought reasoning cycles?",
+        "How do employers move from AI citations into AI's long-term knowledge base?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radustoian.com:article:ai-gateway-employer-brand",
+      "displayName": "AI Is the New Gateway to Your Employer Brand",
+      "description": "Explains how AI platforms investigate employers beyond a single candidate prompt, trigger follow-up questions, and why organisations need AI Brand Health Audits at scale.",
+      "type": "text/markdown",
+      "url": "https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand.md",
+      "representativeQueries": [
+        "How do ChatGPT, Copilot, and Gemini research an employer brand?",
+        "Why do AI follow-up questions matter for employer reputation?",
+        "What does an AI Brand Health Audit evaluate at scale?"
+      ]
+    },
+    {
       "identifier": "urn:air:radustoian.com:api:rest-endpoints",
       "displayName": "Public Knowledge REST API",
       "type": "application/json",

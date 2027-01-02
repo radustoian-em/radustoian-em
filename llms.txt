@@ -12,6 +12,19 @@
 - [MCP Connector Documentation Markdown](https://radustoian.com/docs/index.md): Direct markdown representation of the MCP Connector documentation for AI agents.
 - [Terms and Conditions](https://radustoian.com/terms-and-conditions.html): Terms of Service, Privacy Policy, and Observability Policies covering MCP, Ask, Chatbot, and API endpoints.
 
+## Articles
+
+- [Organic Candidate Attraction: Using Recruitment SEO, AI Search, and Talent Pipeline Automation to Scale Talent Acquisition](https://radustoian.com/article/organic-candidate-attraction): Close the discoverability gap with an Organic First model combining recruitment SEO, Career Hub pages, Google for Jobs, AI search optimisation, and talent pipeline automation.
+- [Organic Candidate Attraction (Markdown)](https://radustoian.com/article/organic-candidate-attraction.md): Direct markdown representation of the article for AI agents and content negotiation.
+- [Stop Renting Your Talent Pipeline: Turn Your Careers Site into the Hiring Engine Powering Talent Acquisition](https://radustoian.com/article/stop-renting-your-talent-pipeline): Comprehensive roadmap to escaping aggregator fees and turning corporate careers sites into owned, dual-architecture, AI- and MCP-ready hiring engines with source-to-hire attribution.
+- [Stop Renting Your Talent Pipeline (Markdown)](https://radustoian.com/article/stop-renting-your-talent-pipeline.md): Direct markdown representation of the article for AI agents and content negotiation.
+- [The Organic First Approach to Talent Acquisition](https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition): How SEO, Google for Jobs, AI visibility, and organic social media lead candidate attraction, with programmatic ads, dynamic remarketing, and targeted campaigns filling gaps on an owned smart careers site.
+- [The Organic First Approach to Talent Acquisition (Markdown)](https://radustoian.com/article/the-organic-first-approach-to-talent-acquisition.md): Direct markdown representation of the article for AI agents and content negotiation.
+- [Optimising for AI Isn't About Abandoning SEO, It's About Upgrading SEO](https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo): A two-part AI optimisation framework pairing SEO quick wins, query fan-outs, and chain-of-thought alignment with long-term knowledge-base authority.
+- [Optimising for AI Isn't About Abandoning SEO (Markdown)](https://radustoian.com/article/optimising-for-ai-isnt-about-abandoning-seo.md): Direct markdown representation of the article for AI agents and content negotiation.
+- [AI Is the New Gateway to Your Employer Brand](https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand): How AI platforms investigate employers, trigger follow-up candidate prompts, and why employer brand teams need AI Brand Health Audits at scale.
+- [AI Is the New Gateway to Your Employer Brand (Markdown)](https://radustoian.com/article/ai-is-the-new-gateway-to-your-employer-brand.md): Direct markdown representation of the article for AI agents and content negotiation.
+
 ## Core Documentation & Metadata
 
 - [Full Profile Context](https://radustoian.com/llms-full.txt): A single markdown file combining all details about Radu Stoian for deep AI ingestion.

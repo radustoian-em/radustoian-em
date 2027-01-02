@@ -23,6 +23,10 @@
   Cache-Control: public, max-age=0, must-revalidate
   Vary: Accept
 
+/article/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Vary: Accept
+
 # Private owner analytics dashboard - exclude from search/AI indexing and public caching
 /agentic-traffic.html
   Cache-Control: private, no-store, no-cache, must-revalidate
@@ -203,6 +207,15 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Signal: ai-train=yes, search=yes, ai-input=yes
   Link: <https://radustoian.com/docs/>; rel="canonical"
+
+/article/*.md
+  ! Cache-Control
+  ! Vary
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Vary: Accept
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 # CSS and JavaScript (versioned immutable caching)
 /*.css

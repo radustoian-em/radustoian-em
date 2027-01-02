@@ -65,3 +65,15 @@ All WebMCP tools declare standard `annotations.readOnlyHint` metadata (`true` fo
 10. **`askChatbot`**
     - **Parameters:** `{ "question": string }` (optional)
     - **Behavior:** Opens the interactive conversational AI chat dialog on the page, ensures the chat window is visible, and focuses the chat input box ready for the user to type their question (with optional pre-filled question text).
+
+---
+
+## Article Pages (`/article/*`)
+
+Article pages under `/article/*` load `/js/webmcp-article.js`, which discovers `<section class="article-section" id="...">` elements dynamically from the DOM and registers:
+
+1. **`getArticleContent`** (`readOnlyHint: true`) — Extracts `headline`, `subtitle`, `author`, canonical `url`, and structured `sections` (`"all"` or any discovered section ID).
+2. **`navigateToArticleSection`** (`readOnlyHint: true`) — Scrolls smoothly to `"top"`, any discovered article section ID, or present supporting blocks (`"author-bio"`, `"additional-insights"`, `"explore-more"`, `"ask-bar"`).
+3. **`askChatbot`** (`readOnlyHint: false`) — Opens the site's AI assistant chatbot with an optional pre-filled `question`.
+
+In addition, the article Ask Bar form exposes a declarative WebMCP tool: **`ask_article_assistant`** (`question` string parameter).
