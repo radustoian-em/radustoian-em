@@ -8,8 +8,8 @@
   "documentationUrl": "https://radustoian.com/docs/",
   "iconUrl": "https://radustoian.com/favicon-32x32.png",
   "provider": {
-    "organization": "Enhance Media",
-    "url": "https://www.enhancemedia.co.uk/"
+    "organization": "Radu Stoian",
+    "url": "https://radustoian.com/"
   },
   "capabilities": {
     "streaming": true,
